@@ -84,6 +84,19 @@
 
 ### Boundary Value Analysis
 
+| #TC | Partition | name | email | password | confirmPassword | Expected Output | BVA Point |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| BVA1 | name length | (empty) | bva1@eshop.com | Password123! | Password123! | Error: name is empty | LB−1 (length=0) |
+| BVA2 | name length | A | bva2@eshop.com | Password123! | Password123! | Success: registered | LB (length=1) |
+| BVA3 | name length | AB | bva3@eshop.com | Password123! | Password123! | Success: registered | LB+1 (length=2) |
+| BVA4 | name length | John Doe Smith | bva4@eshop.com | Password123! | Password123! | Success: registered | Interior (length=14) |
+| BVA5 | password length | Nguyen Van BVA5 | bva5@eshop.com | Passw1@ | Passw1@ | Error: password too short | LB−1 (length=7) |
+| BVA6 | password length | Nguyen Van BVA6 | bva6@eshop.com | Passwo1@ | Passwo1@ | Success: registered | LB (length=8) |
+| BVA7 | password length | Nguyen Van BVA7 | bva7@eshop.com | Passwor1@ | Passwor1@ | Success: registered | LB+1 (length=9) |
+| BVA8 | password length | Nguyen Van BVA8 | bva8@eshop.com | Password123456! | Password123456! | Success: registered | Interior (length=15) |
+| BVA9 | special char boundary | Nguyen Van BVA9 | bva9@eshop.com | Password123@ | Password123@ | Success: registered | Valid special char (@) |
+| BVA10 | special char boundary | Nguyen Van BVA10 | bva10@eshop.com | Password123# | Password123# | Error: password does not meet requirements | Invalid special char (#) |
+
 ### Pool B  Shopping Cart and Checkout
 
 ### FR-08: Checkout
