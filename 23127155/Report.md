@@ -2,7 +2,7 @@
 
 ### Pool A  Authentication, Categories, and Products
 
-**FR-01: Account registration**
+### FR-01: Account registration
 
 ### Input Variables
 
@@ -27,7 +27,7 @@
 | 8 | **error** | String | Confirm password is empty | Error |
 | 9 | **error** | String | Confirm password does not match password | Error |
 
-**Domain Testing**
+### Domain Testing
 
 ### Equivalence Classes
 
@@ -64,28 +64,46 @@
 | EC24 | registration_result | Error: confirmPassword empty | Invalid |
 | EC25 | registration_result | Error: confirmPassword mismatch | Invalid |
 
-**Boundary Value Analysis**
+### Representative Test Cases
+
+| #TC | Partitions Covered | name | email | password | confirmPassword | Expected Output |
+| --- | --- | --- | --- | --- | --- | --- |
+| TC1 | EC1, EC4, EC8, EC15, EC17 | Nguyen Van A | newuser@eshop.com | Password123! | Password123! | Success: registered, redirect to login |
+| TC2 | EC2, EC18 | (empty) | test1@eshop.com | Password123! | Password123! | Error: name is empty |
+| TC3 | EC3, EC19 | Nguyen Van B | (empty) | Password123! | Password123! | Error: email is empty |
+| TC4 | EC5, EC20 | Nguyen Van C | invalidemail | Password123! | Password123! | Error: invalid email format |
+| TC5 | EC6, EC21 | Nguyen Van D | admin@eshop.com | Password123! | Password123! | Error: email already exists |
+| TC6 | EC7, EC22 | Nguyen Van E | test2@eshop.com | (empty) | (empty) | Error: password is empty |
+| TC7 | EC9, EC23 | Nguyen Van F | test3@eshop.com | Pass1! | Pass1! | Error: password does not meet requirements (too short) |
+| TC8 | EC10, EC23 | Nguyen Van G | test4@eshop.com | password123! | password123! | Error: password does not meet requirements (missing uppercase) |
+| TC9 | EC11, EC23 | Nguyen Van H | test5@eshop.com | PASSWORD123! | PASSWORD123! | Error: password does not meet requirements (missing lowercase) |
+| TC10 | EC12, EC23 | Nguyen Van I | test6@eshop.com | Password! | Password! | Error: password does not meet requirements (missing digit) |
+| TC11 | EC13, EC23 | Nguyen Van J | test7@eshop.com | Password123 | Password123 | Error: password does not meet requirements (missing special char) |
+| TC12 | EC14, EC24 | Nguyen Van K | test8@eshop.com | Password123! | (empty) | Error: confirmPassword is empty |
+| TC13 | EC16, EC25 | Nguyen Van L | test9@eshop.com | Password123! | Password456! | Error: confirmPassword does not match password |
+
+### Boundary Value Analysis
 
 ### Pool B  Shopping Cart and Checkout
 
-**FR-08: Checkout**
+### FR-08: Checkout
 
-**Domain Testing**
+### Domain Testing
 
-**Boundary Value Analysis**
+### Boundary Value Analysis
 
 ### Pool C  Web Admin
 
-**FR-15: Product management CRUD**
+### FR-15: Product management CRUD
 
-**Domain Testing**
+### Domain Testing
 
-**Boundary Value Analysis**
+### Boundary Value Analysis
 
 ### Pool D  Mobile App
 
-**FR: Product listing and search**
+### FR: Product listing and search
 
-**Domain Testing**
+### Domain Testing
 
-**Boundary Value Analysis**
+### Boundary Value Analysis
