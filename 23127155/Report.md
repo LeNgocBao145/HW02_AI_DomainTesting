@@ -234,6 +234,25 @@ The system lacks proper input length constraints (such as a `maxlength` attribut
 
 ### Boundary Value Analysis
 
+| #TC | Partition | JWT Token | shipping_address | total_amount | Expected Output | HTTP Status | BVA Point |
+|---|---|---|---|---|---|---|---|
+| BVA1 | total_amount < LB | Valid token | "Address" | 0 | `{"error": "total_amount must be positive"}` | 400 | LB−1 |
+| BVA2 | LB ≤ total_amount ≤ UB | Valid token | "Address" | 1 | `{"message": "Checkout successful", "orderId": <id>}` | 200 | LB |
+| BVA3 | LB ≤ total_amount ≤ UB | Valid token | "Address" | 2 | `{"message": "Checkout successful", "orderId": <id>}` | 200 | LB+1 |
+| BVA4 | LB ≤ total_amount ≤ UB | Valid token | "Address" | 50000000 | `{"message": "Checkout successful", "orderId": <id>}` | 200 | Interior |
+| BVA5 | LB ≤ total_amount ≤ UB | Valid token | "Address" | 99999999 | `{"message": "Checkout successful", "orderId": <id>}` | 200 | UB−1 |
+| BVA6 | LB ≤ total_amount ≤ UB | Valid token | "Address" | 100000000 | `{"message": "Checkout successful", "orderId": <id>}` | 200 | UB |
+| BVA7 | total_amount > UB | Valid token | "Address" | 100000001 | `{"error": "total_amount exceeds maximum limit"}` | 400 | UB+1 |
+
+**Boundary Points Covered:**
+- **LB−1**: total_amount = 0 (just below minimum)
+- **LB**: total_amount = 1 (exact lower boundary)
+- **LB+1**: total_amount = 2 (just above lower boundary)
+- **Interior**: total_amount = 50,000,000 (well inside valid range)
+- **UB−1**: total_amount = 99,999,999 (just below upper boundary)
+- **UB**: total_amount = 100,000,000 (exact upper boundary)
+- **UB+1**: total_amount = 100,000,001 (just above upper boundary)
+
 ### AI Gap Analysis
 
 ### Bug reporting
