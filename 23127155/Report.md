@@ -495,7 +495,32 @@ The system lacks proper input length constraints (such as a `maxlength` attribut
 
 ### Pool D  Mobile App
 
-### FR: Product listing and search
+### FR-20: Product listing and search (Mobile)
+
+#### Input Variables
+
+| # | Variable | Type | Constraints | Optional? |
+|---|----------|------|-------------|-----------|
+| I1 | `search` | String | Optional query parameter; search keyword must be **displayed safely** (no HTML rendering, must be escaped) | Yes |
+
+#### Output Variables (Success Cases)
+
+| # | Variable | Type | Description |
+|---|----------|------|-------------|
+| O1 | `products_list` | Array of Objects | Returned when API succeeds; each product contains `{id, name, price, imageUrl, description, category_id}` |
+| O2 | `product_grid` | Grid layout | Products displayed in **grid format** (not list) |
+| O3 | `product_image` | Component | Image with **proper aspect ratio** and **required `alt` attribute** containing descriptive text (not empty) |
+| O4 | `main_header` | Component/Text | Screen must contain **exactly one main header (screen title)** representing the content of the screen; must be **visually distinguishable** and **consistently positioned** |
+| O5 | `price_display` | Formatted string | Price must show `₫` symbol with thousand separators (e.g., `100.000 ₫`) |
+| O6 | `loading_state` | Boolean | Display loading indicator while fetching |
+| O7 | `empty_state_message` | String | Display message when search returns 0 results |
+
+#### Output Variables (Error/Failure Cases)
+
+| # | Case | Output |
+|---|------|--------|
+| E1 | Network error / API failure | Display error message, no products shown |
+| E2 | Search finds no matching products | Show empty state message and/or empty grid |
 
 ### Domain Testing
 
