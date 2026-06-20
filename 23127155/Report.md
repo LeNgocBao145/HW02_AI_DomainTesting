@@ -557,6 +557,20 @@ The following UI requirements are documented here for reference but are **outsid
 | EC13 | product_name_display | Product name from API **is safely displayed** (no HTML injection) | Valid |
 | EC14 | product_name_display | Product name from API **renders as HTML** (XSS vulnerability) | Invalid |
 
+### Representative Test Cases
+
+| #TC | Partitions Covered | search | Expected Output | Notes |
+|---|---|---|---|---|
+| TC1 | EC1, EC6 | "" (empty) | Array of all products from API | Show all products when search is empty |
+| TC2 | EC2, EC6 | "iPhone" | Array of products matching "iPhone" | Valid search keyword, finds matching results |
+| TC3 | EC2, EC7 | "xyz123notexist" | Empty array | Valid search keyword, no matching results |
+| TC4 | EC4, EC11 | "<script>alert('xss')</script>" | Products list displayed; keyword safely escaped (not rendered as HTML) | XSS attack attempt — must be escaped on display |
+| TC5 | EC5, EC11 | "'; DROP TABLE products; --" | Products list (or no match); SQL injection attempt safely handled | SQL injection attempt — parameterized query prevents attack |
+| TC6 | EC2, EC6, EC9 | "Samsung" | Array of products with valid prices (positive numbers, ₫ format) | Verify price data integrity |
+| TC7 | EC3 | "a" × 101 (length 101) | API validation error or truncate to 100 chars | Keyword exceeds max length constraint |
+| TC8 | EC8 | (simulated API error) | Error response from API | API fails to return products |
+| TC9 | EC2, EC13 | "Product<img src=x onerror=alert(1)>" | Product name displayed safely; no script execution | XSS in product name (from database) — should be escaped |
+
 ### Boundary Value Analysis
 
 ### AI Gap Analysis
