@@ -38,8 +38,9 @@ Report.md: only steps already confirmed get overwritten; anything still pending 
 ### Step 1 — Identify Input & Output Variables
 
 **Spec source priority:**
-1. API docs (Swagger/OpenAPI, Postman collection, etc.) if present — use this first.
-2. If no API docs exist, fall back to **backend source code only** — read the endpoint's route/controller/handler to determine input fields, validation rules, status codes, and response payload shape — plus any `README.md` or other markdown docs in the repo.
+1. **System Requirements Specification (SRS) in markdown files** in the project (e.g. `README.md`, `docs/*.md`, `SRS.md`, or similar) — read this first to establish the feature's intended behavior.
+2. API docs (Swagger/OpenAPI, Postman collection, etc.) if present — use to confirm/fill in exact request/response shape, status codes, field names.
+3. If neither of the above fully covers the feature, fall back to **backend source code only** — read the endpoint's route/controller/handler to determine input fields, validation rules, status codes, and response payload shape.
 3. **Never read frontend code** to infer input/output behavior (not even as a fallback) — frontend validation/regex can be buggy or out of sync with the backend (e.g. a flawed regex that rejects valid input), so it is not a reliable source of truth for the spec. If only frontend code exists and no backend/docs are available, stop and ask the user for the spec instead of inferring from frontend code.
 
 **What to do:**
