@@ -533,6 +533,30 @@ The following UI requirements are documented here for reference but are **outsid
 
 ### Domain Testing
 
+### Equivalence Classes
+
+| EC | Variable | Class | Valid/Invalid |
+|---|----------|-------|---------------|
+| **Input - Search Parameter (length constraint)** |
+| EC1 | search | Empty string (length 0) — show all products | Valid |
+| EC2 | search | 1 ≤ length ≤ 100 — valid search keyword | Valid |
+| EC3 | search | Length > 100 characters — exceeds max length | Invalid |
+| **Input - Search Parameter (special characters / XSS)** |
+| EC4 | search | Keyword with HTML/special chars (e.g., `<script>`, `&`, `"`, `'`, `<img>`) — must be escaped | Valid |
+| EC5 | search | Keyword with SQL special chars (e.g., `'`, `;`, `--`) — should not cause SQL injection | Valid |
+| **Output - Products List (API Response)** |
+| EC6 | products_list | Array with 1+ products returned (matching search results) | Valid |
+| EC7 | products_list | Empty array (0 products found) — search keyword doesn't match anything | Valid |
+| EC8 | products_list | API error response (null, undefined, malformed JSON) | Invalid |
+| **Output - Product Price Formatting** |
+| EC9 | product_price | Price numeric value from API (VND, any valid positive number) | Valid |
+| EC10 | product_price | Price = 0 or negative from API (malformed data) | Invalid |
+| **Output - XSS/HTML Escaping (Safety)** |
+| EC11 | search_keyword_display | Search term with HTML/special chars **is safely escaped** (not rendered as HTML) | Valid |
+| EC12 | search_keyword_display | Search term with HTML/special chars **is rendered as HTML** (XSS vulnerability) | Invalid |
+| EC13 | product_name_display | Product name from API **is safely displayed** (no HTML injection) | Valid |
+| EC14 | product_name_display | Product name from API **renders as HTML** (XSS vulnerability) | Invalid |
+
 ### Boundary Value Analysis
 
 ### AI Gap Analysis
