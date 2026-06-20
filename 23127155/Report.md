@@ -275,7 +275,7 @@ The system lacks proper input length constraints (such as a `maxlength` attribut
 | # | Variable | Type | Constraints (FR-15) | Required |
 | --- | --- | --- | --- | --- |
 | B1 | **name** | String | Non-empty; max 255 characters | Yes |
-| B2 | **price** | Number | Positive (`> 0`) | Yes |
+| B2 | **price** | Number (integer VND) | `1 ≤ price ≤ 100,000,000` | Yes |
 | B3 | **category_id** | Integer | Must exist in seeded categories (`GET /api/categories`) | Yes |
 | B4 | **description** | String | No FR-15 constraint | No |
 | B5 | **imageUrl** | String | No FR-15 constraint | No |
@@ -320,7 +320,7 @@ The system lacks proper input length constraints (such as a `maxlength` attribut
 | --- | --- | --- | --- |
 | E3 | **name_empty_error** | `name` missing or empty | 400 |
 | E4 | **name_too_long_error** | `name` length > 255 | 400 |
-| E5 | **price_invalid_error** | `price` missing, = 0, negative, or non-numeric | 400 |
+| E5 | **price_invalid_error** | `price` missing, = 0, negative, non-numeric, or > 100,000,000 | 400 |
 | E6 | **category_missing_error** | `category_id` missing or null | 400 |
 | E7 | **category_invalid_error** | `category_id` not in system | 400 |
 
@@ -351,11 +351,12 @@ The system lacks proper input length constraints (such as a `maxlength` attribut
 | EC7 | name | Empty string `""` or field missing | Invalid |
 | EC8 | name | Length > 255 characters | Invalid |
 | **Input — price** *(POST / PUT body)* |
-| EC9 | price | Numeric; `price > 0` | Valid |
+| EC9 | price | Numeric integer; `1 ≤ price ≤ 100,000,000` | Valid |
 | EC10 | price | `price = 0` | Invalid |
 | EC11 | price | `price < 0` (negative) | Invalid |
 | EC12 | price | Field missing or `undefined` | Invalid |
 | EC13 | price | Not a number (string, `null`, object, array) | Invalid |
+| EC45 | price | `price > 100,000,000` (exceeds maximum) | Invalid |
 | **Input — category_id** *(POST / PUT body)* |
 | EC14 | category_id | Integer referencing an existing category (e.g. 1, 2, 3) | Valid |
 | EC15 | category_id | Field missing or `null` | Invalid |
@@ -396,46 +397,97 @@ The system lacks proper input length constraints (such as a `maxlength` attribut
 | EC43 | delete_result | HTTP 403; `{"error": "Forbidden"}` *(spec-expected)* | Invalid |
 | EC44 | delete_result | HTTP 500; database error | Invalid |
 
-# Representative Test Cases
+### Representative Test Cases
 
-| TC | Partitions Covered | Operation | JWT Token | id | name | price | category_id | Expected Output | HTTP |
-|---|---|---|---|---|---|---|---|---|---|
-| TC1 | EC22 | GET /api/products | — | — | — | — | — | JSON array of products | 200 |
-| TC2 | EC19, EC23 | GET /api/products/:id | — | 1 | — | — | — | JSON object with product fields | 200 |
-| TC3 | EC1, EC6, EC9, EC14, EC17, EC18, EC26 | POST /api/products | Admin | — | "Test Product" | 150000 | 1 | {"message": "Product created", "id": <n>} | 200 |
-| TC4 | EC1, EC6, EC9, EC14, EC19, EC33, EC34 | PUT /api/products/:id | Admin | 1 | "iPhone 15 Updated" | 31000000 | 1 | {"message": "Product updated"}; only product 1 changed | 200 |
-| TC5 | EC1, EC19, EC41 | DELETE /api/products/:id | Admin | (id from TC3) | — | — | — | {"message": "Product deleted"} | 200 |
-| TC6 | EC20, EC24 | GET /api/products/:id | — | 999 | — | — | — | {} (backend-observed) | 200 |
-| TC7 | EC21 | GET /api/products/:id | — | abc | — | — | — | Error / non-product response | 4xx/5xx |
-| TC8 | EC2, EC30 | POST /api/products | (none) | — | "Prod" | 100000 | 1 | {"error": "Unauthorized"} | 401 |
-| TC9 | EC3, EC30 | POST /api/products | Invalid JWT | — | "Prod" | 100000 | 1 | {"error": "Forbidden"} | 403 |
-| TC10 | EC4, EC30 | POST /api/products | Expired JWT | — | "Prod" | 100000 | 1 | {"error": "Forbidden"} | 403 |
-| TC11 | EC5, EC31 | POST /api/products | User JWT | — | "Prod" | 100000 | 1 | {"error": "Forbidden"} | 403 |
-| TC12 | EC7, EC27 | POST /api/products | Admin | — | "" | 100000 | 1 | Name validation error | 400 |
-| TC13 | EC8, EC27 | POST /api/products | Admin | — | (256 chars) | 100000 | 1 | Name validation error | 400 |
-| TC14 | EC10, EC28 | POST /api/products | Admin | — | "Prod" | 0 | 1 | Price validation error | 400 |
-| TC15 | EC11, EC28 | POST /api/products | Admin | — | "Prod" | -100 | 1 | Price validation error | 400 |
-| TC16 | EC12, EC28 | POST /api/products | Admin | — | "Prod" | (omit) | 1 | Price validation error | 400 |
-| TC17 | EC13, EC28 | POST /api/products | Admin | — | "Prod" | "abc" | 1 | Price validation error | 400 |
-| TC18 | EC15, EC29 | POST /api/products | Admin | — | "Prod" | 100000 | (omit) | Category validation error | 400 |
-| TC19 | EC16, EC29 | POST /api/products | Admin | — | "Prod" | 100000 | 999 | Category validation error | 400 |
-| TC20 | EC7, EC35 | PUT /api/products/:id | Admin | 2 | "" | 28000000 | 1 | Name validation error | 400 |
-| TC21 | EC8, EC35 | PUT /api/products/:id | Admin | 2 | (256 chars) | 28000000 | 1 | Name validation error | 400 |
-| TC22 | EC10, EC36 | PUT /api/products/:id | Admin | 2 | "Samsung S24" | 0 | 1 | Price validation error | 400 |
-| TC23 | EC11, EC36 | PUT /api/products/:id | Admin | 2 | "Samsung S24" | -1 | 1 | Price validation error | 400 |
-| TC24 | EC12, EC36 | PUT /api/products/:id | Admin | 2 | "Samsung S24" | (omit) | 1 | Price validation error | 400 |
-| TC25 | EC13, EC36 | PUT /api/products/:id | Admin | 2 | "Samsung S24" | "free" | 1 | Price validation error | 400 |
-| TC26 | EC15, EC37 | PUT /api/products/:id | Admin | 2 | "Samsung S24" | 28000000 | (omit) | Category validation error | 400 |
-| TC27 | EC16, EC37 | PUT /api/products/:id | Admin | 2 | "Samsung S24" | 28000000 | 999 | Category validation error | 400 |
-| TC28 | EC2, EC38 | PUT /api/products/:id | (none) | 2 | "Samsung S24" | 28000000 | 1 | {"error": "Unauthorized"} | 401 |
-| TC29 | EC5, EC39 | PUT /api/products/:id | User JWT | 2 | "Samsung S24" | 28000000 | 1 | {"error": "Forbidden"} | 403 |
-| TC30 | EC20 | PUT /api/products/:id | Admin | 999 | "Ghost" | 100000 | 1 | Not-found / no-op behavior (spec silent) | 200/4xx |
-| TC31 | EC2, EC42 | DELETE /api/products/:id | (none) | 3 | — | — | — | {"error": "Unauthorized"} | 401 |
-| TC32 | EC5, EC43 | DELETE /api/products/:id | User JWT | 3 | — | — | — | {"error": "Forbidden"} | 403 |
-| TC33 | EC20 | DELETE /api/products/:id | Admin | 999 | — | — | — | Success or not-found (spec silent; backend returns success) | 200 |
-| TC34 | EC21 | DELETE /api/products/:id | Admin | abc | — | — | — | Error / non-delete response | — |
+| #TC | Partitions Covered | Operation | JWT Token | id | name | price | category_id | Expected Output | HTTP |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TC1 | EC22 | `GET /api/products` | — | — | — | — | — | JSON array of products | 200 |
+| TC2 | EC19, EC23 | `GET /api/products/:id` | — | 1 | — | — | — | JSON object with product fields | 200 |
+| TC3 | EC1, EC6, EC9, EC14, EC17, EC18, EC26 | `POST /api/products` | Admin | — | "Test Product" | 150000 | 1 | `{"message": "Product created", "id": <n>}` | 200 |
+| TC4 | EC1, EC6, EC9, EC14, EC19, EC33, EC34 | `PUT /api/products/:id` | Admin | 1 | "iPhone 15 Updated" | 31000000 | 1 | `{"message": "Product updated"}`; only product 1 changed | 200 |
+| TC5 | EC1, EC19, EC41 | `DELETE /api/products/:id` | Admin | *(id from TC3)* | — | — | — | `{"message": "Product deleted"}` | 200 |
+| TC6 | EC20, EC24 | `GET /api/products/:id` | — | 999 | — | — | — | `{}` *(backend-observed)* | 200 |
+| TC7 | EC21 | `GET /api/products/:id` | — | abc | — | — | — | Error / non-product response | 4xx/5xx |
+| TC8 | EC2, EC30 | `POST /api/products` | *(none)* | — | "Prod" | 100000 | 1 | `{"error": "Unauthorized"}` | 401 |
+| TC9 | EC3, EC30 | `POST /api/products` | Invalid JWT | — | "Prod" | 100000 | 1 | `{"error": "Forbidden"}` | 403 |
+| TC10 | EC4, EC30 | `POST /api/products` | Expired JWT | — | "Prod" | 100000 | 1 | `{"error": "Forbidden"}` | 403 |
+| TC11 | EC5, EC31 | `POST /api/products` | User JWT | — | "Prod" | 100000 | 1 | `{"error": "Forbidden"}` | 403 |
+| TC12 | EC7, EC27 | `POST /api/products` | Admin | — | "" | 100000 | 1 | Name validation error | 400 |
+| TC13 | EC8, EC27 | `POST /api/products` | Admin | — | *(256 chars)* | 100000 | 1 | Name validation error | 400 |
+| TC14 | EC10, EC28 | `POST /api/products` | Admin | — | "Prod" | 0 | 1 | Price validation error | 400 |
+| TC15 | EC11, EC28 | `POST /api/products` | Admin | — | "Prod" | -100 | 1 | Price validation error | 400 |
+| TC16 | EC12, EC28 | `POST /api/products` | Admin | — | "Prod" | *(omit)* | 1 | Price validation error | 400 |
+| TC17 | EC13, EC28 | `POST /api/products` | Admin | — | "Prod" | "abc" | 1 | Price validation error | 400 |
+| TC18 | EC15, EC29 | `POST /api/products` | Admin | — | "Prod" | 100000 | *(omit)* | Category validation error | 400 |
+| TC19 | EC16, EC29 | `POST /api/products` | Admin | — | "Prod" | 100000 | 999 | Category validation error | 400 |
+| TC20 | EC7, EC35 | `PUT /api/products/:id` | Admin | 2 | "" | 28000000 | 1 | Name validation error | 400 |
+| TC21 | EC8, EC35 | `PUT /api/products/:id` | Admin | 2 | *(256 chars)* | 28000000 | 1 | Name validation error | 400 |
+| TC22 | EC10, EC36 | `PUT /api/products/:id` | Admin | 2 | "Samsung S24" | 0 | 1 | Price validation error | 400 |
+| TC23 | EC11, EC36 | `PUT /api/products/:id` | Admin | 2 | "Samsung S24" | -1 | 1 | Price validation error | 400 |
+| TC24 | EC12, EC36 | `PUT /api/products/:id` | Admin | 2 | "Samsung S24" | *(omit)* | 1 | Price validation error | 400 |
+| TC25 | EC13, EC36 | `PUT /api/products/:id` | Admin | 2 | "Samsung S24" | "free" | 1 | Price validation error | 400 |
+| TC26 | EC15, EC37 | `PUT /api/products/:id` | Admin | 2 | "Samsung S24" | 28000000 | *(omit)* | Category validation error | 400 |
+| TC27 | EC16, EC37 | `PUT /api/products/:id` | Admin | 2 | "Samsung S24" | 28000000 | 999 | Category validation error | 400 |
+| TC28 | EC2, EC38 | `PUT /api/products/:id` | *(none)* | 2 | "Samsung S24" | 28000000 | 1 | `{"error": "Unauthorized"}` | 401 |
+| TC29 | EC5, EC39 | `PUT /api/products/:id` | User JWT | 2 | "Samsung S24" | 28000000 | 1 | `{"error": "Forbidden"}` | 403 |
+| TC30 | EC20 | `PUT /api/products/:id` | Admin | 999 | "Ghost" | 100000 | 1 | Not-found / no-op behavior *(spec silent)* | 200/4xx |
+| TC31 | EC2, EC42 | `DELETE /api/products/:id` | *(none)* | 3 | — | — | — | `{"error": "Unauthorized"}` | 401 |
+| TC32 | EC5, EC43 | `DELETE /api/products/:id` | User JWT | 3 | — | — | — | `{"error": "Forbidden"}` | 403 |
+| TC33 | EC20 | `DELETE /api/products/:id` | Admin | 999 | — | — | — | Success or not-found *(spec silent; backend returns success)* | 200 |
+| TC34 | EC21 | `DELETE /api/products/:id` | Admin | abc | — | — | — | Error / non-delete response | 4xx/5xx |
+| TC35 | EC45, EC28 | `POST /api/products` | Admin | — | "Prod" | 100000001 | 1 | Price validation error (exceeds max) | 400 |
+| TC36 | EC45, EC36 | `PUT /api/products/:id` | Admin | 2 | "Samsung S24" | 100000001 | 1 | Price validation error (exceeds max) | 400 |
+
 
 ### Boundary Value Analysis
+
+| Variable | LB | UB | Notes |
+| --- | --- | --- | --- |
+| **name** (length) | 1 char | 255 chars | FR-15 explicit |
+| **price** (VND) | 1 | 100,000,000 | Best-practice UB; aligned with FR-08 |
+
+**Method:** Hold all other fields at valid defaults when testing one variable (`POST`/`PUT`, Admin JWT, `category_id=1`).
+
+#### Partition: name length (1 ≤ length ≤ 255) — Create
+
+| #TC | Partition | JWT | name | price | category_id | Expected Output | HTTP | BVA Point |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| BVA1 | name length < LB | Admin | `""` *(length 0)* | 100000 | 1 | Name validation error | 400 | LB−1 |
+| BVA2 | 1 ≤ name ≤ 255 | Admin | `"A"` *(length 1)* | 100000 | 1 | `{"message": "Product created", "id": <n>}` | 200 | LB |
+| BVA3 | 1 ≤ name ≤ 255 | Admin | `"AB"` *(length 2)* | 100000 | 1 | `{"message": "Product created", "id": <n>}` | 200 | LB+1 |
+| BVA4 | 1 ≤ name ≤ 255 | Admin | `"BVA"` × 42 + `"X"` *(128 chars)* | 100000 | 1 | `{"message": "Product created", "id": <n>}` | 200 | Interior |
+| BVA5 | 1 ≤ name ≤ 255 | Admin | `"C"` × 254 *(254 chars)* | 100000 | 1 | `{"message": "Product created", "id": <n>}` | 200 | UB−1 |
+| BVA6 | 1 ≤ name ≤ 255 | Admin | `"D"` × 255 *(255 chars)* | 100000 | 1 | `{"message": "Product created", "id": <n>}` | 200 | UB |
+| BVA7 | name length > UB | Admin | `"E"` × 256 *(256 chars)* | 100000 | 1 | Name validation error | 400 | UB+1 |
+
+#### Partition: price (1 ≤ price ≤ 100,000,000) — Create
+
+| #TC | Partition | JWT | name | price | category_id | Expected Output | HTTP | BVA Point |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| BVA8 | price < LB | Admin | "BVA Price Test" | 0 | 1 | Price validation error | 400 | LB−1 |
+| BVA9 | 1 ≤ price ≤ UB | Admin | "BVA Price Test" | 1 | 1 | `{"message": "Product created", "id": <n>}` | 200 | LB |
+| BVA10 | 1 ≤ price ≤ UB | Admin | "BVA Price Test" | 2 | 1 | `{"message": "Product created", "id": <n>}` | 200 | LB+1 |
+| BVA11 | 1 ≤ price ≤ UB | Admin | "BVA Price Test" | 50000000 | 1 | `{"message": "Product created", "id": <n>}` | 200 | Interior |
+| BVA12 | 1 ≤ price ≤ UB | Admin | "BVA Price Test" | 99999999 | 1 | `{"message": "Product created", "id": <n>}` | 200 | UB−1 |
+| BVA13 | 1 ≤ price ≤ UB | Admin | "BVA Price Test" | 100000000 | 1 | `{"message": "Product created", "id": <n>}` | 200 | UB |
+| BVA14 | price > UB | Admin | "BVA Price Test" | 100000001 | 1 | Price validation error | 400 | UB+1 |
+
+#### Partition: name length — Update (`PUT /api/products/:id`)
+
+| #TC | Partition | JWT | id | name | price | category_id | Expected Output | HTTP | BVA Point |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| BVA15 | name length < LB | Admin | 2 | `""` | 28000000 | 1 | Name validation error | 400 | LB−1 |
+| BVA16 | 1 ≤ name ≤ 255 | Admin | 2 | `"X"` *(length 1)* | 28000000 | 1 | `{"message": "Product updated"}` | 200 | LB |
+| BVA17 | name length > UB | Admin | 2 | `"Y"` × 256 | 28000000 | 1 | Name validation error | 400 | UB+1 |
+
+#### Partition: price — Update (`PUT /api/products/:id`)
+
+| #TC | Partition | JWT | id | name | price | category_id | Expected Output | HTTP | BVA Point |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| BVA18 | price < LB | Admin | 2 | "Samsung S24" | 0 | 1 | Price validation error | 400 | LB−1 |
+| BVA19 | 1 ≤ price ≤ UB | Admin | 2 | "Samsung S24" | 1 | 1 | `{"message": "Product updated"}` | 200 | LB |
+| BVA20 | 1 ≤ price ≤ UB | Admin | 2 | "Samsung S24" | 100000000 | 1 | `{"message": "Product updated"}` | 200 | UB |
+| BVA21 | price > UB | Admin | 2 | "Samsung S24" | 100000001 | 1 | Price validation error | 400 | UB+1 |
 
 ### AI Gap Analysis
 
