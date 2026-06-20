@@ -497,30 +497,39 @@ The system lacks proper input length constraints (such as a `maxlength` attribut
 
 ### FR-20: Product listing and search (Mobile)
 
-#### Input Variables
+#### Input Variables (Domain Testing)
 
 | # | Variable | Type | Constraints | Optional? |
 |---|----------|------|-------------|-----------|
-| I1 | `search` | String | Optional query parameter; search keyword must be **displayed safely** (no HTML rendering, must be escaped) | Yes |
+| I1 | `search` | String | Optional query parameter; 0 ≤ length ≤ 100 characters; search keyword must be **displayed safely** (no HTML rendering, must be escaped for XSS prevention) | Yes |
 
-#### Output Variables (Success Cases)
+#### Output Variables (Domain Testing)
+
+**Success Cases:**
 
 | # | Variable | Type | Description |
 |---|----------|------|-------------|
 | O1 | `products_list` | Array of Objects | Returned when API succeeds; each product contains `{id, name, price, imageUrl, description, category_id}` |
-| O2 | `product_grid` | Grid layout | Products displayed in **grid format** (not list) |
-| O3 | `product_image` | Component | Image with **proper aspect ratio** and **required `alt` attribute** containing descriptive text (not empty) |
-| O4 | `main_header` | Component/Text | Screen must contain **exactly one main header (screen title)** representing the content of the screen; must be **visually distinguishable** and **consistently positioned** |
-| O5 | `price_display` | Formatted string | Price must show `₫` symbol with thousand separators (e.g., `100.000 ₫`) |
-| O6 | `loading_state` | Boolean | Display loading indicator while fetching |
-| O7 | `empty_state_message` | String | Display message when search returns 0 results |
+| O2 | `product_name` | String | Product name displayed on UI |
+| O3 | `product_price` | Numeric | Product price returned from API (in ₫, must be formatted with thousand separators on display) |
 
-#### Output Variables (Error/Failure Cases)
+**Error/Failure Cases:**
 
 | # | Case | Output |
 |---|------|--------|
-| E1 | Network error / API failure | Display error message, no products shown |
-| E2 | Search finds no matching products | Show empty state message and/or empty grid |
+| E1 | API error / network failure | Error response from API |
+| E2 | Search returns empty result | Empty array returned from API |
+
+#### UI Requirements
+
+The following UI requirements are documented here for reference but are **outside the scope of domain testing**. They will be tested separately as GUI/UI test cases:
+
+- Products displayed in grid layout (not list)
+- Each product displays: image (with proper aspect ratio), product name, formatted price (₫ with thousand separators)
+- Loading indicator displays while fetching
+- Empty state message displays when no results found
+- Screen has exactly one main header (screen title), visually distinguishable and consistently positioned
+- Product images have valid `alt` attribute with descriptive text (not empty)
 
 ### Domain Testing
 
