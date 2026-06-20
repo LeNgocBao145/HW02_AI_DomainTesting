@@ -213,7 +213,24 @@ The system lacks proper input length constraints (such as a `maxlength` attribut
 
 ### Representative Test Cases
 
-*To be completed in Step 3*
+| #TC | Partitions Covered | JWT Token | shipping_address | total_amount | Expected Output | HTTP Status |
+|---|---|---|---|---|---|---|
+| TC1 | EC1, EC5, EC9 | Valid token | "123 Nguyen Hue, HCM" | 500000 | `{"message": "Checkout successful", "orderId": <id>}` | 200 |
+| TC2 | EC2 | (no token) | "123 Nguyen Hue, HCM" | 500000 | `{"error": "Unauthorized"}` | 401 |
+| TC3 | EC3 | "invalid.token.xyz" | "123 Nguyen Hue, HCM" | 500000 | `{"error": "Forbidden"}` | 403 |
+| TC4 | EC4 | Expired token | "123 Nguyen Hue, HCM" | 500000 | `{"error": "Forbidden"}` | 403 |
+| TC5 | EC6 | Valid token | "" (empty) | 500000 | `{"error": "shipping_address is required"}` | 400 |
+| TC6 | EC7 | Valid token | null | 500000 | `{"error": "shipping_address is required"}` | 400 |
+| TC7 | EC8 | Valid token | "   " (whitespace) | 500000 | `{"error": "shipping_address is required"}` | 400 |
+| TC8 | EC10 | Valid token | "123 Nguyen Hue, HCM" | 0 | `{"error": "total_amount must be positive"}` | 400 |
+| TC9 | EC11 | Valid token | "123 Nguyen Hue, HCM" | -50000 | `{"error": "total_amount must be positive"}` | 400 |
+| TC10 | EC12 | Valid token | "123 Nguyen Hue, HCM" | 100000001 | `{"error": "total_amount exceeds maximum limit"}` | 400 |
+| TC11 | EC13 | Valid token | "123 Nguyen Hue, HCM" | "not_a_number" | `{"error": "<validation error>"}` | 400 |
+| TC12 | EC15 | Invalid token | "123 Nguyen Hue, HCM" | 500000 | `{"error": "Unauthorized"}` | 401 |
+| TC13 | EC16 | No auth | "123 Nguyen Hue, HCM" | 500000 | `{"error": "Unauthorized"}` | 401 |
+| TC14 | EC17 | Valid token | "" (missing address) | 500000 | `{"error": "shipping_address is required"}` | 400 |
+| TC15 | EC18 | Valid token | "123 Nguyen Hue, HCM" | 0 (invalid amount) | `{"error": "total_amount must be positive"}` | 400 |
+| TC16 | EC19 | Valid token | "123 Nguyen Hue, HCM" | 500000 | `{"error": "<database error>"}` | 500 |
 
 ### Boundary Value Analysis
 
