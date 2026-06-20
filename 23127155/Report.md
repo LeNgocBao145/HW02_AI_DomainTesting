@@ -396,6 +396,45 @@ The system lacks proper input length constraints (such as a `maxlength` attribut
 | EC43 | delete_result | HTTP 403; `{"error": "Forbidden"}` *(spec-expected)* | Invalid |
 | EC44 | delete_result | HTTP 500; database error | Invalid |
 
+# Representative Test Cases
+
+| TC | Partitions Covered | Operation | JWT Token | id | name | price | category_id | Expected Output | HTTP |
+|---|---|---|---|---|---|---|---|---|---|
+| TC1 | EC22 | GET /api/products | — | — | — | — | — | JSON array of products | 200 |
+| TC2 | EC19, EC23 | GET /api/products/:id | — | 1 | — | — | — | JSON object with product fields | 200 |
+| TC3 | EC1, EC6, EC9, EC14, EC17, EC18, EC26 | POST /api/products | Admin | — | "Test Product" | 150000 | 1 | {"message": "Product created", "id": <n>} | 200 |
+| TC4 | EC1, EC6, EC9, EC14, EC19, EC33, EC34 | PUT /api/products/:id | Admin | 1 | "iPhone 15 Updated" | 31000000 | 1 | {"message": "Product updated"}; only product 1 changed | 200 |
+| TC5 | EC1, EC19, EC41 | DELETE /api/products/:id | Admin | (id from TC3) | — | — | — | {"message": "Product deleted"} | 200 |
+| TC6 | EC20, EC24 | GET /api/products/:id | — | 999 | — | — | — | {} (backend-observed) | 200 |
+| TC7 | EC21 | GET /api/products/:id | — | abc | — | — | — | Error / non-product response | 4xx/5xx |
+| TC8 | EC2, EC30 | POST /api/products | (none) | — | "Prod" | 100000 | 1 | {"error": "Unauthorized"} | 401 |
+| TC9 | EC3, EC30 | POST /api/products | Invalid JWT | — | "Prod" | 100000 | 1 | {"error": "Forbidden"} | 403 |
+| TC10 | EC4, EC30 | POST /api/products | Expired JWT | — | "Prod" | 100000 | 1 | {"error": "Forbidden"} | 403 |
+| TC11 | EC5, EC31 | POST /api/products | User JWT | — | "Prod" | 100000 | 1 | {"error": "Forbidden"} | 403 |
+| TC12 | EC7, EC27 | POST /api/products | Admin | — | "" | 100000 | 1 | Name validation error | 400 |
+| TC13 | EC8, EC27 | POST /api/products | Admin | — | (256 chars) | 100000 | 1 | Name validation error | 400 |
+| TC14 | EC10, EC28 | POST /api/products | Admin | — | "Prod" | 0 | 1 | Price validation error | 400 |
+| TC15 | EC11, EC28 | POST /api/products | Admin | — | "Prod" | -100 | 1 | Price validation error | 400 |
+| TC16 | EC12, EC28 | POST /api/products | Admin | — | "Prod" | (omit) | 1 | Price validation error | 400 |
+| TC17 | EC13, EC28 | POST /api/products | Admin | — | "Prod" | "abc" | 1 | Price validation error | 400 |
+| TC18 | EC15, EC29 | POST /api/products | Admin | — | "Prod" | 100000 | (omit) | Category validation error | 400 |
+| TC19 | EC16, EC29 | POST /api/products | Admin | — | "Prod" | 100000 | 999 | Category validation error | 400 |
+| TC20 | EC7, EC35 | PUT /api/products/:id | Admin | 2 | "" | 28000000 | 1 | Name validation error | 400 |
+| TC21 | EC8, EC35 | PUT /api/products/:id | Admin | 2 | (256 chars) | 28000000 | 1 | Name validation error | 400 |
+| TC22 | EC10, EC36 | PUT /api/products/:id | Admin | 2 | "Samsung S24" | 0 | 1 | Price validation error | 400 |
+| TC23 | EC11, EC36 | PUT /api/products/:id | Admin | 2 | "Samsung S24" | -1 | 1 | Price validation error | 400 |
+| TC24 | EC12, EC36 | PUT /api/products/:id | Admin | 2 | "Samsung S24" | (omit) | 1 | Price validation error | 400 |
+| TC25 | EC13, EC36 | PUT /api/products/:id | Admin | 2 | "Samsung S24" | "free" | 1 | Price validation error | 400 |
+| TC26 | EC15, EC37 | PUT /api/products/:id | Admin | 2 | "Samsung S24" | 28000000 | (omit) | Category validation error | 400 |
+| TC27 | EC16, EC37 | PUT /api/products/:id | Admin | 2 | "Samsung S24" | 28000000 | 999 | Category validation error | 400 |
+| TC28 | EC2, EC38 | PUT /api/products/:id | (none) | 2 | "Samsung S24" | 28000000 | 1 | {"error": "Unauthorized"} | 401 |
+| TC29 | EC5, EC39 | PUT /api/products/:id | User JWT | 2 | "Samsung S24" | 28000000 | 1 | {"error": "Forbidden"} | 403 |
+| TC30 | EC20 | PUT /api/products/:id | Admin | 999 | "Ghost" | 100000 | 1 | Not-found / no-op behavior (spec silent) | 200/4xx |
+| TC31 | EC2, EC42 | DELETE /api/products/:id | (none) | 3 | — | — | — | {"error": "Unauthorized"} | 401 |
+| TC32 | EC5, EC43 | DELETE /api/products/:id | User JWT | 3 | — | — | — | {"error": "Forbidden"} | 403 |
+| TC33 | EC20 | DELETE /api/products/:id | Admin | 999 | — | — | — | Success or not-found (spec silent; backend returns success) | 200 |
+| TC34 | EC21 | DELETE /api/products/:id | Admin | abc | — | — | — | Error / non-delete response | — |
+
 ### Boundary Value Analysis
 
 ### AI Gap Analysis
