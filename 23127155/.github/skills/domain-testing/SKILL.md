@@ -25,7 +25,22 @@ Do not proceed to the next step until the user explicitly confirms.
 
 ---
 
+Correcting an already-confirmed step
+If the user corrects an earlier, already-committed step M while reviewing a later step N:
+
+Patch step M with the minimum edit (not a full rewrite); commit: test(FR-XX): Step M - fix/amend <desc>.
+Walk forward M+1..N in order. For each: if unaffected, say "unchanged" and skip it; if affected, append/edit only the new delta (e.g. +1 EC, +1 TC) instead of regenerating the table. Full regeneration of a step only if the fix is foundational — ask first.
+Re-present step N (with delta noted) and stop at the normal confirm prompt — never auto-advance to N+1.
+Report.md: only steps already confirmed get overwritten; anything still pending stays out of Report.md.
+
+---
+
 ### Step 1 — Identify Input & Output Variables
+
+**Spec source priority:**
+1. API docs (Swagger/OpenAPI, Postman collection, etc.) if present — use this first.
+2. If no API docs exist, fall back to **backend source code only** — read the endpoint's route/controller/handler to determine input fields, validation rules, status codes, and response payload shape — plus any `README.md` or other markdown docs in the repo.
+3. **Never read frontend code** to infer input/output behavior (not even as a fallback) — frontend validation/regex can be buggy or out of sync with the backend (e.g. a flawed regex that rejects valid input), so it is not a reliable source of truth for the spec. If only frontend code exists and no backend/docs are available, stop and ask the user for the spec instead of inferring from frontend code.
 
 **What to do:**
 - Read the feature spec (from the SUT repo, docs, or user description)
@@ -105,6 +120,12 @@ test(FR-XX): Step 4 - boundary value analysis
 
 ### Step 5 — Generate Executable Test Cases
 
+**This step is optional and is not run automatically.** After Step 4 is confirmed and committed, do **not** proceed into Step 5 on your own. Instead, ask the user explicitly, e.g.:
+ 
+> Step 4 complete and committed. Step 5 (generating executable test code in the SUT repo) is optional — would you like me to proceed with it now, or stop here?
+ 
+Only begin Step 5 once the user explicitly confirms (e.g. "yes", "continue to step 5", "generate the tests"). If the user declines or doesn't ask for it, stop after Step 4 — the domain testing procedure is considered complete with Steps 1-4.
+
 **What to do:**
 - Inspect the SUT repository to determine: language, test framework, existing test structure, and available fixtures/factories
 - Combine all test cases from Step 3 (EC representatives) and Step 4 (BVA) into a single executable test file
@@ -144,16 +165,16 @@ test(FR-XX): Step 5 - generate executable test cases ([framework])
 ## Report.md Placement Summary
 
 ```
-**FR-XX: Feature Name**
+### FR-XX: Feature Name
 
 [Step 1 output — inputs & outputs]
 
-**Domain Testing**
+### Domain Testing
 
 [Step 2 output — equivalence classes]
 [Step 3 output — representative test cases]
 
-**Boundary Value Analysis**
+### Boundary Value Analysis
 
 [Step 4 output — BVA test cases]
 ```

@@ -97,6 +97,51 @@
 | BVA9 | special char boundary | Nguyen Van BVA9 | bva9@eshop.com | Password123@ | Password123@ | Success: registered | Valid special char (@) |
 | BVA10 | special char boundary | Nguyen Van BVA10 | bva10@eshop.com | Password123# | Password123# | Error: password does not meet requirements | Invalid special char (#) |
 
+### AI Gap Analysis
+
+During the test design phase, the AI assistant completely failed to generate test cases evaluating the maximum boundary limits and input length validation for the Name and Email input fields (e.g., injecting payloads ranging from 1,000 to 10,000 characters).
+
+**Reason**: The failure of the AI tool to identify these critical edge cases can be attributed to the following factors:
+
+**Context-Bound Rigidness**: The AI operates strictly as a context-driven engine. Because the provided System Under Test (SUT) specification in `README.md` that the AI automatically read it did not explicitly define an upper bound limit for these fields, the AI treated the domain as infinite.
+
+**Inability to Infer Implicit Requirements**: AI models lack intuitive software engineering foresight. They struggle to autonomously account for Implicit Requirements—such as database architecture constraints (e.g., VARCHAR(255) limitations), user interface layout structural integrity, and security vulnerabilities (e.g., Buffer Overflow or Denial of Service attacks)—unless explicitly instructed to do so.
+
+**Human Mitigation & Adjustments**: To close this gap, human intervention was required. I leveraged industry standards and defensive testing principles to manually introduce extreme upper-bound test cases into the final test suite to verify system resilience against abnormal inputs.
+
+### Bug reporting
+
+> **GitHub Issue Link:** `https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/1`
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-001 |
+| **Title** | HTTP 413 (Payload Too Large) Unhandled Exception via Excessive Character Input in "Họ Tên" Field |
+| **Severity** | Medium |
+| **Priority** | High |
+| **Feature Pool** | Pool A — FR-01: Account registration |
+
+#### Description
+The system lacks proper input length constraints (such as a `maxlength` attribute on the frontend or data validation on the backend gateway) for the **"Họ Tên"** (Full Name) field. When an excessively long text string is submitted, the application request size exceeds the web server's payload configuration threshold, triggering a raw network error instead of a standard validation response.
+
+#### Steps to Reproduce
+1. Access the Account Registration page (`/register`) of the EShop SUT.
+2. In the **"Họ Tên"** field, input an extraordinarily long sequence of characters (e.g., repeating the character 'a' thousands of times).
+3. Provide valid credentials for the **Email** (`abc@gmail.com`) and **Mật khẩu** fields.
+4. Click the **"Đăng Ký"** button.
+
+#### Expected Result
+* **Frontend:** The text field should prevent typing beyond a reasonable threshold (e.g., 100–255 characters) via client-side controls.
+* **Backend:** If submitted, the validation layer should gracefully reject the request with an HTTP 400 (Bad Request) status and supply an explicit message, such as *"Name is too long."*
+
+#### Actual Result
+* **User Interface:** The form submission fails, and the UI reveals a generic, unhelpful alert message: **"Đăng ký thất bại."**
+* **Browser Developer Tools (F12 Console):** The server completely rejects the transmission at the network/middleware tier, throwing a fatal error: `Failed to load resource: the server responded with a status of 413 (Payload Too Large)` targeting the `/api/register` endpoint.
+
+#### Attachments
+  ![Account Registration Exception Proof](bug_screenshots/BUG-FR01-001.png)
+
 ### Pool B  Shopping Cart and Checkout
 
 ### FR-08: Checkout
@@ -104,6 +149,10 @@
 ### Domain Testing
 
 ### Boundary Value Analysis
+
+### AI Gap Analysis
+
+### Bug reporting
 
 ### Pool C  Web Admin
 
@@ -113,6 +162,10 @@
 
 ### Boundary Value Analysis
 
+### AI Gap Analysis
+
+### Bug reporting
+
 ### Pool D  Mobile App
 
 ### FR: Product listing and search
@@ -120,3 +173,7 @@
 ### Domain Testing
 
 ### Boundary Value Analysis
+
+### AI Gap Analysis
+
+### Bug reporting

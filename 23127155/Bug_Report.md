@@ -1,0 +1,1 @@
+FR-01 name and email don't have max length
