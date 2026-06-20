@@ -111,42 +111,78 @@ During the test design phase, the AI assistant completely failed to generate tes
 
 ### Bug reporting
 
-> **GitHub Issue Link:** `https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/1`
-
-#### Bug Metadata
-| Attribute | Details |
-| :--- | :--- |
-| **Bug ID** | BUG-FR01-001 |
-| **Title** | HTTP 413 (Payload Too Large) Unhandled Exception via Excessive Character Input in "Họ Tên" Field |
-| **Severity** | Medium |
-| **Priority** | High |
-| **Feature Pool** | Pool A — FR-01: Account registration |
-
-#### Description
-The system lacks proper input length constraints (such as a `maxlength` attribute on the frontend or data validation on the backend gateway) for the **"Họ Tên"** (Full Name) field. When an excessively long text string is submitted, the application request size exceeds the web server's payload configuration threshold, triggering a raw network error instead of a standard validation response.
-
-#### Steps to Reproduce
-1. Access the Account Registration page (`/register`) of the EShop SUT.
-2. In the **"Họ Tên"** field, input an extraordinarily long sequence of characters (e.g., repeating the character 'a' thousands of times).
-3. Provide valid credentials for the **Email** (`abc@gmail.com`) and **Mật khẩu** fields.
-4. Click the **"Đăng Ký"** button.
-
-#### Expected Result
-* **Frontend:** The text field should prevent typing beyond a reasonable threshold (e.g., 100–255 characters) via client-side controls.
-* **Backend:** If submitted, the validation layer should gracefully reject the request with an HTTP 400 (Bad Request) status and supply an explicit message, such as *"Name is too long."*
-
-#### Actual Result
-* **User Interface:** The form submission fails, and the UI reveals a generic, unhelpful alert message: **"Đăng ký thất bại."**
-* **Browser Developer Tools (F12 Console):** The server completely rejects the transmission at the network/middleware tier, throwing a fatal error: `Failed to load resource: the server responded with a status of 413 (Payload Too Large)` targeting the `/api/register` endpoint.
-
-#### Attachments
-  ![Account Registration Exception Proof](bug_screenshots/BUG-FR01-001.png)
-
 ### Pool B  Shopping Cart and Checkout
 
 ### FR-08: Checkout
 
+### Input Variables
+
+| # | Variable | Type | Constraints | Optional |
+| --- | --- | --- | --- | --- |
+| 1 | **Authentication Token** (JWT) | String | Valid JWT token; user must be logged in | No |
+| 2 | **shipping_address** | String | Non-empty; must contain valid delivery address | **No** |
+| 3 | **total_amount** | Number | Positive integer (VND); 1 ≤ total_amount ≤ 100,000,000 | No |
+
+> **Out of Scope for FR-08:**
+> - `cart` items array (FR-07: Shopping Cart)
+> - `coupon_id` / coupon application (FR-09: Coupon validation & discount)
+
+### Output Variables
+
+| # | Variable | Type | Value | Status |
+| --- | --- | --- | --- | --- |
+| 1 | **message** | String | "Checkout successful" | Success |
+| 2 | **orderId** | Integer | New order ID (≥ 1) | Success |
+| 3 | **error** | String | "Unauthorized" | Error (401) |
+| 4 | **error** | String | "Forbidden" | Error (403) |
+| 5 | **error** | String | "shipping_address is required" | Error (400) |
+| 6 | **error** | String | "total_amount must be positive" | Error (400) |
+| 7 | **error** | String | "total_amount exceeds maximum limit" | Error (400) |
+| 8 | **error** | String | Database error message | Error (500) |
+
+### UI/Frontend Requirements (FR-08)
+
+| # | Requirement | Details |
+| --- | --- | --- |
+| 1 | Display full item list | Show all products in cart: name, unit price, quantity, subtotal for each item |
+| 2 | Automatic total calculation | System auto-calculates `total_amount` from cart; **NO manual editing** |
+| 3 | Shipping address input | Mandatory field; UI must validate non-empty address |
+| 4 | Success confirmation | Display success message with orderId; navigate to order confirmation page |
+| 5 | Cart clearance | After successful checkout, cart must be cleared (empty); user sees empty cart on next visit |
+
 ### Domain Testing
+
+### Equivalence Classes
+
+| EC | Variable | Class | Valid/Invalid |
+|---|---|---|---|
+| **Input - Authentication Token** |
+| EC1 | Authentication Token | Valid JWT token; user is authenticated | Valid |
+| EC2 | Authentication Token | No token provided (missing from header) | Invalid |
+| EC3 | Authentication Token | Invalid/malformed JWT token | Invalid |
+| EC4 | Authentication Token | Expired JWT token | Invalid |
+| **Input - shipping_address** |
+| EC5 | shipping_address | Non-empty string with valid address content | Valid |
+| EC6 | shipping_address | Empty string ("") | Invalid |
+| EC7 | shipping_address | Null or undefined | Invalid |
+| EC8 | shipping_address | Whitespace only ("   ") | Invalid |
+| **Input - total_amount** |
+| EC9 | total_amount | 1 ≤ total_amount ≤ 100,000,000 (valid range) | Valid |
+| EC10 | total_amount | total_amount = 0 | Invalid |
+| EC11 | total_amount | total_amount < 0 (negative) | Invalid |
+| EC12 | total_amount | total_amount > 100,000,000 (exceeds max) | Invalid |
+| EC13 | total_amount | total_amount is not a number (string, null, object) | Invalid |
+| **Output - HTTP Response** |
+| EC14 | HTTP 200 Success | `{"message": "Checkout successful", "orderId": <number>}` | Valid |
+| EC15 | HTTP 401 Unauthorized | `{"error": "Unauthorized"}` | Invalid Output |
+| EC16 | HTTP 403 Forbidden | `{"error": "Forbidden"}` | Invalid Output |
+| EC17 | HTTP 400 Bad Request | `{"error": "shipping_address is required"}` | Invalid Output |
+| EC18 | HTTP 400 Bad Request | `{"error": "total_amount must be positive"}` or related amount error | Invalid Output |
+| EC19 | HTTP 500 Server Error | `{"error": "<database error message>"}` | Invalid Output |
+
+### Representative Test Cases
+
+*To be completed in Step 3*
 
 ### Boundary Value Analysis
 
