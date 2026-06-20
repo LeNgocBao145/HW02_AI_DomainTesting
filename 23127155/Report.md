@@ -261,9 +261,6 @@ The system lacks proper input length constraints (such as a `maxlength` attribut
 
 ### FR-15: Product management CRUD
 
-**Scope:** Admin Product CRUD — Create, Read (list + detail), Update, Delete.
-**Out of scope:** `?search=` query param, FR-16 CSV import.
-
 ### Input Variables
 
 #### A. Access control — Create / Update / Delete only (FR-12)
@@ -338,6 +335,66 @@ The system lacks proper input length constraints (such as a `maxlength` attribut
 | E10 | **server_error** | `500` + `{"error": "<db message>"}` | — |
 
 ### Domain Testing
+
+### Equivalence Classes
+
+| EC | Variable | Class | Valid/Invalid |
+| --- | --- | --- | --- |
+| **Input — Authorization Token** *(POST / PUT / DELETE)* |
+| EC1 | Authorization Token | Valid JWT; `role = 'admin'` | Valid |
+| EC2 | Authorization Token | No token provided (missing `Authorization` header) | Invalid |
+| EC3 | Authorization Token | Invalid / malformed JWT | Invalid |
+| EC4 | Authorization Token | Expired JWT | Invalid |
+| EC5 | Authorization Token | Valid JWT; `role ≠ 'admin'` (regular user) | Invalid |
+| **Input — name** *(POST / PUT body)* |
+| EC6 | name | Non-empty string; 1 ≤ length ≤ 255 | Valid |
+| EC7 | name | Empty string `""` or field missing | Invalid |
+| EC8 | name | Length > 255 characters | Invalid |
+| **Input — price** *(POST / PUT body)* |
+| EC9 | price | Numeric; `price > 0` | Valid |
+| EC10 | price | `price = 0` | Invalid |
+| EC11 | price | `price < 0` (negative) | Invalid |
+| EC12 | price | Field missing or `undefined` | Invalid |
+| EC13 | price | Not a number (string, `null`, object, array) | Invalid |
+| **Input — category_id** *(POST / PUT body)* |
+| EC14 | category_id | Integer referencing an existing category (e.g. 1, 2, 3) | Valid |
+| EC15 | category_id | Field missing or `null` | Invalid |
+| EC16 | category_id | Integer not found in categories table (e.g. 999) | Invalid |
+| **Input — description** *(POST / PUT body, optional)* |
+| EC17 | description | Any string value, including empty or omitted | Valid |
+| **Input — imageUrl** *(POST / PUT body, optional)* |
+| EC18 | imageUrl | Any string value, including empty or omitted | Valid |
+| **Input — id** *(GET detail / PUT / DELETE path param)* |
+| EC19 | id | Integer referencing an existing product | Valid |
+| EC20 | id | Integer not found in products table | Invalid |
+| EC21 | id | Non-numeric value (e.g. `"abc"`) | Invalid |
+| **Output — Read (GET)** |
+| EC22 | product_list | HTTP 200; JSON array of product objects | Valid |
+| EC23 | product_detail | HTTP 200; JSON object with product fields | Valid |
+| EC24 | product_detail | HTTP 200; empty object `{}` *(backend-observed when id not found; spec silent)* | Invalid |
+| EC25 | read_result | HTTP 500; database error | Invalid |
+| **Output — Create (POST)** |
+| EC26 | create_result | HTTP 200; `{"message": "Product created", "id": <number>}` | Valid |
+| EC27 | create_result | HTTP 400; name validation failure *(spec-expected)* | Invalid |
+| EC28 | create_result | HTTP 400; price validation failure *(spec-expected)* | Invalid |
+| EC29 | create_result | HTTP 400; category validation failure *(spec-expected)* | Invalid |
+| EC30 | create_result | HTTP 401; `{"error": "Unauthorized"}` *(spec-expected, FR-12)* | Invalid |
+| EC31 | create_result | HTTP 403; `{"error": "Forbidden"}` *(spec-expected, FR-12)* | Invalid |
+| EC32 | create_result | HTTP 500; database error | Invalid |
+| **Output — Update (PUT)** |
+| EC33 | update_result | HTTP 200; `{"message": "Product updated"}` | Valid |
+| EC34 | update_isolation | Only the target product changes; all other products unchanged *(FR-15)* | Valid |
+| EC35 | update_result | HTTP 400; name validation failure *(spec-expected)* | Invalid |
+| EC36 | update_result | HTTP 400; price validation failure *(spec-expected)* | Invalid |
+| EC37 | update_result | HTTP 400; category validation failure *(spec-expected)* | Invalid |
+| EC38 | update_result | HTTP 401; `{"error": "Unauthorized"}` *(spec-expected)* | Invalid |
+| EC39 | update_result | HTTP 403; `{"error": "Forbidden"}` *(spec-expected)* | Invalid |
+| EC40 | update_result | HTTP 500; database error | Invalid |
+| **Output — Delete (DELETE)** |
+| EC41 | delete_result | HTTP 200; `{"message": "Product deleted"}` | Valid |
+| EC42 | delete_result | HTTP 401; `{"error": "Unauthorized"}` *(spec-expected)* | Invalid |
+| EC43 | delete_result | HTTP 403; `{"error": "Forbidden"}` *(spec-expected)* | Invalid |
+| EC44 | delete_result | HTTP 500; database error | Invalid |
 
 ### Boundary Value Analysis
 
