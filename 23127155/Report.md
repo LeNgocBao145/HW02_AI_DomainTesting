@@ -261,6 +261,82 @@ The system lacks proper input length constraints (such as a `maxlength` attribut
 
 ### FR-15: Product management CRUD
 
+**Scope:** Admin Product CRUD — Create, Read (list + detail), Update, Delete.
+**Out of scope:** `?search=` query param, FR-16 CSV import.
+
+### Input Variables
+
+#### A. Access control — Create / Update / Delete only (FR-12)
+
+| # | Variable | Type | Constraints | Required |
+| --- | --- | --- | --- | --- |
+| A1 | **Authorization Token** (JWT) | String (`Authorization: Bearer <token>`) | Valid JWT; `role = 'admin'` | Yes |
+| A2 | **Token state** | — | Missing / invalid / expired / non-admin (`role ≠ 'admin'`) | — |
+
+#### B. Request body — Create (`POST`) & Update (`PUT`)
+
+| # | Variable | Type | Constraints (FR-15) | Required |
+| --- | --- | --- | --- | --- |
+| B1 | **name** | String | Non-empty; max 255 characters | Yes |
+| B2 | **price** | Number | Positive (`> 0`) | Yes |
+| B3 | **category_id** | Integer | Must exist in seeded categories (`GET /api/categories`) | Yes |
+| B4 | **description** | String | No FR-15 constraint | No |
+| B5 | **imageUrl** | String | No FR-15 constraint | No |
+
+#### C. Path parameter — Read / Update / Delete
+
+| # | Variable | Type | Constraints | Required |
+| --- | --- | --- | --- | --- |
+| C1 | **id** (`:id`) | Integer | Product identifier | Yes (GET detail, PUT, DELETE) |
+
+#### D. Business rule (FR-15)
+
+| # | Rule | Description |
+| --- | --- | --- |
+| D1 | **Update isolation** | `PUT /api/products/:id` must change only the target product; all others remain unchanged |
+
+### Output Variables
+
+#### Success (backend-observed where documented)
+
+| # | Variable | Value / Behavior | Operation |
+| --- | --- | --- | --- |
+| O1 | **product_list** | JSON array of products | `GET /api/products` |
+| O2 | **product_detail** | JSON object (product fields) | `GET /api/products/:id` |
+| O3 | **create_result** | `{"message": "Product created", "id": <number>}` | `POST` |
+| O4 | **update_result** | `{"message": "Product updated"}` | `PUT` |
+| O5 | **delete_result** | `{"message": "Product deleted"}` | `DELETE` |
+| O6 | **isolation_verified** | Only target product changed after PUT | `PUT` + `GET` compare |
+
+#### Errors — Access control (FR-12, spec-expected)
+
+| # | Variable | Expected behavior | HTTP |
+| --- | --- | --- | --- |
+| E1 | **auth_error** | No token or invalid token | 401 `{"error": "Unauthorized"}` |
+| E2 | **forbidden_error** | Valid token, non-admin role | 403 `{"error": "Forbidden"}` |
+
+> Backend currently does **not** enforce auth on product mutate endpoints — tests against FR-12 may fail (bug).
+
+#### Errors — Input validation (FR-15, spec-expected)
+
+| # | Variable | Trigger condition | HTTP (expected per spec) |
+| --- | --- | --- | --- |
+| E3 | **name_empty_error** | `name` missing or empty | 400 |
+| E4 | **name_too_long_error** | `name` length > 255 | 400 |
+| E5 | **price_invalid_error** | `price` missing, = 0, negative, or non-numeric | 400 |
+| E6 | **category_missing_error** | `category_id` missing or null | 400 |
+| E7 | **category_invalid_error** | `category_id` not in system | 400 |
+
+> Backend currently performs **no validation** — exact error messages are undefined in spec; Steps 2–4 use behavioral descriptions.
+
+#### Other
+
+| # | Situation | Backend-observed | Spec |
+| --- | --- | --- | --- |
+| E8 | `id` not found (GET) | `200` + `{}` | Not defined |
+| E9 | `id` not found (PUT/DELETE) | Still returns success message | Not defined |
+| E10 | **server_error** | `500` + `{"error": "<db message>"}` | — |
+
 ### Domain Testing
 
 ### Boundary Value Analysis
