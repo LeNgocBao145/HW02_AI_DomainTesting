@@ -573,6 +573,25 @@ The following UI requirements are documented here for reference but are **outsid
 
 ### Boundary Value Analysis
 
+#### Partition: search keyword length (0 ≤ length ≤ 100)
+
+| #TC | Partition | search (length) | Expected Output | BVA Point | Notes |
+|---|---|---|---|---|---|
+| BVA1 | 0 ≤ length ≤ 100 | "" (length 0) | Array of all products from API | LB | Lower boundary — empty search shows all products |
+| BVA2 | 0 ≤ length ≤ 100 | "a" (length 1) | Products matching single character "a" | LB+1 | Just above lower boundary |
+| BVA3 | 0 ≤ length ≤ 100 | "iPhone 15 Pro Max Mobile" (length ~25) | Products matching keyword | Interior | Well inside valid range |
+| BVA4 | 0 ≤ length ≤ 100 | "X" × 99 (length 99) | Products matching (or empty); API search processes 99-char keyword | UB−1 | Just below upper boundary |
+| BVA5 | 0 ≤ length ≤ 100 | "Y" × 100 (length 100) | Products matching (or empty); API search processes exactly 100-char keyword | UB | Upper boundary — max allowed length |
+| BVA6 | length > UB | "Z" × 101 (length 101) | API validation error / truncate / reject | UB+1 | Just above upper boundary — exceeds constraint |
+
+**Boundary Points Covered:**
+- **LB**: length = 0 (exact lower boundary — empty search)
+- **LB+1**: length = 1 (just above lower boundary)
+- **Interior**: length ≈ 25 (well inside valid range)
+- **UB−1**: length = 99 (just below upper boundary)
+- **UB**: length = 100 (exact upper boundary)
+- **UB+1**: length = 101 (just above upper boundary — invalid)
+
 ### AI Gap Analysis
 
 ### Bug reporting
