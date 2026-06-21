@@ -19,7 +19,13 @@ When the user provides a feature to test, execute the steps below **in order**. 
 
 > **Step N complete.** Please review and type `continue` (or provide corrections) to proceed to Step N+1.
 
-Do not proceed to the next step until the user explicitly confirms.
+Do not proceed to the next step until the user explicitly confirms. Do not write a step's output into `Report.md` until the user confirms that step — keep it in the conversation only until then.
+ 
+**On confirmation, "write to Report.md" and "git commit" are a single atomic action — never do one without the other, in this order:**
+1. Write the step's output into `Report.md` at the location specified for that step.
+2. Immediately run the corresponding `git add` + `git commit` command for that step (commit message given per-step below).
+3. Only after both 1 and 2 are done, output the "Step N complete... type `continue`" prompt for the *next* step.
+If step 2 (the actual `git commit` shell command) is skipped, the step is **not** considered complete — do not present it to the user as done, and do not move on. Treat "user confirmed" as triggering a checklist of exactly these two file-system actions, not just a chat reply.
 
 **Ask, don't assume.** If the feature spec is missing, ambiguous, or incomplete at any step — unclear input ranges, unspecified error messages, undefined data types, missing business rules, unknown tech stack, etc. — **stop and ask the user** for clarification before producing output for that step. Never invent constraints, ranges, error messages, or behavior that were not stated in the spec or confirmed by the user.
 
@@ -38,10 +44,10 @@ Report.md: only steps already confirmed get overwritten; anything still pending 
 ### Step 1 — Identify Input & Output Variables
 
 **Spec source priority:**
-1. **System Requirements Specification (SRS) in markdown files** in the project (e.g. `README.md`, `docs/*.md`, `SRS.md`, or similar) — read this first to establish the feature's intended behavior.
-2. API docs (Swagger/OpenAPI, Postman collection, etc.) if present — use to confirm/fill in exact request/response shape, status codes, field names.
-3. If neither of the above fully covers the feature, fall back to **backend source code only** — read the endpoint's route/controller/handler to determine input fields, validation rules, status codes, and response payload shape.
-3. **Never read frontend code** to infer input/output behavior (not even as a fallback) — frontend validation/regex can be buggy or out of sync with the backend (e.g. a flawed regex that rejects valid input), so it is not a reliable source of truth for the spec. If only frontend code exists and no backend/docs are available, stop and ask the user for the spec instead of inferring from frontend code.
+1. **Markdown specs in the project** — `README.md` (System Requirements Specification) and `api_specification.md` (or similarly named API spec file) are the primary source of truth. Read these first and use them as-is; this is black-box testing, so the spec — not the implementation — defines expected behavior.
+2. Other API docs if present (Swagger/OpenAPI, Postman collection) — same tier as #1, use to fill in any detail the markdown specs don't cover.
+3. **Only if the above sources are missing or genuinely incomplete** for the feature being tested (e.g. a constraint or error case isn't documented anywhere) — fall back to reading **backend source code only** (route/controller/handler) to fill that specific gap. Don't read backend code if the docs already cover the feature; note any gap to the user rather than silently switching to code-reading by default.
+4. **Never read frontend code** to infer input/output behavior, under any circumstance — frontend validation/regex can be buggy or out of sync with the backend (e.g. a flawed regex that rejects valid input), so it is not a reliable source of truth for the spec. If the docs are incomplete and there's no backend access either, stop and ask the user for the spec instead of inferring from frontend code.
 
 **What to do:**
 - Read the feature spec (from the SUT repo, docs, or user description)

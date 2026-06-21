@@ -8,9 +8,9 @@
 
 | # | Variable | Type | Constraints |
 | --- | --- | --- | --- |
-| 1 | **name** | String | Required, non-empty |
-| 2 | **email** | String | Required, valid format (`user@domain.com`), must be unique in system |
-| 3 | **password** | String | Required, min 8 chars, ≥1 uppercase, ≥1 lowercase, ≥1 digit, ≥1 special char (`@`, `$`, `!`, `%`, `*`, `?`, `&`) |
+| 1 | **name** | String | Required, non-empty, max 255 characters |
+| 2 | **email** | String | Required, valid format (`user@domain.com`), must be unique in system, max 255 characters |
+| 3 | **password** | String | Required, min 8 chars, max 128 chars, ≥1 uppercase, ≥1 lowercase, ≥1 digit, ≥1 special char (`@`, `$`, `!`, `%`, `*`, `?`, `&`) |
 | 4 | **confirmPassword** | String | Required, must exactly match `password` field |
 
 ### Output Variables
@@ -34,21 +34,24 @@
 | EC | Variable | Class | Valid/Invalid |
 | --- | --- | --- | --- |
 | **Input - Name** |
-| EC1 | name | Non-empty string | Valid |
+| EC1 | name | Non-empty string, 1 ≤ length ≤ 255 | Valid |
 | EC2 | name | Empty string | Invalid |
+| EC2a | name | Length > 255 characters | Invalid |
 | **Input - Email** |
 | EC3 | email | Empty string | Invalid |
-| EC4 | email | Valid format (`user@domain.com`) and unique | Valid |
+| EC4 | email | Valid format (`user@domain.com`), unique, length ≤ 255 | Valid |
 | EC5 | email | Invalid format (missing @, malformed domain, etc.) | Invalid |
 | EC6 | email | Valid format but already exists in system (duplicate) | Invalid |
+| EC6a | email | Length > 255 characters | Invalid |
 | **Input - Password** |
 | EC7 | password | Empty string | Invalid |
-| EC8 | password | Length ≥ 8, ≥1 uppercase, ≥1 lowercase, ≥1 digit, ≥1 special char | Valid |
+| EC8 | password | Length 8-128, ≥1 uppercase, ≥1 lowercase, ≥1 digit, ≥1 special char | Valid |
 | EC9 | password | Length < 8 characters | Invalid |
 | EC10 | password | Length ≥ 8 but missing ≥1 uppercase letter | Invalid |
 | EC11 | password | Length ≥ 8 but missing ≥1 lowercase letter | Invalid |
 | EC12 | password | Length ≥ 8 but missing ≥1 digit | Invalid |
 | EC13 | password | Length ≥ 8 but missing ≥1 special char | Invalid |
+| EC13a | password | Length > 128 characters | Invalid |
 | **Input - Confirm Password** |
 | EC14 | confirmPassword | Empty string | Invalid |
 | EC15 | confirmPassword | Exactly matches password | Valid |
@@ -56,13 +59,16 @@
 | **Output** |
 | EC17 | registration_result | Success: all inputs valid → `{"message": "User registered successfully", "id": <id>}` + redirect to login | Valid |
 | EC18 | registration_result | Error: name empty | Invalid |
-| EC19 | registration_result | Error: email empty | Invalid |
-| EC20 | registration_result | Error: email format invalid | Invalid |
-| EC21 | registration_result | Error: email already exists | Invalid |
-| EC22 | registration_result | Error: password empty | Invalid |
-| EC23 | registration_result | Error: password does not meet requirements | Invalid |
-| EC24 | registration_result | Error: confirmPassword empty | Invalid |
-| EC25 | registration_result | Error: confirmPassword mismatch | Invalid |
+| EC19 | registration_result | Error: name too long | Invalid |
+| EC20 | registration_result | Error: email empty | Invalid |
+| EC21 | registration_result | Error: email too long | Invalid |
+| EC22 | registration_result | Error: email format invalid | Invalid |
+| EC23 | registration_result | Error: email already exists | Invalid |
+| EC24 | registration_result | Error: password empty | Invalid |
+| EC25 | registration_result | Error: password does not meet requirements | Invalid |
+| EC25a | registration_result | Error: password too long | Invalid |
+| EC26 | registration_result | Error: confirmPassword empty | Invalid |
+| EC27 | registration_result | Error: confirmPassword mismatch | Invalid |
 
 ### Representative Test Cases
 
@@ -70,32 +76,40 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | TC1 | EC1, EC4, EC8, EC15, EC17 | Nguyen Van A | newuser@eshop.com | Password123! | Password123! | Success: registered, redirect to login |
 | TC2 | EC2, EC18 | (empty) | test1@eshop.com | Password123! | Password123! | Error: name is empty |
-| TC3 | EC3, EC19 | Nguyen Van B | (empty) | Password123! | Password123! | Error: email is empty |
-| TC4 | EC5, EC20 | Nguyen Van C | invalidemail | Password123! | Password123! | Error: invalid email format |
-| TC5 | EC6, EC21 | Nguyen Van D | admin@eshop.com | Password123! | Password123! | Error: email already exists |
-| TC6 | EC7, EC22 | Nguyen Van E | test2@eshop.com | (empty) | (empty) | Error: password is empty |
-| TC7 | EC9, EC23 | Nguyen Van F | test3@eshop.com | Pass1! | Pass1! | Error: password does not meet requirements (too short) |
-| TC8 | EC10, EC23 | Nguyen Van G | test4@eshop.com | password123! | password123! | Error: password does not meet requirements (missing uppercase) |
-| TC9 | EC11, EC23 | Nguyen Van H | test5@eshop.com | PASSWORD123! | PASSWORD123! | Error: password does not meet requirements (missing lowercase) |
-| TC10 | EC12, EC23 | Nguyen Van I | test6@eshop.com | Password! | Password! | Error: password does not meet requirements (missing digit) |
-| TC11 | EC13, EC23 | Nguyen Van J | test7@eshop.com | Password123 | Password123 | Error: password does not meet requirements (missing special char) |
-| TC12 | EC14, EC24 | Nguyen Van K | test8@eshop.com | Password123! | (empty) | Error: confirmPassword is empty |
-| TC13 | EC16, EC25 | Nguyen Van L | test9@eshop.com | Password123! | Password456! | Error: confirmPassword does not match password |
+| TC3 | EC3, EC20 | Nguyen Van B | (empty) | Password123! | Password123! | Error: email is empty |
+| TC4 | EC5, EC22 | Nguyen Van C | invalidemail | Password123! | Password123! | Error: invalid email format |
+| TC5 | EC6, EC23 | Nguyen Van D | admin@eshop.com | Password123! | Password123! | Error: email already exists |
+| TC6 | EC7, EC24 | Nguyen Van E | test3@eshop.com | (empty) | (empty) | Error: password is empty |
+| TC7 | EC10, EC25 | Nguyen Van F | test4@eshop.com | password123! | password123! | Error: password does not meet requirements (missing uppercase) |
+| TC8 | EC11, EC25 | Nguyen Van G | test5@eshop.com | PASSWORD123! | PASSWORD123! | Error: password does not meet requirements (missing lowercase) |
+| TC9 | EC12, EC25 | Nguyen Van H | test6@eshop.com | Password! | Password! | Error: password does not meet requirements (missing digit) |
+| TC10 | EC13, EC25 | Nguyen Van I | test7@eshop.com | Password123 | Password123 | Error: password does not meet requirements (missing special char) |
+| TC11 | EC14, EC26 | Nguyen Van J | test8@eshop.com | Password123! | (empty) | Error: confirmPassword is empty |
+| TC12 | EC16, EC27 | Nguyen Van K | test9@eshop.com | Password123! | Password456! | Error: confirmPassword does not match password |
 
 ### Boundary Value Analysis
 
 | #TC | Partition | name | email | password | confirmPassword | Expected Output | BVA Point |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| BVA1 | name length | (empty) | bva1@eshop.com | Password123! | Password123! | Error: name is empty | LB−1 (length=0) |
-| BVA2 | name length | A | bva2@eshop.com | Password123! | Password123! | Success: registered | LB (length=1) |
-| BVA3 | name length | AB | bva3@eshop.com | Password123! | Password123! | Success: registered | LB+1 (length=2) |
-| BVA4 | name length | John Doe Smith | bva4@eshop.com | Password123! | Password123! | Success: registered | Interior (length=14) |
-| BVA5 | password length | Nguyen Van BVA5 | bva5@eshop.com | Passw1@ | Passw1@ | Error: password too short | LB−1 (length=7) |
-| BVA6 | password length | Nguyen Van BVA6 | bva6@eshop.com | Passwo1@ | Passwo1@ | Success: registered | LB (length=8) |
-| BVA7 | password length | Nguyen Van BVA7 | bva7@eshop.com | Passwor1@ | Passwor1@ | Success: registered | LB+1 (length=9) |
-| BVA8 | password length | Nguyen Van BVA8 | bva8@eshop.com | Password123456! | Password123456! | Success: registered | Interior (length=15) |
-| BVA9 | special char boundary | Nguyen Van BVA9 | bva9@eshop.com | Password123@ | Password123@ | Success: registered | Valid special char (@) |
-| BVA10 | special char boundary | Nguyen Van BVA10 | bva10@eshop.com | Password123# | Password123# | Error: password does not meet requirements | Invalid special char (#) |
+| BVA1 | name length | A | bva1@eshop.com | Password123! | Password123! | Success: registered | LB (length=1) |
+| BVA2 | name length | AB | bva2@eshop.com | Password123! | Password123! | Success: registered | LB+1 (length=2) |
+| BVA3 | name length | *(100 chars 'X')* | bva3@eshop.com | Password123! | Password123! | Success: registered | Interior (length=100) |
+| BVA4 | name length | *(254 chars 'C')* | bva4@eshop.com | Password123! | Password123! | Success: registered | UB−1 (length=254) |
+| BVA5 | name length | *(255 chars 'D')* | bva5@eshop.com | Password123! | Password123! | Success: registered | UB (length=255) |
+| BVA6 | name length | *(256 chars 'E')* | bva6@eshop.com | Password123! | Password123! | Error: name too long | UB+1 (length=256) |
+| BVA7 | email length | Nguyen Van BVA7 | *(100 chars email)* | Password123! | Password123! | Success: registered | Interior (length~100) |
+| BVA8 | email length | Nguyen Van BVA8 | *(254 char email)* | Password123! | Password123! | Success: registered | UB−1 (length=254) |
+| BVA9 | email length | Nguyen Van BVA9 | *(255 char email)* | Password123! | Password123! | Success: registered | UB (length=255) |
+| BVA10 | email length | Nguyen Van BVA10 | *(256 char email)* | Password123! | Password123! | Error: email too long | UB+1 (length=256) |
+| BVA11 | password length | Nguyen Van BVA11 | bva11@eshop.com | Passw1@ | Passw1@ | Error: password too short | LB−1 (length=7) |
+| BVA12 | password length | Nguyen Van BVA12 | bva12@eshop.com | Passwo1@ | Passwo1@ | Success: registered | LB (length=8) |
+| BVA13 | password length | Nguyen Van BVA13 | bva13@eshop.com | Passwor1@ | Passwor1@ | Success: registered | LB+1 (length=9) |
+| BVA14 | password length | Nguyen Van BVA14 | bva14@eshop.com | Password123456! | Password123456! | Success: registered | Interior (length=15) |
+| BVA15 | password length | Nguyen Van BVA15 | bva15@eshop.com | *(127 chars pass)* | *(127 chars pass)* | Success: registered | UB−1 (length=127) |
+| BVA16 | password length | Nguyen Van BVA16 | bva16@eshop.com | *(128 chars pass)* | *(128 chars pass)* | Success: registered | UB (length=128) |
+| BVA17 | password length | Nguyen Van BVA17 | bva17@eshop.com | *(129 chars pass)* | *(129 chars pass)* | Error: password too long | UB+1 (length=129) |
+| BVA18 | special char boundary | Nguyen Van BVA18 | bva18@eshop.com | Password123@ | Password123@ | Success: registered | Valid special char (@) |
+| BVA19 | special char boundary | Nguyen Van BVA19 | bva19@eshop.com | Password123# | Password123# | Error: password does not meet requirements | Invalid special char (#) |
 
 ### AI Gap Analysis
 
@@ -120,7 +134,6 @@ During the test design phase, the AI assistant completely failed to generate tes
 | **Title** | HTTP 413 (Payload Too Large) Unhandled Exception via Excessive Character Input in "Họ Tên" Field |
 | **Severity** | Medium |
 | **Priority** | High |
-| **Feature Pool** | Pool A — FR-01: Account registration |
 
 #### Description
 The system lacks proper input length constraints (such as a `maxlength` attribute on the frontend or data validation on the backend gateway) for the **"Họ Tên"** (Full Name) field. When an excessively long text string is submitted, the application request size exceeds the web server's payload configuration threshold, triggering a raw network error instead of a standard validation response.
@@ -141,6 +154,533 @@ The system lacks proper input length constraints (such as a `maxlength` attribut
 
 #### Attachments
   ![Account Registration Exception Proof](bug_screenshots/BUG-FR01-001.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-002 |
+| **Title** | Password Validation Logic Error – Weak Password Rejected Despite Meeting Minimum Requirements |
+| **Severity** | Medium |
+| **Priority** | High |
+
+#### Description
+The system's password validation logic appears to have a discrepancy. When a password that appears to meet the stated requirements is submitted, the registration fails with a generic error message **"Đăng ký thất bại"** (Registration failed). The error message does not clearly indicate which validation rule was violated, making it difficult for users to understand what corrective action is needed.
+
+#### Steps to Reproduce
+1. Access the Account Registration page (`/register`) of the EShop SUT.
+2. In the **"Họ Tên"** (Full Name) field, enter a valid name (e.g., `Nguyen Van A`).
+3. In the **"Email"** field, enter a valid email (e.g., `test@eshop.com`).
+4. In the **"Mật khẩu"** (Password) field, enter a password that appears to meet requirements (e.g., `Password123!`).
+5. In the **"Xác nhận mật khẩu"** (Confirm Password) field, enter the same password.
+6. Click the **"Đăng Ký"** button.
+
+#### Expected Result
+* **Frontend:** The form should accept the password if it meets all stated constraints:
+  - Minimum 8 characters
+  - At least 1 uppercase letter
+  - At least 1 lowercase letter
+  - At least 1 digit
+  - At least 1 special character (`@`, `$`, `!`, `%`, `*`, `?`, `&`)
+* **Backend:** Registration should succeed with HTTP 200 and return `{"message": "User registered successfully", "id": <number>}`.
+
+#### Actual Result
+* **User Interface:** The form displays a generic alert: **"Đăng ký thất bại"**.
+* **Issue:** The error message fails to specify which validation rule was violated, leaving users confused about what password changes are required.
+* **Possible Root Causes:**
+  - The password validation regex may be too strict or incorrectly implemented.
+  - The backend may be enforcing undocumented constraints (e.g., specific special character ordering, disallowed character sequences).
+  - Error messages are not propagated from the backend to the frontend, resulting in the generic fallback message.
+
+#### Attachments
+  ![Password Validation Error](bug_screenshots/BUG-FR01-002.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-003 |
+| **Title** | Empty Name Validation Bypass – Missing Name Field Accepted |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The system fails to validate the **"Họ Tên"** (Name) field requirement. When the name field is left empty or not submitted, the backend should return HTTP 400 with error `"Name is empty"`. However, the system accepts the request and returns HTTP 200 success, allowing registration without a name.
+
+#### Steps to Reproduce
+1. Navigate to `/register`
+2. Leave **"Họ Tên"** field empty
+3. Fill email: `"test1@eshop.com"`
+4. Fill password: `"Password123!"`
+5. Fill confirmPassword: `"Password123!"`
+6. Click **"Đăng Ký"** button
+
+#### Expected Result
+HTTP 400: `{"error": "Name is empty"}`
+
+#### Actual Result
+HTTP 200: Registration succeeds despite empty name field (BUG – validation bypassed)
+
+#### Attachments
+  ![Empty Name Accepted](bug_screenshots/BUG-FR01-003.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-004 |
+| **Title** | Empty Email Validation Bypass – Missing Email Field Accepted |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The system fails to validate the **"Email"** field requirement. When the email field is left empty, the backend should return HTTP 400 with error `"Email is empty"`. However, the system accepts the request and returns HTTP 200 success, allowing registration without an email.
+
+#### Steps to Reproduce
+1. Navigate to `/register`
+2. Fill name: `"Nguyen Van B"`
+3. Leave **"Email"** field empty
+4. Fill password: `"Password123!"`
+5. Fill confirmPassword: `"Password123!"`
+6. Click **"Đăng Ký"** button
+
+#### Expected Result
+HTTP 400: `{"error": "Email is empty"}`
+
+#### Actual Result
+HTTP 200: Registration succeeds despite empty email field (BUG – validation bypassed)
+
+#### Attachments
+  ![Empty Email Accepted](bug_screenshots/BUG-FR01-004.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-005 |
+| **Title** | Email Uniqueness Validation Bypass – Duplicate Email Accepted |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The system fails to validate email uniqueness. When attempting to register with an email that already exists in the system (`admin@eshop.com`), the backend accepts the registration and returns HTTP 200, violating the constraint that email must be unique.
+
+#### Steps to Reproduce
+1. Navigate to `/register`
+2. Enter name: `"Nguyen Van D"`
+3. Enter email: `"admin@eshop.com"` (known existing email)
+4. Enter valid password: `"Password123!"`
+5. Confirm password: `"Password123!"`
+6. Submit
+
+#### Expected Result
+HTTP 400 with error: `"Email already exists in system"`
+
+#### Actual Result
+HTTP 200, registration succeeds with duplicate email
+
+#### Attachments
+  ![Email Duplicate Bypass](bug_screenshots/BUG-FR01-005.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-006 |
+| **Title** | Empty Password Validation Bypass – Missing Password Field Accepted |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The system fails to validate the **"Mật khẩu"** (Password) field requirement. When the password field is left empty, the backend should return HTTP 400 with error `"Password is empty"`. However, the system accepts the request and returns HTTP 200 success, allowing registration without a password.
+
+#### Steps to Reproduce
+1. Navigate to `/register`
+2. Fill name: `"Nguyen Van E"`
+3. Fill email: `"test2@eshop.com"`
+4. Leave **"Mật khẩu"** field empty
+5. Leave **"Xác nhận mật khẩu"** field empty
+6. Click **"Đăng Ký"** button
+
+#### Expected Result
+HTTP 400: `{"error": "Password is empty"}`
+
+#### Actual Result
+HTTP 200: Registration succeeds despite empty password field (BUG – validation bypassed)
+
+#### Attachments
+  ![Empty Password Accepted](bug_screenshots/BUG-FR01-006.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-007 |
+| **Title** | Insufficient Password Length Validation – 7-Character Password Rejected |
+| **Severity** | Low |
+| **Priority** | Medium |
+
+#### Description
+Password with 7 characters (`"Pass1!"`) is rejected with a generic validation error. While the requirement specifies minimum 8 characters, the error message should be specific about the length requirement.
+
+#### Steps to Reproduce
+1. Navigate to `/register`
+2. Enter name: `"Nguyen Van F"`
+3. Enter email: `"test3@eshop.com"`
+4. Enter password: `"Pass1!"` (7 chars)
+5. Confirm: `"Pass1!"`
+6. Submit
+
+#### Expected Result
+Clear error: `"Password must be at least 8 characters"`
+
+#### Actual Result
+Generic error: `"Password does not meet requirements"`
+
+#### Attachments
+  ![Short Password Validation](bug_screenshots/BUG-FR01-007.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-008 |
+| **Title** | Weak Password Validation Bypass – Missing Lowercase Letter Accepted |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+Password validation is not properly enforcing the lowercase letter requirement. Password `"PASSWORD123!"` contains uppercase, digit, and special char but **lacks lowercase letters**, yet the system accepts it and returns HTTP 200 success.
+
+#### Steps to Reproduce
+1. Navigate to `/register`
+2. Enter name: `"Nguyen Van H"`
+3. Enter email: `"test5@eshop.com"`
+4. Enter password: `"PASSWORD123!"` (no lowercase)
+5. Confirm: `"PASSWORD123!"`
+6. Submit
+
+#### Expected Result
+HTTP 400: `"Password must contain at least 1 lowercase letter"`
+
+#### Actual Result
+HTTP 200: Registration succeeds (BUG – validation bypassed)
+
+#### Attachments
+  ![Missing Lowercase Accepted](bug_screenshots/BUG-FR01-008.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-009 |
+| **Title** | Weak Password Validation Bypass – Missing Digit Accepted |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The system fails to enforce the digit requirement in passwords. Password `"Password!"` contains uppercase, lowercase, and special char but **lacks digits**, yet passes validation and returns HTTP 200.
+
+#### Steps to Reproduce
+1. Navigate to `/register`
+2. Enter name: `"Nguyen Van I"`
+3. Enter email: `"test6@eshop.com"`
+4. Enter password: `"Password!"` (no digit)
+5. Confirm: `"Password!"`
+6. Submit
+
+#### Expected Result
+HTTP 400: `"Password must contain at least 1 digit"`
+
+#### Actual Result
+HTTP 200: Registration succeeds (BUG – validation bypassed)
+
+#### Attachments
+  ![Missing Digit Accepted](bug_screenshots/BUG-FR01-009.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-010 |
+| **Title** | Weak Password Validation Bypass – Missing Special Character Accepted |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The system does not properly validate the special character requirement. Password `"Password123"` contains uppercase, lowercase, and digits but **lacks required special characters** (`@$!%*?&`), yet the system accepts it.
+
+#### Steps to Reproduce
+1. Navigate to `/register`
+2. Enter name: `"Nguyen Van J"`
+3. Enter email: `"test7@eshop.com"`
+4. Enter password: `"Password123"` (no special char)
+5. Confirm: `"Password123"`
+6. Submit
+
+#### Expected Result
+HTTP 400: `"Password must contain at least 1 special character (@$!%*?&)"`
+
+#### Actual Result
+HTTP 200: Registration succeeds (BUG – validation bypassed)
+
+#### Attachments
+  ![Missing Special Char Accepted](bug_screenshots/BUG-FR01-010.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-011 |
+| **Title** | Confirm Password Validation Bypass – Mismatched Passwords Accepted |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The **confirmPassword** field validation is not working. When `password` and `confirmPassword` fields contain different values (`"Password123!"` vs `"Password456!"`), the system should reject the submission, but instead it accepts and returns HTTP 200 success.
+
+#### Steps to Reproduce
+1. Navigate to `/register`
+2. Enter name: `"Nguyen Van L"`
+3. Enter email: `"test9@eshop.com"`
+4. Enter password: `"Password123!"`
+5. Enter confirmPassword: `"Password456!"` (different value)
+6. Submit
+
+#### Expected Result
+HTTP 400: `"Confirm password does not match password"`
+
+#### Actual Result
+HTTP 200: Registration succeeds (BUG – mismatch validation bypassed)
+
+#### Attachments
+  ![ConfirmPassword Mismatch Accepted](bug_screenshots/BUG-FR01-011.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-012 |
+| **Title** | Missing Frontend UI Control – Confirm Password Field Not Displayed |
+| **Severity** | High |
+| **Priority** | Critical |
+
+#### Description
+The registration form is missing the **"Xác nhận mật khẩu"** (Confirm Password) input field in the frontend UI. According to FR-01 specification, users must confirm their password to ensure it was entered correctly. The absence of this field prevents users from properly confirming their password, and the backend cannot validate the `confirmPassword` parameter since the frontend does not provide it.
+
+#### Steps to Reproduce
+1. Navigate to `/register` page
+2. Inspect the registration form HTML structure or visual layout
+3. Verify that a **"Xác nhận mật khẩu"** (Confirm Password) field exists
+
+#### Expected Result
+* **Frontend** should display a dedicated input field labeled **"Xác nhận mật khẩu"** or similar
+* Field should accept password input (masked characters)
+* Field should be positioned logically after the **"Mật khẩu"** field
+* Submit button should only work if both password fields match
+
+#### Actual Result
+* **No confirm password field** is visible on the form
+* Users cannot re-enter and verify their password
+* The form only has: Name, Email, Password, and Submit button
+* Backend parameter `confirmPassword` cannot be tested because the UI does not capture it
+
+#### Impact
+* **User Experience**: Users cannot verify they typed their password correctly
+* **Security**: Typos in password are not caught before submission
+* **Testing**: Cannot properly test password matching validation (EC15, EC16 test cases cannot be executed)
+* **Specification Compliance**: Feature incomplete per FR-01 requirements
+
+#### Attachments
+  ![Missing Confirm Password Field](bug_screenshots/BUG-FR01-012.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-013 |
+| **Title** | Confirm Password Validation Bypass via API – Mismatched Passwords Accepted (BVA7) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The **confirmPassword** field validation is not enforced on the `/api/register` endpoint. When `password` and `confirmPassword` contain different values (`"Password123!"` vs `"Password456!"`), the backend should return HTTP 400 with error `"Confirm password does not match password"`. However, the API accepts the request and returns HTTP 200 success.
+
+#### Steps to Reproduce
+1. Send `POST` request to `localhost:3000/api/register` with `Content-Type: application/json`
+2. Use the following JSON body:
+```json
+{
+  "name": "Nguyen Van BVA7",
+  "email": "a@b.c",
+  "password": "Password123!",
+  "confirmPassword": "Password456!"
+}
+```
+3. Submit the request
+
+#### Expected Result
+HTTP 400: `{"error": "Confirm password does not match password"}`
+
+#### Actual Result
+HTTP 200: `{"message": "User registered successfully", "id": 18}` (BUG – mismatch validation bypassed)
+
+#### Attachments
+  ![Confirm Password Mismatch Accepted via API](bug_screenshots/BUG-FR01-013.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-014 |
+| **Title** | Email Length Validation Bypass – 256-Character Email Accepted (BVA10) |
+| **Severity** | Medium |
+| **Priority** | High |
+
+#### Description
+The system fails to enforce the maximum email length constraint (255 characters). When an email string of 256 characters is submitted via the API, the backend should return HTTP 400 with error `"Email is too long"`. However, the API accepts the request and returns HTTP 200 success.
+
+#### Steps to Reproduce
+1. Send `POST` request to `localhost:3000/api/register` with `Content-Type: application/json`
+2. Use the following JSON body:
+```json
+{
+  "name": "Nguyen Van BVA10",
+  "email": "<254 chars 'a'>@b.com",
+  "password": "Password123!",
+  "confirmPassword": "Password456!"
+}
+```
+   *(local-part + domain totals 256 characters)*
+3. Submit the request
+
+#### Expected Result
+HTTP 400: `{"error": "Email is too long"}`
+
+#### Actual Result
+HTTP 200: `{"message": "User registered successfully", "id": 20}` (BUG – validation bypassed)
+
+#### Attachments
+  ![Email Too Long Accepted](bug_screenshots/BUG-FR01-014.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-015 |
+| **Title** | Insufficient Password Length Validation Bypass – 7-Character Password Accepted (BVA11) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The system fails to enforce the minimum password length requirement (8 characters). When a 7-character password (`"Passw1@"`) is submitted via the API, the backend should return HTTP 400 rejecting the password. However, the API accepts the request and returns HTTP 200 success, allowing registration with a password below the minimum length.
+
+#### Steps to Reproduce
+1. Send `POST` request to `localhost:3000/api/register` with `Content-Type: application/json`
+2. Use the following JSON body:
+```json
+{
+  "name": "Nguyen Van BVA11",
+  "email": "bva11@eshop.com",
+  "password": "Passw1@",
+  "confirmPassword": "Passw1@"
+}
+```
+3. Submit the request
+
+#### Expected Result
+HTTP 400: `{"error": "Password does not meet requirements"}` (password must be at least 8 characters)
+
+#### Actual Result
+HTTP 200: `{"message": "User registered successfully", "id": 21}` (BUG – validation bypassed)
+
+#### Attachments
+  ![Short Password Accepted](bug_screenshots/BUG-FR01-015.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-016 |
+| **Title** | Weak Password Validation Bypass – Invalid Special Character Accepted (BVA19) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The system does not properly restrict special characters to the allowed set (`@`, `$`, `!`, `%`, `*`, `?`, `&`). Password `"Password123#"` uses `#`, which is **not** in the permitted special-character list, yet the API accepts it and returns HTTP 200 success.
+
+#### Steps to Reproduce
+1. Send `POST` request to `localhost:3000/api/register` with `Content-Type: application/json`
+2. Use the following JSON body:
+```json
+{
+  "name": "Nguyen Van BVA19",
+  "email": "bva19@eshop.com",
+  "password": "Password123#",
+  "confirmPassword": "Password123#"
+}
+```
+3. Submit the request
+
+#### Expected Result
+HTTP 400: `"Password does not meet requirements"` (invalid special character)
+
+#### Actual Result
+HTTP 200: `{"message": "User registered successfully", "id": 22}` (BUG – validation bypassed)
+
+#### Attachments
+  ![Invalid Special Char Accepted](bug_screenshots/BUG-FR01-016.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR01-017 |
+| **Title** | Password Length Validation Bypass – 129-Character Password Accepted (BVA17) |
+| **Severity** | Medium |
+| **Priority** | High |
+
+#### Description
+The system fails to enforce the maximum password length constraint (128 characters). When a 129-character password that otherwise meets complexity rules is submitted via the API, the backend should return HTTP 400 with error indicating the password is too long. However, the API accepts the request and returns HTTP 200 success.
+
+#### Steps to Reproduce
+1. Send `POST` request to `localhost:3000/api/register` with `Content-Type: application/json`
+2. Use the following JSON body:
+```json
+{
+  "name": "Nguyen Van BVA17",
+  "email": "bva17@eshop.com",
+  "password": "Aa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcDd3%Ee4?&",
+  "confirmPassword": "Aa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcAa1@Bb2$CcDd3%Ee4?&"
+}
+```
+   *(password length = 129 characters)*
+3. Submit the request
+
+#### Expected Result
+HTTP 400: `{"error": "Password is too long"}`
+
+#### Actual Result
+HTTP 200: `{"message": "User registered successfully", "id": 23}` (BUG – validation bypassed)
+
+#### Attachments
+  ![Password Too Long Accepted](bug_screenshots/BUG-FR01-017.png)
 
 ### Pool B  Shopping Cart and Checkout
 
@@ -595,3 +1135,7 @@ The following UI requirements are documented here for reference but are **outsid
 ### AI Gap Analysis
 
 ### Bug reporting
+
+FR01
+
+TC01 fail
