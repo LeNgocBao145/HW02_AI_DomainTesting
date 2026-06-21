@@ -125,7 +125,7 @@ During the test design phase, the AI assistant completely failed to generate tes
 
 ### Bug reporting
 
-> **GitHub Issue Link:** `https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/1`
+> **GitHub Issue Link:** `https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues`
 
 #### Bug Metadata
 | Attribute | Details |
@@ -154,6 +154,8 @@ The system lacks proper input length constraints (such as a `maxlength` attribut
 
 #### Attachments
   ![Account Registration Exception Proof](bug_screenshots/BUG-FR01-001.png)
+
+  ![BUG-FR01-001 Issue](github_issue_screenshots/BUG-FR01-001-ISSUE.png)
 
 ---
 
@@ -195,6 +197,8 @@ The system's password validation logic appears to have a discrepancy. When a pas
 
 #### Attachments
   ![Password Validation Error](bug_screenshots/BUG-FR01-002.png)
+
+  ![BUG-FR01-002 Issue](github_issue_screenshots/BUG-FR01-002-ISSUE.png)
 
 ---
 
@@ -256,6 +260,8 @@ HTTP 200: Registration succeeds despite empty email field (BUG – validation by
 #### Attachments
   ![Empty Email Accepted](bug_screenshots/BUG-FR01-004.png)
 
+  ![BUG-FR01-004 Issue](github_issue_screenshots/BUG-FR01-004-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -285,6 +291,8 @@ HTTP 200, registration succeeds with duplicate email
 
 #### Attachments
   ![Email Duplicate Bypass](bug_screenshots/BUG-FR01-005.png)
+
+  3. ![BUG-FR01-005 Issue](github_issue_screenshots/BUG-FR01-005-ISSUE.png)
 
 ---
 
@@ -316,6 +324,8 @@ HTTP 200: Registration succeeds despite empty password field (BUG – validation
 #### Attachments
   ![Empty Password Accepted](bug_screenshots/BUG-FR01-006.png)
 
+  ![BUG-FR01-006 Issue](github_issue_screenshots/BUG-FR01-006-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -345,6 +355,8 @@ Generic error: `"Password does not meet requirements"`
 
 #### Attachments
   ![Short Password Validation](bug_screenshots/BUG-FR01-007.png)
+
+  ![BUG-FR01-007 Issue](github_issue_screenshots/BUG-FR01-007-ISSUE.png)
 
 ---
 
@@ -376,6 +388,8 @@ HTTP 200: Registration succeeds (BUG – validation bypassed)
 #### Attachments
   ![Missing Lowercase Accepted](bug_screenshots/BUG-FR01-008.png)
 
+  ![BUG-FR01-008 Issue](github_issue_screenshots/BUG-FR01-008-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -405,6 +419,8 @@ HTTP 200: Registration succeeds (BUG – validation bypassed)
 
 #### Attachments
   ![Missing Digit Accepted](bug_screenshots/BUG-FR01-009.png)
+
+  ![BUG-FR01-009 Issue](github_issue_screenshots/BUG-FR01-009-ISSUE.png)
 
 ---
 
@@ -436,6 +452,8 @@ HTTP 200: Registration succeeds (BUG – validation bypassed)
 #### Attachments
   ![Missing Special Char Accepted](bug_screenshots/BUG-FR01-010.png)
 
+  ![BUG-FR01-010 Issue](github_issue_screenshots/BUG-FR01-010-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -465,6 +483,8 @@ HTTP 200: Registration succeeds (BUG – mismatch validation bypassed)
 
 #### Attachments
   ![ConfirmPassword Mismatch Accepted](bug_screenshots/BUG-FR01-011.png)
+
+  ![BUG-FR01-011 Issue](github_issue_screenshots/BUG-FR01-011-ISSUE.png)
 
 ---
 
@@ -505,47 +525,14 @@ The registration form is missing the **"Xác nhận mật khẩu"** (Confirm Pas
 #### Attachments
   ![Missing Confirm Password Field](bug_screenshots/BUG-FR01-012.png)
 
+  ![BUG-FR01-012 Issue](github_issue_screenshots/BUG-FR01-012-ISSUE.png)
+
 ---
 
 #### Bug Metadata
 | Attribute | Details |
 | :--- | :--- |
 | **Bug ID** | BUG-FR01-013 |
-| **Title** | Confirm Password Validation Bypass via API – Mismatched Passwords Accepted (BVA7) |
-| **Severity** | High |
-| **Priority** | High |
-
-#### Description
-The **confirmPassword** field validation is not enforced on the `/api/register` endpoint. When `password` and `confirmPassword` contain different values (`"Password123!"` vs `"Password456!"`), the backend should return HTTP 400 with error `"Confirm password does not match password"`. However, the API accepts the request and returns HTTP 200 success.
-
-#### Steps to Reproduce
-1. Send `POST` request to `localhost:3000/api/register` with `Content-Type: application/json`
-2. Use the following JSON body:
-```json
-{
-  "name": "Nguyen Van BVA7",
-  "email": "a@b.c",
-  "password": "Password123!",
-  "confirmPassword": "Password456!"
-}
-```
-3. Submit the request
-
-#### Expected Result
-HTTP 400: `{"error": "Confirm password does not match password"}`
-
-#### Actual Result
-HTTP 200: `{"message": "User registered successfully", "id": 18}` (BUG – mismatch validation bypassed)
-
-#### Attachments
-  ![Confirm Password Mismatch Accepted via API](bug_screenshots/BUG-FR01-013.png)
-
----
-
-#### Bug Metadata
-| Attribute | Details |
-| :--- | :--- |
-| **Bug ID** | BUG-FR01-014 |
 | **Title** | Email Length Validation Bypass – 256-Character Email Accepted (BVA10) |
 | **Severity** | Medium |
 | **Priority** | High |
@@ -574,14 +561,16 @@ HTTP 400: `{"error": "Email is too long"}`
 HTTP 200: `{"message": "User registered successfully", "id": 20}` (BUG – validation bypassed)
 
 #### Attachments
-  ![Email Too Long Accepted](bug_screenshots/BUG-FR01-014.png)
+  ![Email Too Long Accepted](bug_screenshots/BUG-FR01-013.png)
+
+  ![BUG-FR01-013 Issue](github_issue_screenshots/BUG-FR01-013-ISSUE.png)
 
 ---
 
 #### Bug Metadata
 | Attribute | Details |
 | :--- | :--- |
-| **Bug ID** | BUG-FR01-015 |
+| **Bug ID** | BUG-FR01-014 |
 | **Title** | Insufficient Password Length Validation Bypass – 7-Character Password Accepted (BVA11) |
 | **Severity** | High |
 | **Priority** | High |
@@ -609,14 +598,16 @@ HTTP 400: `{"error": "Password does not meet requirements"}` (password must be a
 HTTP 200: `{"message": "User registered successfully", "id": 21}` (BUG – validation bypassed)
 
 #### Attachments
-  ![Short Password Accepted](bug_screenshots/BUG-FR01-015.png)
+  ![Short Password Accepted](bug_screenshots/BUG-FR01-014.png)
+
+  ![BUG-FR01-014 Issue](github_issue_screenshots/BUG-FR01-014-ISSUE.png)
 
 ---
 
 #### Bug Metadata
 | Attribute | Details |
 | :--- | :--- |
-| **Bug ID** | BUG-FR01-016 |
+| **Bug ID** | BUG-FR01-015 |
 | **Title** | Weak Password Validation Bypass – Invalid Special Character Accepted (BVA19) |
 | **Severity** | High |
 | **Priority** | High |
@@ -644,14 +635,16 @@ HTTP 400: `"Password does not meet requirements"` (invalid special character)
 HTTP 200: `{"message": "User registered successfully", "id": 22}` (BUG – validation bypassed)
 
 #### Attachments
-  ![Invalid Special Char Accepted](bug_screenshots/BUG-FR01-016.png)
+  ![Invalid Special Char Accepted](bug_screenshots/BUG-FR01-015.png)
+
+  ![BUG-FR01-015 Issue](github_issue_screenshots/BUG-FR01-015-ISSUE.png)
 
 ---
 
 #### Bug Metadata
 | Attribute | Details |
 | :--- | :--- |
-| **Bug ID** | BUG-FR01-017 |
+| **Bug ID** | BUG-FR01-016 |
 | **Title** | Password Length Validation Bypass – 129-Character Password Accepted (BVA17) |
 | **Severity** | Medium |
 | **Priority** | High |
@@ -680,7 +673,9 @@ HTTP 400: `{"error": "Password is too long"}`
 HTTP 200: `{"message": "User registered successfully", "id": 23}` (BUG – validation bypassed)
 
 #### Attachments
-  ![Password Too Long Accepted](bug_screenshots/BUG-FR01-017.png)
+  ![Password Too Long Accepted](bug_screenshots/BUG-FR01-016.png)
+
+  ![BUG-FR01-016 Issue](github_issue_screenshots/BUG-FR01-016-ISSUE.png)
 
 ### Pool B  Shopping Cart and Checkout
 
@@ -691,12 +686,8 @@ HTTP 200: `{"message": "User registered successfully", "id": 23}` (BUG – valid
 | # | Variable | Type | Constraints | Optional |
 | --- | --- | --- | --- | --- |
 | 1 | **Authentication Token** (JWT) | String | Valid JWT token; user must be logged in | No |
-| 2 | **shipping_address** | String | Non-empty; must contain valid delivery address | **No** |
+| 2 | **shipping_address** | String | Non-empty; must contain valid delivery address, max 500 characters | **No** |
 | 3 | **total_amount** | Number | Positive integer (VND); 1 ≤ total_amount ≤ 100,000,000 | No |
-
-> **Out of Scope for FR-08:**
-> - `cart` items array (FR-07: Shopping Cart)
-> - `coupon_id` / coupon application (FR-09: Coupon validation & discount)
 
 ### Output Variables
 
@@ -707,6 +698,7 @@ HTTP 200: `{"message": "User registered successfully", "id": 23}` (BUG – valid
 | 3 | **error** | String | "Unauthorized" | Error (401) |
 | 4 | **error** | String | "Forbidden" | Error (403) |
 | 5 | **error** | String | "shipping_address is required" | Error (400) |
+| 5a | **error** | String | "shipping_address is too long" | Error (400) |
 | 6 | **error** | String | "total_amount must be positive" | Error (400) |
 | 7 | **error** | String | "total_amount exceeds maximum limit" | Error (400) |
 | 8 | **error** | String | Database error message | Error (500) |
@@ -737,6 +729,7 @@ HTTP 200: `{"message": "User registered successfully", "id": 23}` (BUG – valid
 | EC6 | shipping_address | Empty string ("") | Invalid |
 | EC7 | shipping_address | Null or undefined | Invalid |
 | EC8 | shipping_address | Whitespace only ("   ") | Invalid |
+| EC8a | shipping_address | Length > 500 characters | Invalid |
 | **Input - total_amount** |
 | EC9 | total_amount | 1 ≤ total_amount ≤ 100,000,000 (valid range) | Valid |
 | EC10 | total_amount | total_amount = 0 | Invalid |
@@ -755,22 +748,18 @@ HTTP 200: `{"message": "User registered successfully", "id": 23}` (BUG – valid
 
 | #TC | Partitions Covered | JWT Token | shipping_address | total_amount | Expected Output | HTTP Status |
 |---|---|---|---|---|---|---|
-| TC1 | EC1, EC5, EC9 | Valid token | "123 Nguyen Hue, HCM" | 500000 | `{"message": "Checkout successful", "orderId": <id>}` | 200 |
-| TC2 | EC2 | (no token) | "123 Nguyen Hue, HCM" | 500000 | `{"error": "Unauthorized"}` | 401 |
-| TC3 | EC3 | "invalid.token.xyz" | "123 Nguyen Hue, HCM" | 500000 | `{"error": "Forbidden"}` | 403 |
-| TC4 | EC4 | Expired token | "123 Nguyen Hue, HCM" | 500000 | `{"error": "Forbidden"}` | 403 |
-| TC5 | EC6 | Valid token | "" (empty) | 500000 | `{"error": "shipping_address is required"}` | 400 |
-| TC6 | EC7 | Valid token | null | 500000 | `{"error": "shipping_address is required"}` | 400 |
-| TC7 | EC8 | Valid token | "   " (whitespace) | 500000 | `{"error": "shipping_address is required"}` | 400 |
-| TC8 | EC10 | Valid token | "123 Nguyen Hue, HCM" | 0 | `{"error": "total_amount must be positive"}` | 400 |
-| TC9 | EC11 | Valid token | "123 Nguyen Hue, HCM" | -50000 | `{"error": "total_amount must be positive"}` | 400 |
+| TC1 | EC1, EC5, EC9, EC14 | Valid token | "123 Nguyen Hue, HCM" | 500000 | `{"message": "Checkout successful", "orderId": <id>}` | 200 |
+| TC2 | EC2, EC15 | (no token) | "123 Nguyen Hue, HCM" | 500000 | `{"error": "Unauthorized"}` | 401 |
+| TC3 | EC3, EC16 | "invalid.token.xyz" | "123 Nguyen Hue, HCM" | 500000 | `{"error": "Forbidden"}` | 403 |
+| TC4 | EC4, EC16 | Expired token | "123 Nguyen Hue, HCM" | 500000 | `{"error": "Forbidden"}` | 403 |
+| TC5 | EC6, E17 | Valid token | "" (empty) | 500000 | `{"error": "shipping_address is required"}` | 400 |
+| TC6 | EC7, E17 | Valid token | null | 500000 | `{"error": "shipping_address is required"}` | 400 |
+| TC7 | EC8, E17 | Valid token | "   " (whitespace) | 500000 | `{"error": "shipping_address is required"}` | 400 |
+| TC8 | EC10, E18 | Valid token | "123 Nguyen Hue, HCM" | 0 | `{"error": "total_amount must be positive"}` | 400 |
+| TC9 | EC11, E18 | Valid token | "123 Nguyen Hue, HCM" | -50000 | `{"error": "total_amount must be positive"}` | 400 |
 | TC10 | EC12 | Valid token | "123 Nguyen Hue, HCM" | 100000001 | `{"error": "total_amount exceeds maximum limit"}` | 400 |
 | TC11 | EC13 | Valid token | "123 Nguyen Hue, HCM" | "not_a_number" | `{"error": "<validation error>"}` | 400 |
-| TC12 | EC15 | Invalid token | "123 Nguyen Hue, HCM" | 500000 | `{"error": "Unauthorized"}` | 401 |
-| TC13 | EC16 | No auth | "123 Nguyen Hue, HCM" | 500000 | `{"error": "Unauthorized"}` | 401 |
-| TC14 | EC17 | Valid token | "" (missing address) | 500000 | `{"error": "shipping_address is required"}` | 400 |
-| TC15 | EC18 | Valid token | "123 Nguyen Hue, HCM" | 0 (invalid amount) | `{"error": "total_amount must be positive"}` | 400 |
-| TC16 | EC19 | Valid token | "123 Nguyen Hue, HCM" | 500000 | `{"error": "<database error>"}` | 500 |
+| TC14 | EC19 | Valid token | "123 Nguyen Hue, HCM" | 500000 | `{"error": "<database error>"}` | 500 |
 
 ### Boundary Value Analysis
 
@@ -783,6 +772,9 @@ HTTP 200: `{"message": "User registered successfully", "id": 23}` (BUG – valid
 | BVA5 | LB ≤ total_amount ≤ UB | Valid token | "Address" | 99999999 | `{"message": "Checkout successful", "orderId": <id>}` | 200 | UB−1 |
 | BVA6 | LB ≤ total_amount ≤ UB | Valid token | "Address" | 100000000 | `{"message": "Checkout successful", "orderId": <id>}` | 200 | UB |
 | BVA7 | total_amount > UB | Valid token | "Address" | 100000001 | `{"error": "total_amount exceeds maximum limit"}` | 400 | UB+1 |
+| BVA8 | shipping_address length < UB | Valid token | "X" × 499 (length 499) | 500000 | `{"message": "Checkout successful", "orderId": <id>}` | 200 | UB-1 |
+| BVA9 | shipping_address length = UB | Valid token | "X" × 500 (length 500) | 500000 | `{"message": "Checkout successful", "orderId": <id>}` | 200 | UB |
+| BVA10 | shipping_address length > UB | Valid token | "Y" × 501 (length 501) | 500000 | `{"error": "shipping_address is too long"}` | 400 | UB+1 |
 
 **Boundary Points Covered:**
 - **LB−1**: total_amount = 0 (just below minimum)
@@ -796,6 +788,371 @@ HTTP 200: `{"message": "User registered successfully", "id": 23}` (BUG – valid
 ### AI Gap Analysis
 
 ### Bug reporting
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR08-001 |
+| **Title** | Total Amount Manually Editable – Client-Side Price Manipulation Vulnerability |
+| **Severity** | Critical |
+| **Priority** | Critical |
+
+#### Description
+The checkout feature specification states that total_amount must be automatically calculated and NO manual editing allowed. However, users can directly modify total_amount on frontend, enabling price manipulation. Backend accepts any value without recalculation or validation.
+
+#### Steps to Reproduce
+1. Add products to cart (e.g., 2 items costing 500,000 VND each = 1,000,000 VND total).
+2. Navigate to checkout page.
+3. Using browser Developer Tools (F12), inspect form or API request.
+4. Modify total_amount to lower amount (e.g., 100,000 VND).
+5. Submit checkout form.
+
+#### Expected Result
+- Frontend: Total amount should be read-only and not editable. UI prevents or hides input fields.
+- Backend: Should recalculate total from cart, compare with submitted amount, reject if mismatch (HTTP 400).
+
+#### Actual Result
+- Frontend: Users can edit total_amount field directly.
+- Backend: Accepts manipulated total_amount without verification.
+- Security Impact: Users pay less than actual cart value, causing financial loss.
+
+#### Attachments
+  ![Total Amount Editable](bug_screenshots/BUG-FR08-001.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR08-002 |
+| **Title** | Backend Does Not Recalculate Total Amount – Direct Client-Sent Value Accepted |
+| **Severity** | Critical |
+| **Priority** | Critical |
+
+#### Description
+Backend endpoint (POST /api/checkout) fails to recalculate total from cart items. Directly accepts total_amount from client without server-side validation. This violates business rule: server must always calculate independently to prevent fraud.
+
+#### Steps to Reproduce
+1. Log in with valid account.
+2. Add to cart: iPhone 15 (31,000,000 VND) + AirPods Pro (8,000,000 VND) = 39,000,000 VND total.
+3. Send POST /api/checkout with total_amount: 1,000,000 (lowered from 39,000,000).
+4. Backend processes and returns HTTP 200 success with new order.
+
+#### Expected Result
+- Backend: Fetch cart items, calculate actual total, compare with submitted amount.
+- If mismatch: Reject HTTP 400: {"error": "total_amount does not match cart items"}
+- If match: Proceed with checkout.
+
+#### Actual Result
+- Backend trusts client-provided total_amount completely without recalculation.
+- Order created with fraudulent amount: HTTP 200, total_amount = 1,000,000 (instead of 39,000,000).
+- Financial Impact: Business loses 38,000,000 VND per fraudulent transaction.
+
+#### Attachments
+  ![Backend Accepts Client Amount](bug_screenshots/BUG-FR08-002.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR08-003 |
+| **Title** | Shopping Cart Not Cleared After Successful Checkout |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+Per FR-08 UI Requirement #5, after successful checkout cart must be cleared and users see empty cart on next visit. System does not delete or clear cart items after payment completion. Old items persist in system, allowing users to checkout multiple times with same items without re-adding until refreshing the web app.
+
+#### Steps to Reproduce
+1. Log in to system.
+2. Add products to cart: 3 iPhone 15 devices (total: 93,000,000 VND).
+3. Proceed to checkout with valid address and amount.
+4. Complete payment successfully (HTTP 200 response with orderId).
+5. Navigate back to shopping cart page or refresh.
+6. Verify cart contents.
+
+#### Expected Result
+- After successful checkout: Backend delete all items in cart
+- Frontend displays: "Your cart is empty" message.
+- User must manually re-add items before next checkout.
+- Second checkout attempt should fail with error indicating empty cart.
+
+#### Actual Result
+- Cart items persist after successful payment.
+- User navigates back to cart: All previous items (3 iPhones) still visible.
+- User can checkout again: Same items can be checked out second time without re-adding.
+- Impact: Duplicate orders from single purchase action, inventory discrepancies, unintended billing issues.
+
+#### Attachments
+  ![Cart Not Cleared](bug_screenshots/BUG-FR08-003.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR08-004 |
+| **Title** | Empty Shipping Address Validation Bypass |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The system fails to validate the `shipping_address` field requirement. When an empty string (`""`) is submitted, the backend should return HTTP 400 with error `"shipping_address is required"`. However, the system accepts the request and returns HTTP 200 success, allowing checkout with no delivery address.
+
+#### Steps to Reproduce
+1. Log in with valid JWT token.
+2. Send `POST /api/checkout` with empty shipping_address:
+```json
+{
+  "shipping_address": "",
+  "total_amount": 500000
+}
+```
+3. Submit the request.
+
+#### Expected Result
+HTTP 400: `{"error": "shipping_address is required"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – empty address accepted)
+
+#### Attachments
+  ![Empty Address Accepted](bug_screenshots/BUG-FR08-004.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR08-005 |
+| **Title** | Null Shipping Address Accepted |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The system fails to validate when `shipping_address` is `null`. The backend should return HTTP 400 with error `"shipping_address is required"`. Instead, it accepts `null` and returns HTTP 200 success, creating orders with no delivery destination.
+
+#### Steps to Reproduce
+1. Log in with valid JWT token.
+2. Send `POST /api/checkout` with null shipping_address:
+```json
+{
+  "shipping_address": null,
+  "total_amount": 500000
+}
+```
+3. Submit the request.
+
+#### Expected Result
+HTTP 400: `{"error": "shipping_address is required"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – null accepted)
+
+#### Attachments
+  ![Null Address Accepted](bug_screenshots/BUG-FR08-005.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR08-006 |
+| **Title** | Whitespace-Only Shipping Address Accepted |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The system does not properly validate the `shipping_address` field. When a string containing only whitespace (`"   "`) is submitted, the backend should treat it as empty and reject with HTTP 400. However, the system accepts it and returns HTTP 200 success.
+
+#### Steps to Reproduce
+1. Log in with valid JWT token.
+2. Send `POST /api/checkout` with whitespace-only shipping_address:
+```json
+{
+  "shipping_address": "   ",
+  "total_amount": 500000
+}
+```
+3. Submit the request.
+
+#### Expected Result
+HTTP 400: `{"error": "shipping_address is required"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – whitespace accepted)
+
+#### Attachments
+  ![Whitespace Address Accepted](bug_screenshots/BUG-FR08-006.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR08-007 |
+| **Title** | Total Amount Zero Accepted – Missing Positive Amount Validation |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The specification requires `total_amount` to be positive (1 ≤ total_amount ≤ 100,000,000). However, when `total_amount = 0` is submitted, the backend should return HTTP 400 with error `"total_amount must be positive"`. Instead, it accepts 0 and returns HTTP 200 success, creating free orders.
+
+#### Steps to Reproduce
+1. Log in with valid JWT token.
+2. Send `POST /api/checkout` with total_amount = 0:
+```json
+{
+  "shipping_address": "123 Nguyen Hue, HCM",
+  "total_amount": 0
+}
+```
+3. Submit the request.
+
+#### Expected Result
+HTTP 400: `{"error": "total_amount must be positive"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – zero accepted)
+
+#### Attachments
+  ![Zero Amount Accepted](bug_screenshots/BUG-FR08-007.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR08-008 |
+| **Title** | Negative Total Amount Accepted |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The system does not validate that `total_amount` must be positive. When a negative value (`-50000`) is submitted, the backend should return HTTP 400 with error `"total_amount must be positive"`. Instead, it accepts the negative amount and returns HTTP 200 success, creating orders with negative prices.
+
+#### Steps to Reproduce
+1. Log in with valid JWT token.
+2. Send `POST /api/checkout` with negative total_amount:
+```json
+{
+  "shipping_address": "123 Nguyen Hue, HCM",
+  "total_amount": -50000
+}
+```
+3. Submit the request.
+
+#### Expected Result
+HTTP 400: `{"error": "total_amount must be positive"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – negative amount accepted)
+
+#### Attachments
+  ![Negative Amount Accepted](bug_screenshots/BUG-FR08-008.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR08-009 |
+| **Title** | Total Amount Exceeds Maximum Limit – 100,000,001 Accepted (BVA7) |
+| **Severity** | Medium |
+| **Priority** | High |
+
+#### Description
+The specification defines maximum `total_amount = 100,000,000`. When a value exceeding this limit (`100,000,001`) is submitted, the backend should return HTTP 400 with error `"total_amount exceeds maximum limit"`. Instead, it accepts the request and returns HTTP 200 success.
+
+#### Steps to Reproduce
+1. Log in with valid JWT token.
+2. Send `POST /api/checkout` with total_amount exceeding maximum:
+```json
+{
+  "shipping_address": "123 Nguyen Hue, HCM",
+  "total_amount": 100000001
+}
+```
+3. Submit the request.
+
+#### Expected Result
+HTTP 400: `{"error": "total_amount exceeds maximum limit"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – amount exceeding max accepted)
+
+#### Attachments
+  ![Amount Exceeds Max Accepted](bug_screenshots/BUG-FR08-009.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR08-010 |
+| **Title** | Non-Numeric Total Amount Accepted – Type Validation Missing |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The system fails to validate `total_amount` data type. When a non-numeric string (`"not_a_number"`) is submitted instead of a number, the backend should return HTTP 400 with type validation error. Instead, it accepts the invalid input and returns HTTP 200 success.
+
+#### Steps to Reproduce
+1. Log in with valid JWT token.
+2. Send `POST /api/checkout` with string total_amount:
+```json
+{
+  "shipping_address": "123 Nguyen Hue, HCM",
+  "total_amount": "not_a_number"
+}
+```
+3. Submit the request.
+
+#### Expected Result
+HTTP 400: `{"error": "total_amount must be a number"}` or similar validation error
+
+#### Actual Result
+HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – non-numeric value accepted)
+
+#### Attachments
+  ![Non-Numeric Amount Accepted](bug_screenshots/BUG-FR08-010.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR08-011 |
+| **Title** | Shipping Address Length Validation Bypass – 501-Character Address Accepted (BVA10) |
+| **Severity** | Medium |
+| **Priority** | High |
+
+#### Description
+The specification defines maximum `shipping_address` length = 500 characters. When a string exceeding this limit (501 characters) is submitted, the backend should return HTTP 400 with error `"shipping_address is too long"`. Instead, it accepts the request and returns HTTP 200 success.
+
+#### Steps to Reproduce
+1. Log in with valid JWT token.
+2. Send `POST /api/checkout` with shipping_address exceeding max length:
+```json
+{
+  "shipping_address": "<501 characters string>",
+  "total_amount": 500000
+}
+```
+   *(Use 501 'X' characters for shipping_address)*
+3. Submit the request.
+
+#### Expected Result
+HTTP 400: `{"error": "shipping_address is too long"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – address exceeding max length accepted)
+
+#### Attachments
+  ![Address Too Long Accepted](bug_screenshots/BUG-FR08-011.png)
+
+---
 
 ### Pool C  Web Admin
 
@@ -1136,6 +1493,15 @@ The following UI requirements are documented here for reference but are **outsid
 
 ### Bug reporting
 
+
 FR01
 
-TC01 fail
+All fail except valid test case
+
+FR08
+
+Tổng tiền thanh toán được tính tự động từ giỏ hàng nhưng cho phép người dùng chỉnh sửa trực tiếp.
+
+Backend không tự tính lại tổng tiền; chấp nhận giá trị total_amount do client gửi lên.
+
+Sau thanh toán thành công, giỏ hàng không được xóa.
