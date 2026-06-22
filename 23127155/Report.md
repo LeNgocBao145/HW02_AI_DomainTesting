@@ -1390,6 +1390,690 @@ HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – address
 
 ### Bug reporting
 
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-001 |
+| **Title** | Authentication Bypass – `POST /api/products` Accepted Without Authorization Token |
+| **Severity** | Critical |
+| **Priority** | Critical |
+
+#### Description
+`POST /api/products` accepts requests with **no Authorization header** and successfully creates a new product. Per FR-15, create/update/delete operations must require a valid JWT with `role = 'admin'`. The backend performs zero authentication validation.
+
+#### Steps to Reproduce
+1. Open Postman, send `POST localhost:3000/api/products`.
+2. Set Authorization → **No Auth**.
+3. Body: `{ "name": "Test Product", "price": 100000, "category_id": 1 }`
+4. Click **Send**.
+
+#### Expected Result
+HTTP 401: `{"error": "Unauthorized"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product created", "id": 6}` — product created without any auth.
+
+#### Attachments
+![No Auth Product Create Accepted](bug_screenshots/BUG-FR15-001.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-002 |
+| **Title** | Update Isolation Violation – `PUT /api/products/:id` Overwrites ALL Products Instead of Only Target |
+| **Severity** | Critical |
+| **Priority** | Critical |
+
+#### Description
+Per FR-15 Business Rule D1, `PUT /api/products/:id` must change **only** the target product. However, updating product ID 1 caused every product in the system to be renamed to `"iPhone 15 Updated"`, destroying the entire product catalog.
+
+#### Steps to Reproduce
+1. Log in as admin → EShop Admin → Sản phẩm.
+2. Click **Sửa** on product ID 1 (iPhone 15 Pro Max).
+3. Change name to `"iPhone 15 Updated"` and click **Lưu sản phẩm**.
+4. Observe the full product list.
+
+#### Expected Result
+Only product ID 1 renamed; all other products unchanged.
+
+#### Actual Result
+ALL products in the system renamed to `"iPhone 15 Updated"` — complete data corruption.
+
+#### Attachments
+![All Products Renamed – Isolation Bug](bug_screenshots/BUG-FR15-002.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-003 |
+| **Title** | Non-Numeric Product ID Accepted – `GET /api/products/abc` Returns HTTP 200 with Empty Object |
+| **Severity** | Medium |
+| **Priority** | Medium |
+
+#### Description
+Non-numeric string `"abc"` as `:id` path parameter on `GET /api/products/:id` returns HTTP 200 with empty object `{}` instead of an appropriate 4xx error response.
+
+#### Steps to Reproduce
+1. Send `GET localhost:3000/api/products/abc`.
+2. Observe the response.
+
+#### Expected Result
+HTTP 400: `{"error": "Invalid product id"}` or HTTP 404.
+
+#### Actual Result
+HTTP 200: `{}` — invalid ID silently accepted.
+
+#### Attachments
+![Non-Numeric ID Returns 200 Empty Object](bug_screenshots/BUG-FR15-003.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-004 |
+| **Title** | Malformed JWT Token Accepted on Create – Single-Character Token `"b"` Bypasses Auth (TC9) |
+| **Severity** | Critical |
+| **Priority** | Critical |
+
+#### Description
+`POST /api/products` accepts a completely malformed JWT token (single character `"b"`) and successfully creates a product. The backend does not validate the JWT structure, signature, or claims.
+
+#### Steps to Reproduce
+1. Send `POST localhost:3000/api/products`.
+2. Set Authorization → Bearer Token, value: `b`.
+3. Body: `{ "name": "Test", "price": 100000, "category_id": 1 }`
+4. Click **Send**.
+
+#### Expected Result
+HTTP 401/403 — invalid/malformed JWT rejected.
+
+#### Actual Result
+HTTP 200: `{"message": "Product created", "id": 7}` — malformed JWT accepted.
+
+#### Attachments
+![Malformed JWT Accepted on Create](bug_screenshots/BUG-FR15-004.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-005 |
+| **Title** | Valid Non-Admin JWT Accepted on Create – Role-Based Access Control Missing (TC10) |
+| **Severity** | Critical |
+| **Priority** | Critical |
+
+#### Description
+`POST /api/products` accepts any structurally valid JWT regardless of user role. A regular user JWT (non-admin) should be rejected with HTTP 403, but the backend creates the product.
+
+#### Steps to Reproduce
+1. Obtain valid JWT for a non-admin user (login as regular user).
+2. Send `POST localhost:3000/api/products` with `Authorization: Bearer <user_jwt>`.
+3. Body: `{ "name": "Test", "price": 100000, "category_id": 1 }`
+
+#### Expected Result
+HTTP 403: `{"error": "Forbidden"}` — non-admin role rejected.
+
+#### Actual Result
+HTTP 200: `{"message": "Product created", "id": 8}` — no role check performed.
+
+#### Attachments
+![User JWT Accepted on Create – No Role Check](bug_screenshots/BUG-FR15-005.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-006 |
+| **Title** | Empty Product Name Accepted on Create – `name: ""` Validation Bypass (TC12, BVA1) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+`POST /api/products` accepts an empty string for the required `name` field, creating a product with no name. Per FR-15, `name` must be non-empty.
+
+#### Steps to Reproduce
+1. Send `POST localhost:3000/api/products` with admin token.
+2. Body: `{ "name": "", "price": 100000, "category_id": 1 }`
+
+#### Expected Result
+HTTP 400: Name validation error.
+
+#### Actual Result
+HTTP 200: `{"message": "Product created", "id": 9}` — empty name accepted.
+
+#### Attachments
+![Empty Name Accepted on Create](bug_screenshots/BUG-FR15-006.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-007 |
+| **Title** | Product Name Exceeding 255 Characters Accepted on Create – Max Length Bypass (TC13) |
+| **Severity** | Medium |
+| **Priority** | High |
+
+#### Description
+A name of 256 characters (UB+1) submitted to `POST /api/products` is accepted without error, violating the 255-character limit.
+
+#### Steps to Reproduce
+1. Send `POST localhost:3000/api/products` with admin token.
+2. Body: `{ "name": "<256 'X' characters>", "price": 100000, "category_id": 1 }`
+
+#### Expected Result
+HTTP 400: Name too long (max 255 characters).
+
+#### Actual Result
+HTTP 200: `{"message": "Product created", "id": 10}` — 256-char name accepted.
+
+#### Attachments
+![256-char Name Accepted on Create](bug_screenshots/BUG-FR15-007.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-008 |
+| **Title** | Zero Price Accepted on Product Create – Minimum Price Validation Bypass (TC14, BVA8) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+`price = 0` (LB−1) submitted to `POST /api/products` is accepted, violating the constraint `1 ≤ price ≤ 100,000,000`.
+
+#### Steps to Reproduce
+1. Send `POST localhost:3000/api/products` with admin token.
+2. Body: `{ "name": "Samsung S24", "price": 0, "category_id": 1 }`
+
+#### Expected Result
+HTTP 400: `{"error": "price must be at least 1"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product created", "id": 11}` — price = 0 accepted.
+
+#### Attachments
+![Zero Price Accepted on Create](bug_screenshots/BUG-FR15-008.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-009 |
+| **Title** | Negative Price Accepted on Product Create – Price Constraint Bypass (TC15) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+`price = -100` submitted to `POST /api/products` violates `1 ≤ price` but is accepted, creating a product with an impossible price.
+
+#### Steps to Reproduce
+1. Send `POST localhost:3000/api/products` with admin token.
+2. Body: `{ "name": "Prod", "price": -100, "category_id": 1 }`
+
+#### Expected Result
+HTTP 400: `{"error": "price must be positive"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product created", "id": 12}` — negative price accepted.
+
+#### Attachments
+![Negative Price Accepted on Create](bug_screenshots/BUG-FR15-009.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-010 |
+| **Title** | Missing `price` Field Accepted on Product Create – Required Field Bypass (TC16) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The required `price` field can be omitted entirely from `POST /api/products` without triggering validation. The backend creates a product with no price.
+
+#### Steps to Reproduce
+1. Send `POST localhost:3000/api/products` with admin token.
+2. Body (price omitted): `{ "name": "Prod", "category_id": 1 }`
+
+#### Expected Result
+HTTP 400: `{"error": "price is required"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product created", "id": 13}` — missing price accepted.
+
+#### Attachments
+![Missing Price Field Accepted on Create](bug_screenshots/BUG-FR15-010.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-011 |
+| **Title** | Non-Numeric Price String Accepted on Create – Type Validation Bypass (TC17) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+`price = "abc"` (a non-numeric string) is accepted as valid by `POST /api/products`, bypassing type validation entirely.
+
+#### Steps to Reproduce
+1. Send `POST localhost:3000/api/products` with admin token.
+2. Body: `{ "name": "Prod", "price": "abc", "category_id": 1 }`
+
+#### Expected Result
+HTTP 400: `{"error": "price must be a number"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product created", "id": 14}` — non-numeric price accepted.
+
+#### Attachments
+![Non-Numeric Price Accepted on Create](bug_screenshots/BUG-FR15-011.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-012 |
+| **Title** | Missing `category_id` Field Accepted on Create – Required Field Bypass (TC18) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The required `category_id` field can be omitted from `POST /api/products` without triggering any validation error, creating a product with no category.
+
+#### Steps to Reproduce
+1. Send `POST localhost:3000/api/products` with admin token.
+2. Body (category_id omitted): `{ "name": "Prod", "price": 100000 }`
+
+#### Expected Result
+HTTP 400: `{"error": "category_id is required"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product created", "id": 15}` — missing category_id accepted.
+
+#### Attachments
+![Missing category_id Accepted on Create](bug_screenshots/BUG-FR15-012.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-013 |
+| **Title** | Non-Existent `category_id = 999` Accepted on Create – Foreign Key Bypass (TC19) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+`category_id = 999` (a non-existent category) submitted to `POST /api/products` is accepted, creating a product linked to a non-existent category. The backend performs no referential integrity check.
+
+#### Steps to Reproduce
+1. Send `POST localhost:3000/api/products` with admin token.
+2. Body: `{ "name": "Prod", "price": 100000, "category_id": 999 }`
+
+#### Expected Result
+HTTP 400: `{"error": "category_id does not exist"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product created", "id": 16}` — invalid category_id accepted.
+
+#### Attachments
+![Invalid category_id Accepted on Create](bug_screenshots/BUG-FR15-013.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-014 |
+| **Title** | Empty Product Name Accepted on Update – `PUT` Name Validation Bypass (TC20, BVA15) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+`PUT /api/products/:id` accepts `name = ""`, allowing a product to be updated with an empty name, violating the non-empty name constraint.
+
+#### Steps to Reproduce
+1. Send `PUT localhost:3000/api/products/2` with admin token.
+2. Body: `{ "name": "", "price": 28000000, "category_id": 1 }`
+
+#### Expected Result
+HTTP 400: Name validation error.
+
+#### Actual Result
+HTTP 200: `{"message": "Product updated"}` — empty name accepted on update.
+
+#### Attachments
+![Empty Name Accepted on Update](bug_screenshots/BUG-FR15-014.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-015 |
+| **Title** | Product Name Exceeding 255 Characters Accepted on Update – Max Length Bypass (TC21, BVA17) |
+| **Severity** | Medium |
+| **Priority** | High |
+
+#### Description
+A name of 256 characters (UB+1) submitted to `PUT /api/products/:id` is accepted without error, violating the 255-character max-length constraint on update.
+
+#### Steps to Reproduce
+1. Send `PUT localhost:3000/api/products/2` with admin token.
+2. Body: `{ "name": "<256 'X' characters>", "price": 28000000, "category_id": 1 }`
+
+#### Expected Result
+HTTP 400: Name too long.
+
+#### Actual Result
+HTTP 200: `{"message": "Product updated"}` — 256-char name accepted on update.
+
+#### Attachments
+![256-char Name Accepted on Update](bug_screenshots/BUG-FR15-015.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-016 |
+| **Title** | Zero Price Accepted on Product Update – Minimum Price Validation Bypass (TC22, BVA18) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+`price = 0` (LB−1) submitted to `PUT /api/products/:id` is accepted, violating the `1 ≤ price` constraint on update.
+
+#### Steps to Reproduce
+1. Send `PUT localhost:3000/api/products/2` with admin token.
+2. Body: `{ "name": "Samsung S24", "price": 0, "category_id": 1 }`
+
+#### Expected Result
+HTTP 400: `{"error": "price must be at least 1"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product updated"}` — price = 0 accepted on update.
+
+#### Attachments
+![Zero Price Accepted on Update](bug_screenshots/BUG-FR15-016.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-017 |
+| **Title** | Negative Price Accepted on Product Update – Price Constraint Bypass (TC23) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+`price = -1` submitted to `PUT /api/products/:id` violates `1 ≤ price` but is accepted on update.
+
+#### Steps to Reproduce
+1. Send `PUT localhost:3000/api/products/2` with admin token.
+2. Body: `{ "name": "Samsung S24", "price": -1, "category_id": 1 }`
+
+#### Expected Result
+HTTP 400: `{"error": "price must be positive"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product updated"}` — negative price accepted on update.
+
+#### Attachments
+![Negative Price Accepted on Update](bug_screenshots/BUG-FR15-017.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-018 |
+| **Title** | Missing `price` Field Accepted on Product Update – Required Field Bypass (TC24) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The required `price` field can be omitted from `PUT /api/products/:id` without triggering a validation error.
+
+#### Steps to Reproduce
+1. Send `PUT localhost:3000/api/products/2` with admin token.
+2. Body (price omitted): `{ "name": "Samsung S24", "category_id": 1 }`
+
+#### Expected Result
+HTTP 400: `{"error": "price is required"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product updated"}` — missing price accepted on update.
+
+#### Attachments
+![Missing Price Accepted on Update](bug_screenshots/BUG-FR15-018.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-019 |
+| **Title** | Non-Numeric Price String `"free"` Accepted on Update – Type Validation Bypass (TC25) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+`price = "free"` (a non-numeric string) is accepted by `PUT /api/products/:id`, bypassing type validation on update.
+
+#### Steps to Reproduce
+1. Send `PUT localhost:3000/api/products/2` with admin token.
+2. Body: `{ "name": "Samsung S24", "price": "free", "category_id": 1 }`
+
+#### Expected Result
+HTTP 400: `{"error": "price must be a number"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product updated"}` — non-numeric price accepted on update.
+
+#### Attachments
+![Non-Numeric Price String "free" Accepted on Update](bug_screenshots/BUG-FR15-019.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-020 |
+| **Title** | Missing `category_id` Field Accepted on Update – Required Field Bypass (TC26) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+The required `category_id` field can be omitted from `PUT /api/products/:id` without triggering any validation error.
+
+#### Steps to Reproduce
+1. Send `PUT localhost:3000/api/products/2` with admin token.
+2. Body (category_id omitted): `{ "name": "Samsung S24", "price": 28000000 }`
+
+#### Expected Result
+HTTP 400: `{"error": "category_id is required"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product updated"}` — missing category_id accepted on update.
+
+#### Attachments
+![Missing category_id Accepted on Update](bug_screenshots/BUG-FR15-020.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-021 |
+| **Title** | Non-Existent `category_id = 999` Accepted on Update – Foreign Key Bypass (TC27) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+`category_id = 999` (non-existent) submitted to `PUT /api/products/:id` is accepted, updating a product to reference a non-existent category.
+
+#### Steps to Reproduce
+1. Send `PUT localhost:3000/api/products/2` with admin token.
+2. Body: `{ "name": "Samsung S24", "price": 28000000, "category_id": 999 }`
+
+#### Expected Result
+HTTP 400: `{"error": "category_id does not exist"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product updated"}` — invalid category_id accepted on update.
+
+#### Attachments
+![Invalid category_id Accepted on Update](bug_screenshots/BUG-FR15-021.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-022 |
+| **Title** | Authentication Bypass on Update – `PUT /api/products/:id` Accepted Without Token (TC28) |
+| **Severity** | Critical |
+| **Priority** | Critical |
+
+#### Description
+`PUT /api/products/:id` accepts requests with **no Authorization token** and successfully updates products. The backend performs zero authentication validation on the update endpoint.
+
+#### Steps to Reproduce
+1. Send `PUT localhost:3000/api/products/2`.
+2. Set Authorization → Bearer Token with **empty** token value.
+3. Body: `{ "name": "Samsung S24", "price": 28000000, "category_id": 1 }`
+
+#### Expected Result
+HTTP 401: `{"error": "Unauthorized"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product updated"}` — no auth required on PUT.
+
+#### Attachments
+![No Auth Accepted on Product Update](bug_screenshots/BUG-FR15-022.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-023 |
+| **Title** | Phantom Delete – `DELETE /api/products/999` Returns Success for Non-Existent Product (TC33) |
+| **Severity** | Medium |
+| **Priority** | Medium |
+
+#### Description
+`DELETE /api/products/999` for a non-existent product returns HTTP 200 `{"message": "Product deleted"}` instead of HTTP 404. This masks errors and gives false confidence that a deletion occurred.
+
+#### Steps to Reproduce
+1. Send `DELETE localhost:3000/api/products/999` with valid admin token.
+2. Observe the response.
+
+#### Expected Result
+HTTP 404: `{"error": "Product not found"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product deleted"}` — phantom delete succeeds.
+
+#### Attachments
+![Phantom Delete Success for Non-Existent ID](bug_screenshots/BUG-FR15-023.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-024 |
+| **Title** | Non-Numeric ID Accepted on Delete – `DELETE /api/products/abc` Returns Success (TC34) |
+| **Severity** | Medium |
+| **Priority** | Medium |
+
+#### Description
+`DELETE /api/products/abc` with a non-numeric path parameter returns HTTP 200 `{"message": "Product deleted"}` instead of a 400 Bad Request error.
+
+#### Steps to Reproduce
+1. Send `DELETE localhost:3000/api/products/abc` with valid admin token.
+2. Observe the response.
+
+#### Expected Result
+HTTP 400: `{"error": "Invalid product id"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product deleted"}` — non-numeric id silently accepted, phantom success.
+
+#### Attachments
+![Non-Numeric ID Accepted on Delete](bug_screenshots/BUG-FR15-024.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-025 |
+| **Title** | Price Exceeding Maximum Accepted on Create – Upper Bound Bypass (TC35, BVA14) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+`price = 100,000,001` (UB+1) submitted to `POST /api/products` is accepted, violating the constraint `price ≤ 100,000,000`.
+
+#### Steps to Reproduce
+1. Send `POST localhost:3000/api/products` with admin token.
+2. Body: `{ "name": "Prod", "price": 100000001, "category_id": 1 }`
+
+#### Expected Result
+HTTP 400: `{"error": "price exceeds maximum limit (100,000,000)"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product created", "id": 7}` — price exceeding max accepted on create.
+
+#### Attachments
+![Price Exceeds Max Accepted on Create](bug_screenshots/BUG-FR15-025.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR15-026 |
+| **Title** | Price Exceeding Maximum Accepted on Update – Upper Bound Bypass (TC36, BVA21) |
+| **Severity** | High |
+| **Priority** | High |
+
+#### Description
+`price = 100,000,001` (UB+1) submitted to `PUT /api/products/:id` is accepted, violating `price ≤ 100,000,000` on update.
+
+#### Steps to Reproduce
+1. Send `PUT localhost:3000/api/products/2` with admin token.
+2. Body: `{ "name": "Samsung S24", "price": 100000001, "category_id": 1 }`
+
+#### Expected Result
+HTTP 400: `{"error": "price exceeds maximum limit (100,000,000)"}`
+
+#### Actual Result
+HTTP 200: `{"message": "Product updated"}` — price exceeding max accepted on update.
+
+#### Attachments
+![Price Exceeds Max Accepted on Update](bug_screenshots/BUG-FR15-026.png)
+
+---
+
 ### Pool D  Mobile App
 
 ### FR-20: Product listing and search (Mobile)
@@ -1425,7 +2109,7 @@ The following UI requirements are documented here for reference but are **outsid
 - Each product displays: image (with proper aspect ratio), product name, formatted price (₫ with thousand separators)
 - Loading indicator displays while fetching
 - Empty state message displays when no results found
-- Screen has exactly one main header (screen title), visually distinguishable and consistently positioned
+- Home screen has exactly one main header (screen title), Each page has only 1 main header
 - Product images have valid `alt` attribute with descriptive text (not empty)
 
 ### Domain Testing
@@ -1461,12 +2145,12 @@ The following UI requirements are documented here for reference but are **outsid
 | TC1 | EC1, EC6 | "" (empty) | Array of all products from API | Show all products when search is empty |
 | TC2 | EC2, EC6 | "iPhone" | Array of products matching "iPhone" | Valid search keyword, finds matching results |
 | TC3 | EC2, EC7 | "xyz123notexist" | Empty array | Valid search keyword, no matching results |
-| TC4 | EC4, EC11 | "<script>alert('xss')</script>" | Products list displayed; keyword safely escaped (not rendered as HTML) | XSS attack attempt — must be escaped on display |
-| TC5 | EC5, EC11 | "'; DROP TABLE products; --" | Products list (or no match); SQL injection attempt safely handled | SQL injection attempt — parameterized query prevents attack |
+| TC4 | EC4, EC11 | "<details open ontoggle=alert('lol')>" | Products list displayed; keyword safely escaped (not rendered as HTML) | Reflected XSS attack attempt — must be escaped on display |
+| TC5 | EC5, EC11 | "' UNION SELECT null, password, name, email, null, null FROM users --" | Products list (or no match); SQL injection attempt safely handled | Parameterized query prevents attack, NO SQLITE_ERROR displayed |
 | TC6 | EC2, EC6, EC9 | "Samsung" | Array of products with valid prices (positive numbers, ₫ format) | Verify price data integrity |
 | TC7 | EC3 | "a" × 101 (length 101) | API validation error or truncate to 100 chars | Keyword exceeds max length constraint |
 | TC8 | EC8 | (simulated API error) | Error response from API | API fails to return products |
-| TC9 | EC2, EC13 | "Product<img src=x onerror=alert(1)>" | Product name displayed safely; no script execution | XSS in product name (from database) — should be escaped |
+| TC9 | EC2, EC13 | "Product \<img src=x onerror=alert(1)>" | Product name displayed safely; no script execution | Stored XSS in product name (from database) — should be escaped |
 
 ### Boundary Value Analysis
 
@@ -1493,6 +2177,281 @@ The following UI requirements are documented here for reference but are **outsid
 
 ### Bug reporting
 
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR20-001 |
+| **Title** | Mobile Product Listing Displayed as Single-Column List Instead of Required Grid Layout |
+| **Severity** | Medium |
+| **Priority** | High |
+
+#### Description
+Per FR-20 UI Requirements, products must be displayed in a **grid layout**. On the EShop Mobile app, the product listing page renders all products in a **single-column vertical list**, one card per full-width row — violating the grid layout requirement.
+
+#### Steps to Reproduce
+1. Open the EShop Mobile app.
+2. Navigate to the **Danh sách sản phẩm** (Product List) home screen.
+3. Observe the product card layout.
+
+#### Expected Result
+Products displayed in a **grid layout** (≥ 2 columns) as specified in FR-20 UI Requirements.
+
+#### Actual Result
+Products displayed as a **single-column list** — one product card per row. Grid layout requirement unmet on mobile.
+
+#### Attachments
+![Mobile Single-Column List Layout](bug_screenshots/BUG-FR20-001.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR20-002 |
+| **Title** | Missing Empty State Message When Search Returns No Results on Mobile |
+| **Severity** | Low |
+| **Priority** | Medium |
+
+#### Description
+When a search keyword returns no products (e.g., `"Lol"`), the mobile app shows only the text `"Kết quả tìm kiếm cho: Lol"` followed by a blank empty area — no empty state message is displayed to inform the user.
+
+#### Steps to Reproduce
+1. Open the EShop Mobile app.
+2. In the search box, type `"Lol"` (keyword matching no products).
+3. Tap **Tìm**.
+4. Observe the result area.
+
+#### Expected Result
+An empty state message (e.g., `"Không tìm thấy sản phẩm phù hợp"`) is displayed in the product list area.
+
+#### Actual Result
+Product list area is completely blank — no empty state guidance shown to the user.
+
+#### Attachments
+![Missing Empty State on Mobile Search](bug_screenshots/BUG-FR20-002.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR20-003 |
+| **Title** | No Loading Indicator During Product Fetch on Slow Network |
+| **Severity** | Medium |
+| **Priority** | Medium |
+
+#### Description
+Per FR-20 UI Requirements, a **loading indicator** must be displayed while products are being fetched. When the network is throttled to **Slow 4G**, the page renders a **completely blank white screen** for ~3 seconds — no spinner, skeleton, or progress indicator is shown.
+
+#### Steps to Reproduce
+1. Open the EShop web app in Chrome DevTools.
+2. Set Network throttling to **Slow 4G** and disable cache.
+3. Navigate to the home/product listing page.
+4. Observe the UI during the loading period.
+
+#### Expected Result
+A loading indicator (spinner, skeleton cards, or progress bar) is displayed while the API request is in-flight.
+
+#### Actual Result
+**Blank white screen** for ~3 seconds until products load. No loading state rendered during this period.
+
+#### Attachments
+![Blank Screen During Loading – No Loading Indicator](bug_screenshots/BUG-FR20-003.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR20-004 |
+| **Title** | SQL Injection via Search Triggers Raw SQLITE_ERROR Exposed to User on Mobile (TC5) |
+| **Severity** | Critical |
+| **Priority** | Critical |
+
+#### Description
+When `<script>alert('XSS')</script>` is entered as a search keyword on mobile, the backend processes it as raw SQL and returns a **raw database error** (`SQLITE_ERROR: near "XSS": syntax error`) directly in the UI. The search query is not parameterized, exposing database internals to the user — a severe security vulnerability.
+
+#### Steps to Reproduce
+1. Open the EShop Mobile app.
+2. In the search box, enter: `<script>alert('XSS')</script>`
+3. Tap **Tìm**.
+4. Observe the result area.
+
+#### Expected Result
+- Search uses parameterized queries — no SQL injection possible.
+- Empty products list or no-match results returned.
+- **No database error exposed to the user.**
+
+#### Actual Result
+Red error panel displayed:
+> `<h1>Database Error</h1><p>SQLITE_ERROR: near "XSS": syntax error</p>`
+
+Database implementation details exposed. SQL injection vulnerability confirmed.
+
+#### Attachments
+![SQL Injection via Search – SQLITE_ERROR Exposed on Mobile](bug_screenshots/BUG-FR20-004.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR20-005 |
+| **Title** | Search Keyword Exceeding 100 Characters Accepted Without Validation – Max Length Bypass (TC7, BVA6) |
+| **Severity** | Low |
+| **Priority** | Medium |
+
+#### Description
+Per FR-20, the `search` parameter has a maximum length of 100 characters. When a keyword of 101+ characters is sent to `GET /api/products?search=<101+ chars>`, the backend accepts it silently (HTTP 200 `[]`) instead of returning a validation error.
+
+#### Steps to Reproduce
+1. Send `GET localhost:3000/api/products?search=<101 'a' characters>` via Postman.
+2. Observe the response.
+
+#### Expected Result
+HTTP 400: Validation error (search keyword too long, max 100 characters).
+
+#### Actual Result
+HTTP 200: `[]` — 101-char search accepted silently, no validation enforced.
+
+#### Attachments
+![101-char Search Keyword Accepted – No Validation](bug_screenshots/BUG-FR20-005.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR20-006 |
+| **Title** | Stored XSS via Product Name – `<img src=x onerror=alert(1)>` Executes JavaScript on Web (TC9) |
+| **Severity** | Critical |
+| **Priority** | Critical |
+
+#### Description
+Product names containing HTML/JavaScript payloads are **not sanitized or escaped** when displayed in the web product listing. A product named `Product <img src=x onerror=alert(1)>` causes the browser to execute `alert(1)` — a confirmed **Stored XSS** vulnerability.
+
+#### Steps to Reproduce
+1. Create product via `POST /api/products` with `name: "Product <img src=x onerror=alert(1)>"`.
+2. Navigate to the EShop web product listing page.
+3. Observe the browser.
+
+#### Expected Result
+Product name displayed as **plain escaped text**. No HTML tags rendered, no script executed.
+
+#### Actual Result
+Browser alert popup fires with value `"1"` — `onerror` JavaScript executes. **Stored XSS confirmed.**
+
+**Impact:** Persistent malicious script stored in the database; executes for every user who views the product listing page. Risk of session hijacking and credential theft.
+
+#### Attachments
+![Stored XSS via Product Name – Alert Fires](bug_screenshots/BUG-FR20-006.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR20-007 |
+| **Title** | Critical SQL Injection – UNION SELECT Exposes User Credentials (Passwords) via Product Listing (TC5) |
+| **Severity** | Critical |
+| **Priority** | Critical |
+
+#### Description
+The search endpoint is vulnerable to **SQL Injection via UNION SELECT**. Injecting `' UNION SELECT null, password, name, email, null, null FROM users --` extracts user credentials from the `users` table and displays them as product names. User passwords (`Admin123!`, `Test1234!`) appear as product names with `NaN VND` prices.
+
+#### Steps to Reproduce
+1. Navigate to the EShop web product listing page.
+2. In the search box, enter:
+   ```
+   ' UNION SELECT null, password, name, email, null, null FROM users --
+   ```
+3. Click **Tìm**.
+4. Observe the product list.
+
+#### Expected Result
+- Parameterized queries prevent SQL injection.
+- Empty results or normal product results returned.
+- **No user data exposed.**
+
+#### Actual Result
+Product listing displays user credentials as product names:
+- **"Admin123!"** (NaN VND) — admin password
+- **"Test1234!"** (NaN VND) — user password
+
+**User credentials exposed. Critical SQL injection and plaintext password storage confirmed.**
+
+**Impact:** Complete database compromise. All user passwords accessible to attacker. Account takeover risk.
+
+#### Attachments
+![SQL Injection UNION SELECT – User Passwords Exposed](bug_screenshots/BUG-FR20-007.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR20-008 |
+| **Title** | Reflected XSS via Search – `<details open ontoggle=alert('lol')>` Executes JavaScript (TC4) |
+| **Severity** | Critical |
+| **Priority** | Critical |
+
+#### Description
+The web product listing page reflects the search keyword directly into the DOM without HTML escaping. The payload `<details open ontoggle=alert('lol')>` is rendered as an actual HTML `<details>` element, whose `ontoggle` event fires immediately on page load, executing `alert('lol')`. This is a confirmed **Reflected XSS** vulnerability.
+
+#### Steps to Reproduce
+1. Navigate to the EShop web product listing page.
+2. In the search box, enter:
+   ```
+   <details open ontoggle=alert('lol')>
+   ```
+3. Click **Tìm**.
+4. Observe if the browser executes the script.
+
+#### Expected Result
+Search keyword displayed as plain escaped text. No HTML rendered, no script executed.
+
+#### Actual Result
+Browser alert popup fires with message `"lol"` — `ontoggle` JavaScript executes. **Reflected XSS confirmed.**
+
+**Impact:** Crafted malicious URLs can be sent to victims for session hijacking or credential theft. No user interaction beyond clicking a link required.
+
+#### Attachments
+![Reflected XSS via Search details ontoggle – Alert Fires](bug_screenshots/BUG-FR20-008.png)
+
+---
+
+#### Bug Metadata
+| Attribute | Details |
+| :--- | :--- |
+| **Bug ID** | BUG-FR20-009 |
+| **Title** | Product Images Missing `alt` Attribute – Accessibility Violation on Web and Mobile |
+| **Severity** | Low |
+| **Priority** | Medium |
+
+#### Description
+Product images displayed in the product listing are rendered with correct dimensions (`300×300` intrinsic, `281×192` rendered) and proper CSS (`object-cover`, `rounded`), but the `alt` attribute is **absent or empty** on all `<img>` elements. Per WCAG 2.1 Success Criterion 1.1.1 (Non-text Content), all meaningful images must have descriptive alternative text. Missing `alt` attributes prevent screen readers from conveying product information to visually impaired users and also degrade SEO.
+
+#### Steps to Reproduce
+1. Open the EShop web product listing page.
+2. Open Chrome DevTools → **Elements** tab.
+3. Inspect any product `<img>` element (class: `w-full h-48 object-cover mb-4 rounded`).
+4. Observe whether the `alt` attribute is present and non-empty.
+
+#### Expected Result
+Each product image has a descriptive `alt` attribute, e.g.:
+```html
+<img src="..." alt="iPhone 15 Pro Max" class="w-full h-48 object-cover mb-4 rounded">
+```
+
+#### Actual Result
+Product `<img>` elements have no meaningful `alt` attribute:
+```html
+<img class="w-full h-48 object-cover mb-4 rounded" src="https://placehold.co/300x300/png?text=iPhone+15">
+```
+`alt` is absent — screen readers cannot describe the image content to users.
+
+#### Attachments
+![Product Image Missing alt Attribute – DevTools Inspection](bug_screenshots/BUG-FR20-009.png)
 
 FR01
 
