@@ -230,6 +230,8 @@ HTTP 200: Registration succeeds despite empty name field (BUG – validation byp
 #### Attachments
   ![Empty Name Accepted](bug_screenshots/BUG-FR01-003.png)
 
+  ![BUG-FR01-003 Issue](github_issue_screenshots/BUG-FR01-003-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -819,6 +821,8 @@ The checkout feature specification states that total_amount must be automaticall
 #### Attachments
   ![Total Amount Editable](bug_screenshots/BUG-FR08-001.png)
 
+  ![BUG-FR08-001 Issue](github_issue_screenshots/BUG-FR08-001-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -835,7 +839,7 @@ Backend endpoint (POST /api/checkout) fails to recalculate total from cart items
 #### Steps to Reproduce
 1. Log in with valid account.
 2. Add to cart: iPhone 15 (31,000,000 VND) + AirPods Pro (8,000,000 VND) = 39,000,000 VND total.
-3. Send POST /api/checkout with total_amount: 1,000,000 (lowered from 39,000,000).
+3. Send POST /api/checkout with total_amount: 100,000,000.
 4. Backend processes and returns HTTP 200 success with new order.
 
 #### Expected Result
@@ -845,11 +849,13 @@ Backend endpoint (POST /api/checkout) fails to recalculate total from cart items
 
 #### Actual Result
 - Backend trusts client-provided total_amount completely without recalculation.
-- Order created with fraudulent amount: HTTP 200, total_amount = 1,000,000 (instead of 39,000,000).
-- Financial Impact: Business loses 38,000,000 VND per fraudulent transaction.
+- Order created with fraudulent amount: HTTP 200, total_amount = 100,000,000 (instead of 39,000,000).
+- Financial Impact: Business can lose money per fraudulent transaction.
 
 #### Attachments
   ![Backend Accepts Client Amount](bug_screenshots/BUG-FR08-002.png)
+
+  ![BUG-FR08-002 Issue](github_issue_screenshots/BUG-FR08-002-ISSUE.png)
 
 ---
 
@@ -887,6 +893,8 @@ Per FR-08 UI Requirement #5, after successful checkout cart must be cleared and 
 #### Attachments
   ![Cart Not Cleared](bug_screenshots/BUG-FR08-003.png)
 
+  ![BUG-FR08-003 Issue](github_issue_screenshots/BUG-FR08-003-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -919,6 +927,8 @@ HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – empty a
 
 #### Attachments
   ![Empty Address Accepted](bug_screenshots/BUG-FR08-004.png)
+
+  ![BUG-FR08-004 Issue](github_issue_screenshots/BUG-FR08-004-ISSUE.png)
 
 ---
 
@@ -953,6 +963,8 @@ HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – null ac
 #### Attachments
   ![Null Address Accepted](bug_screenshots/BUG-FR08-005.png)
 
+  ![BUG-FR08-005 Issue](github_issue_screenshots/BUG-FR08-005-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -985,6 +997,8 @@ HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – whitesp
 
 #### Attachments
   ![Whitespace Address Accepted](bug_screenshots/BUG-FR08-006.png)
+
+  ![BUG-FR08-006 Issue](github_issue_screenshots/BUG-FR08-006-ISSUE.png)
 
 ---
 
@@ -1019,6 +1033,8 @@ HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – zero ac
 #### Attachments
   ![Zero Amount Accepted](bug_screenshots/BUG-FR08-007.png)
 
+  ![BUG-FR08-007 Issue](github_issue_screenshots/BUG-FR08-007-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -1051,6 +1067,8 @@ HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – negativ
 
 #### Attachments
   ![Negative Amount Accepted](bug_screenshots/BUG-FR08-008.png)
+
+  ![BUG-FR08-008 Issue](github_issue_screenshots/BUG-FR08-008-ISSUE.png)
 
 ---
 
@@ -1085,6 +1103,8 @@ HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – amount 
 #### Attachments
   ![Amount Exceeds Max Accepted](bug_screenshots/BUG-FR08-009.png)
 
+  ![BUG-FR08-009 Issue](github_issue_screenshots/BUG-FR08-009-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -1117,6 +1137,8 @@ HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – non-num
 
 #### Attachments
   ![Non-Numeric Amount Accepted](bug_screenshots/BUG-FR08-010.png)
+
+  ![BUG-FR08-010 Issue](github_issue_screenshots/BUG-FR08-010-ISSUE.png)
 
 ---
 
@@ -1151,6 +1173,8 @@ HTTP 200: `{"message": "Checkout successful", "orderId": <id>}` (BUG – address
 
 #### Attachments
   ![Address Too Long Accepted](bug_screenshots/BUG-FR08-011.png)
+
+  ![BUG-FR08-011 Issue](github_issue_screenshots/BUG-FR08-011-ISSUE.png)
 
 ---
 
@@ -1416,6 +1440,8 @@ HTTP 200: `{"message": "Product created", "id": 6}` — product created without 
 #### Attachments
 ![No Auth Product Create Accepted](bug_screenshots/BUG-FR15-001.png)
 
+![BUG-FR15-001 Issue](github_issue_screenshots/BUG-FR15-001-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -1444,6 +1470,8 @@ ALL products in the system renamed to `"iPhone 15 Updated"` — complete data co
 #### Attachments
 ![All Products Renamed – Isolation Bug](bug_screenshots/BUG-FR15-002.png)
 
+![BUG-FR15-002 Issue](github_issue_screenshots/BUG-FR15-002-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -1469,6 +1497,8 @@ HTTP 200: `{}` — invalid ID silently accepted.
 
 #### Attachments
 ![Non-Numeric ID Returns 200 Empty Object](bug_screenshots/BUG-FR15-003.png)
+
+![BUG-FR15-003 Issue](github_issue_screenshots/BUG-FR15-003-ISSUE.png)
 
 ---
 
@@ -1498,6 +1528,8 @@ HTTP 200: `{"message": "Product created", "id": 7}` — malformed JWT accepted.
 #### Attachments
 ![Malformed JWT Accepted on Create](bug_screenshots/BUG-FR15-004.png)
 
+![BUG-FR15-004 Issue](github_issue_screenshots/BUG-FR15-004-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -1525,6 +1557,8 @@ HTTP 200: `{"message": "Product created", "id": 8}` — no role check performed.
 #### Attachments
 ![User JWT Accepted on Create – No Role Check](bug_screenshots/BUG-FR15-005.png)
 
+![BUG-FR15-005 Issue](github_issue_screenshots/BUG-FR15-005-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -1550,6 +1584,8 @@ HTTP 200: `{"message": "Product created", "id": 9}` — empty name accepted.
 
 #### Attachments
 ![Empty Name Accepted on Create](bug_screenshots/BUG-FR15-006.png)
+
+![BUG-FR15-006 Issue](github_issue_screenshots/BUG-FR15-006-ISSUE.png)
 
 ---
 
@@ -1577,6 +1613,8 @@ HTTP 200: `{"message": "Product created", "id": 10}` — 256-char name accepted.
 #### Attachments
 ![256-char Name Accepted on Create](bug_screenshots/BUG-FR15-007.png)
 
+![BUG-FR15-007 Issue](github_issue_screenshots/BUG-FR15-007-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -1602,6 +1640,8 @@ HTTP 200: `{"message": "Product created", "id": 11}` — price = 0 accepted.
 
 #### Attachments
 ![Zero Price Accepted on Create](bug_screenshots/BUG-FR15-008.png)
+
+![BUG-FR15-008 Issue](github_issue_screenshots/BUG-FR15-008-ISSUE.png)
 
 ---
 
@@ -1629,6 +1669,8 @@ HTTP 200: `{"message": "Product created", "id": 12}` — negative price accepted
 #### Attachments
 ![Negative Price Accepted on Create](bug_screenshots/BUG-FR15-009.png)
 
+![BUG-FR15-009 Issue](github_issue_screenshots/BUG-FR15-009-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -1654,6 +1696,8 @@ HTTP 200: `{"message": "Product created", "id": 13}` — missing price accepted.
 
 #### Attachments
 ![Missing Price Field Accepted on Create](bug_screenshots/BUG-FR15-010.png)
+
+![BUG-FR15-010 Issue](github_issue_screenshots/BUG-FR15-010-ISSUE.png)
 
 ---
 
@@ -1681,6 +1725,8 @@ HTTP 200: `{"message": "Product created", "id": 14}` — non-numeric price accep
 #### Attachments
 ![Non-Numeric Price Accepted on Create](bug_screenshots/BUG-FR15-011.png)
 
+![BUG-FR15-011 Issue](github_issue_screenshots/BUG-FR15-011-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -1706,6 +1752,8 @@ HTTP 200: `{"message": "Product created", "id": 15}` — missing category_id acc
 
 #### Attachments
 ![Missing category_id Accepted on Create](bug_screenshots/BUG-FR15-012.png)
+
+![BUG-FR15-012 Issue](github_issue_screenshots/BUG-FR15-012-ISSUE.png)
 
 ---
 
@@ -1733,6 +1781,8 @@ HTTP 200: `{"message": "Product created", "id": 16}` — invalid category_id acc
 #### Attachments
 ![Invalid category_id Accepted on Create](bug_screenshots/BUG-FR15-013.png)
 
+![BUG-FR15-013 Issue](github_issue_screenshots/BUG-FR15-013-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -1758,6 +1808,8 @@ HTTP 200: `{"message": "Product updated"}` — empty name accepted on update.
 
 #### Attachments
 ![Empty Name Accepted on Update](bug_screenshots/BUG-FR15-014.png)
+
+![BUG-FR15-014 Issue](github_issue_screenshots/BUG-FR15-014-ISSUE.png)
 
 ---
 
@@ -1785,6 +1837,8 @@ HTTP 200: `{"message": "Product updated"}` — 256-char name accepted on update.
 #### Attachments
 ![256-char Name Accepted on Update](bug_screenshots/BUG-FR15-015.png)
 
+![BUG-FR15-015 Issue](github_issue_screenshots/BUG-FR15-015-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -1810,6 +1864,8 @@ HTTP 200: `{"message": "Product updated"}` — price = 0 accepted on update.
 
 #### Attachments
 ![Zero Price Accepted on Update](bug_screenshots/BUG-FR15-016.png)
+
+![BUG-FR15-016 Issue](github_issue_screenshots/BUG-FR15-016-ISSUE.png)
 
 ---
 
@@ -1837,6 +1893,8 @@ HTTP 200: `{"message": "Product updated"}` — negative price accepted on update
 #### Attachments
 ![Negative Price Accepted on Update](bug_screenshots/BUG-FR15-017.png)
 
+![BUG-FR15-017 Issue](github_issue_screenshots/BUG-FR15-017-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -1862,6 +1920,8 @@ HTTP 200: `{"message": "Product updated"}` — missing price accepted on update.
 
 #### Attachments
 ![Missing Price Accepted on Update](bug_screenshots/BUG-FR15-018.png)
+
+![BUG-FR15-018 Issue](github_issue_screenshots/BUG-FR15-018-ISSUE.png)
 
 ---
 
@@ -1889,6 +1949,8 @@ HTTP 200: `{"message": "Product updated"}` — non-numeric price accepted on upd
 #### Attachments
 ![Non-Numeric Price String "free" Accepted on Update](bug_screenshots/BUG-FR15-019.png)
 
+![BUG-FR15-019 Issue](github_issue_screenshots/BUG-FR15-019-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -1915,6 +1977,8 @@ HTTP 200: `{"message": "Product updated"}` — missing category_id accepted on u
 #### Attachments
 ![Missing category_id Accepted on Update](bug_screenshots/BUG-FR15-020.png)
 
+![BUG-FR15-020 Issue](github_issue_screenshots/BUG-FR15-020-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -1940,6 +2004,8 @@ HTTP 200: `{"message": "Product updated"}` — invalid category_id accepted on u
 
 #### Attachments
 ![Invalid category_id Accepted on Update](bug_screenshots/BUG-FR15-021.png)
+
+![BUG-FR15-021 Issue](github_issue_screenshots/BUG-FR15-021-ISSUE.png)
 
 ---
 
@@ -1968,6 +2034,8 @@ HTTP 200: `{"message": "Product updated"}` — no auth required on PUT.
 #### Attachments
 ![No Auth Accepted on Product Update](bug_screenshots/BUG-FR15-022.png)
 
+![BUG-FR15-022 Issue](github_issue_screenshots/BUG-FR15-022-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -1993,6 +2061,8 @@ HTTP 200: `{"message": "Product deleted"}` — phantom delete succeeds.
 
 #### Attachments
 ![Phantom Delete Success for Non-Existent ID](bug_screenshots/BUG-FR15-023.png)
+
+![BUG-FR15-023 Issue](github_issue_screenshots/BUG-FR15-023-ISSUE.png)
 
 ---
 
@@ -2020,6 +2090,8 @@ HTTP 200: `{"message": "Product deleted"}` — non-numeric id silently accepted,
 #### Attachments
 ![Non-Numeric ID Accepted on Delete](bug_screenshots/BUG-FR15-024.png)
 
+![BUG-FR15-024 Issue](github_issue_screenshots/BUG-FR15-024-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -2046,6 +2118,8 @@ HTTP 200: `{"message": "Product created", "id": 7}` — price exceeding max acce
 #### Attachments
 ![Price Exceeds Max Accepted on Create](bug_screenshots/BUG-FR15-025.png)
 
+![BUG-FR15-025 Issue](github_issue_screenshots/BUG-FR15-025-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -2071,6 +2145,8 @@ HTTP 200: `{"message": "Product updated"}` — price exceeding max accepted on u
 
 #### Attachments
 ![Price Exceeds Max Accepted on Update](bug_screenshots/BUG-FR15-026.png)
+
+![BUG-FR15-026 Issue](github_issue_screenshots/BUG-FR15-026-ISSUE.png)
 
 ---
 
@@ -2202,6 +2278,8 @@ Products displayed as a **single-column list** — one product card per row. Gri
 #### Attachments
 ![Mobile Single-Column List Layout](bug_screenshots/BUG-FR20-001.png)
 
+![BUG-FR20-001 Issue](github_issue_screenshots/BUG-FR20-001-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -2230,6 +2308,8 @@ Product list area is completely blank — no empty state guidance shown to the u
 #### Attachments
 ![Missing Empty State on Mobile Search](bug_screenshots/BUG-FR20-002.png)
 
+![BUG-FR20-002 Issue](github_issue_screenshots/BUG-FR20-002-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -2257,6 +2337,8 @@ A loading indicator (spinner, skeleton cards, or progress bar) is displayed whil
 
 #### Attachments
 ![Blank Screen During Loading – No Loading Indicator](bug_screenshots/BUG-FR20-003.png)
+
+![BUG-FR20-003 Issue](github_issue_screenshots/BUG-FR20-003-ISSUE.png)
 
 ---
 
@@ -2291,6 +2373,8 @@ Database implementation details exposed. SQL injection vulnerability confirmed.
 #### Attachments
 ![SQL Injection via Search – SQLITE_ERROR Exposed on Mobile](bug_screenshots/BUG-FR20-004.png)
 
+![BUG-FR20-004 Issue](github_issue_screenshots/BUG-FR20-004-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -2316,6 +2400,8 @@ HTTP 200: `[]` — 101-char search accepted silently, no validation enforced.
 
 #### Attachments
 ![101-char Search Keyword Accepted – No Validation](bug_screenshots/BUG-FR20-005.png)
+
+![BUG-FR20-005 Issue](github_issue_screenshots/BUG-FR20-005-ISSUE.png)
 
 ---
 
@@ -2345,6 +2431,8 @@ Browser alert popup fires with value `"1"` — `onerror` JavaScript executes. **
 
 #### Attachments
 ![Stored XSS via Product Name – Alert Fires](bug_screenshots/BUG-FR20-006.png)
+
+![BUG-FR20-006 Issue](github_issue_screenshots/BUG-FR20-006-ISSUE.png)
 
 ---
 
@@ -2385,6 +2473,8 @@ Product listing displays user credentials as product names:
 #### Attachments
 ![SQL Injection UNION SELECT – User Passwords Exposed](bug_screenshots/BUG-FR20-007.png)
 
+![BUG-FR20-007 Issue](github_issue_screenshots/BUG-FR20-007-ISSUE.png)
+
 ---
 
 #### Bug Metadata
@@ -2417,6 +2507,8 @@ Browser alert popup fires with message `"lol"` — `ontoggle` JavaScript execute
 
 #### Attachments
 ![Reflected XSS via Search details ontoggle – Alert Fires](bug_screenshots/BUG-FR20-008.png)
+
+![BUG-FR20-008 Issue](github_issue_screenshots/BUG-FR20-008-ISSUE.png)
 
 ---
 
@@ -2452,6 +2544,8 @@ Product `<img>` elements have no meaningful `alt` attribute:
 
 #### Attachments
 ![Product Image Missing alt Attribute – DevTools Inspection](bug_screenshots/BUG-FR20-009.png)
+
+![BUG-FR20-009 Issue](github_issue_screenshots/BUG-FR20-009-ISSUE.png)
 
 FR01
 
