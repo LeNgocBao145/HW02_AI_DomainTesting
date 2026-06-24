@@ -1,10 +1,8 @@
 <center>
 
-**Faculty of Information Technology (FIT) – Ho Chi Minh City University of Science (HCMUS)**
+# Faculty of Information Technology (FIT) – Ho Chi Minh City University of Science (HCMUS)
 
-**CS423 / CSC15003 – Software Testing (AI-augmented · 2026)**
-
-**AI POLICY · TEMPLATES — 2026 v1.0**
+# CS423 / CSC15003 – Software Testing (AI-augmented · 2026)
 
 </center>
 
