@@ -1,0 +1,417 @@
+* commit 709594aee1aabfe402182e17ce0b696d4e600252
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Tue Jun 23 22:39:40 2026 +0700
+| 
+|     docs: add test summary
+| 
+|  23127155/Bug_Report.md | 1998 ++++++++++++++++++++++++++++++++++++++++++++-
+|  23127155/README.md     |   76 +-
+|  23127155/Report.md     | 2028 ++--------------------------------------------
+|  3 files changed, 2100 insertions(+), 2002 deletions(-)
+|   
+| * commit d22f620dedd59fd6bb72973a92d3031722146bc7
+|/| Merge: b3dcc84 efb4c12
+| | Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| | Date:   Tue Jun 23 21:35:05 2026 +0700
+| | 
+| |     WIP on main: b3dcc84 docs: add github issue of FR08, FR15, FR20 in bug report
+| | 
+| * commit efb4c12b8527834bf67612eb2b3b50fe50622572
+|/  Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+|   Date:   Tue Jun 23 21:35:05 2026 +0700
+|   
+|       index on main: b3dcc84 docs: add github issue of FR08, FR15, FR20 in bug report
+| 
+* commit b3dcc849d3b5b13edf43fb0bd360ce02073ff8fc
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Tue Jun 23 17:07:37 2026 +0700
+| 
+|     docs: add github issue of FR08, FR15, FR20 in bug report
+| 
+|  23127155/Report.md                                | 100 +++++++++++++++++++-
+|  .../BUG-FR08-001-ISSUE.png                        | Bin 0 -> 169035 bytes
+|  .../BUG-FR08-002-ISSUE.png                        | Bin 0 -> 185229 bytes
+|  .../BUG-FR08-003-ISSUE.png                        | Bin 0 -> 210132 bytes
+|  .../BUG-FR08-004-ISSUE.png                        | Bin 0 -> 166142 bytes
+|  .../BUG-FR08-005-ISSUE.png                        | Bin 0 -> 161777 bytes
+|  .../BUG-FR08-006-ISSUE.png                        | Bin 0 -> 166023 bytes
+|  .../BUG-FR08-007-ISSUE.png                        | Bin 0 -> 177011 bytes
+|  .../BUG-FR08-008-ISSUE.png                        | Bin 0 -> 166783 bytes
+|  .../BUG-FR08-009-ISSUE.png                        | Bin 0 -> 169416 bytes
+|  .../BUG-FR08-010-ISSUE.png                        | Bin 0 -> 174567 bytes
+|  .../BUG-FR08-011-ISSUE.png                        | Bin 0 -> 245677 bytes
+|  .../BUG-FR15-001-ISSUE.png                        | Bin 0 -> 178884 bytes
+|  .../BUG-FR15-002-ISSUE.png                        | Bin 0 -> 172166 bytes
+|  .../BUG-FR15-003-ISSUE.png                        | Bin 0 -> 181687 bytes
+|  .../BUG-FR15-004-ISSUE.png                        | Bin 0 -> 168246 bytes
+|  .../BUG-FR15-005-ISSUE.png                        | Bin 0 -> 178429 bytes
+|  .../BUG-FR15-006-ISSUE.png                        | Bin 0 -> 168984 bytes
+|  .../BUG-FR15-007-ISSUE.png                        | Bin 0 -> 194211 bytes
+|  .../BUG-FR15-008-ISSUE.png                        | Bin 0 -> 162981 bytes
+|  .../BUG-FR15-009-ISSUE.png                        | Bin 0 -> 159589 bytes
+|  .../BUG-FR15-010-ISSUE.png                        | Bin 0 -> 159690 bytes
+|  .../BUG-FR15-011-ISSUE.png                        | Bin 0 -> 162783 bytes
+|  .../BUG-FR15-012-ISSUE.png                        | Bin 0 -> 158344 bytes
+|  .../BUG-FR15-013-ISSUE.png                        | Bin 0 -> 167643 bytes
+|  .../BUG-FR15-014-ISSUE.png                        | Bin 0 -> 157296 bytes
+|  .../BUG-FR15-015-ISSUE.png                        | Bin 0 -> 203041 bytes
+|  .../BUG-FR15-016-ISSUE.png                        | Bin 0 -> 161595 bytes
+|  .../BUG-FR15-017-ISSUE.png                        | Bin 0 -> 157454 bytes
+|  .../BUG-FR15-018-ISSUE.png                        | Bin 0 -> 158037 bytes
+|  .../BUG-FR15-019-ISSUE.png                        | Bin 0 -> 160181 bytes
+|  .../BUG-FR15-020-ISSUE.png                        | Bin 0 -> 157215 bytes
+|  .../BUG-FR15-021-ISSUE.png                        | Bin 0 -> 166178 bytes
+|  .../BUG-FR15-022-ISSUE.png                        | Bin 0 -> 164609 bytes
+|  .../BUG-FR15-023-ISSUE.png                        | Bin 0 -> 174685 bytes
+|  .../BUG-FR15-024-ISSUE.png                        | Bin 0 -> 165898 bytes
+|  .../BUG-FR15-025-ISSUE.png                        | Bin 0 -> 163189 bytes
+|  .../BUG-FR15-026-ISSUE.png                        | Bin 0 -> 162880 bytes
+|  .../BUG-FR20-001-ISSUE.png                        | Bin 0 -> 251562 bytes
+|  .../BUG-FR20-002-ISSUE.png                        | Bin 0 -> 262473 bytes
+|  .../BUG-FR20-003-ISSUE.png                        | Bin 0 -> 255282 bytes
+|  .../BUG-FR20-004-ISSUE.png                        | Bin 0 -> 238675 bytes
+|  .../BUG-FR20-005-ISSUE.png                        | Bin 0 -> 184822 bytes
+|  .../BUG-FR20-006-ISSUE.png                        | Bin 0 -> 191844 bytes
+|  .../BUG-FR20-007-ISSUE.png                        | Bin 0 -> 178267 bytes
+|  .../BUG-FR20-008-ISSUE.png                        | Bin 0 -> 155868 bytes
+|  .../BUG-FR20-009-ISSUE.png                        | Bin 0 -> 312702 bytes
+|  47 files changed, 97 insertions(+), 3 deletions(-)
+| 
+* commit 6882fd219a8d53785d2d2b165e13197ddd48b701
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Mon Jun 22 22:16:07 2026 +0700
+| 
+|     docs: bug reporting for FR15 and FR20
+| 
+|  23127155/Report.md                        | 967 +++++++++++++++++++++++++++-
+|  23127155/bug_screenshots/BUG-FR15-001.png | Bin 0 -> 78528 bytes
+|  23127155/bug_screenshots/BUG-FR15-002.png | Bin 0 -> 87162 bytes
+|  23127155/bug_screenshots/BUG-FR15-003.png | Bin 0 -> 74603 bytes
+|  23127155/bug_screenshots/BUG-FR15-004.png | Bin 0 -> 71848 bytes
+|  23127155/bug_screenshots/BUG-FR15-005.png | Bin 0 -> 79435 bytes
+|  23127155/bug_screenshots/BUG-FR15-006.png | Bin 0 -> 68426 bytes
+|  23127155/bug_screenshots/BUG-FR15-007.png | Bin 0 -> 69694 bytes
+|  23127155/bug_screenshots/BUG-FR15-008.png | Bin 0 -> 69288 bytes
+|  23127155/bug_screenshots/BUG-FR15-009.png | Bin 0 -> 69185 bytes
+|  23127155/bug_screenshots/BUG-FR15-010.png | Bin 0 -> 67702 bytes
+|  23127155/bug_screenshots/BUG-FR15-011.png | Bin 0 -> 68207 bytes
+|  23127155/bug_screenshots/BUG-FR15-012.png | Bin 0 -> 66762 bytes
+|  23127155/bug_screenshots/BUG-FR15-013.png | Bin 0 -> 68734 bytes
+|  23127155/bug_screenshots/BUG-FR15-014.png | Bin 0 -> 67033 bytes
+|  23127155/bug_screenshots/BUG-FR15-015.png | Bin 0 -> 68340 bytes
+|  23127155/bug_screenshots/BUG-FR15-016.png | Bin 0 -> 68707 bytes
+|  23127155/bug_screenshots/BUG-FR15-017.png | Bin 0 -> 68796 bytes
+|  23127155/bug_screenshots/BUG-FR15-018.png | Bin 0 -> 67525 bytes
+|  23127155/bug_screenshots/BUG-FR15-019.png | Bin 0 -> 68935 bytes
+|  23127155/bug_screenshots/BUG-FR15-020.png | Bin 0 -> 67663 bytes
+|  23127155/bug_screenshots/BUG-FR15-021.png | Bin 0 -> 72580 bytes
+|  23127155/bug_screenshots/BUG-FR15-022.png | Bin 0 -> 71253 bytes
+|  23127155/bug_screenshots/BUG-FR15-023.png | Bin 0 -> 76193 bytes
+|  23127155/bug_screenshots/BUG-FR15-024.png | Bin 0 -> 75599 bytes
+|  23127155/bug_screenshots/BUG-FR15-025.png | Bin 0 -> 69227 bytes
+|  23127155/bug_screenshots/BUG-FR15-026.png | Bin 0 -> 68869 bytes
+|  23127155/bug_screenshots/BUG-FR20-001.png | Bin 0 -> 184023 bytes
+|  23127155/bug_screenshots/BUG-FR20-002.png | Bin 0 -> 109273 bytes
+|  23127155/bug_screenshots/BUG-FR20-003.png | Bin 0 -> 143068 bytes
+|  23127155/bug_screenshots/BUG-FR20-004.png | Bin 0 -> 43750 bytes
+|  23127155/bug_screenshots/BUG-FR20-005.png | Bin 0 -> 62823 bytes
+|  23127155/bug_screenshots/BUG-FR20-006.png | Bin 0 -> 120417 bytes
+|  23127155/bug_screenshots/BUG-FR20-007.png | Bin 0 -> 84406 bytes
+|  23127155/bug_screenshots/BUG-FR20-008.png | Bin 0 -> 78330 bytes
+|  23127155/bug_screenshots/BUG-FR20-009.png | Bin 0 -> 238675 bytes
+|  36 files changed, 963 insertions(+), 4 deletions(-)
+| 
+* commit e53527126e0e798784a4498bc4b888b91a609919
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sun Jun 21 20:49:55 2026 +0700
+| 
+|     docs: add bug reporting for FR08
+| 
+|  23127155/Bug_Report.md                            |   2 +-
+|  23127155/Report.md                                | 492 +++++++++++++++++---
+|  23127155/bug_screenshots/BUG-FR01-013.png         | Bin 78649 -> 74973 bytes
+|  23127155/bug_screenshots/BUG-FR01-014.png         | Bin 74973 -> 73778 bytes
+|  23127155/bug_screenshots/BUG-FR01-015.png         | Bin 73778 -> 75113 bytes
+|  23127155/bug_screenshots/BUG-FR01-016.png         | Bin 75113 -> 81408 bytes
+|  23127155/bug_screenshots/BUG-FR01-017.png         | Bin 81408 -> 0 bytes
+|  23127155/bug_screenshots/BUG-FR08-001.png         | Bin 0 -> 69469 bytes
+|  23127155/bug_screenshots/BUG-FR08-002.png         | Bin 0 -> 94321 bytes
+|  23127155/bug_screenshots/BUG-FR08-003.png         | Bin 0 -> 118811 bytes
+|  23127155/bug_screenshots/BUG-FR08-004.png         | Bin 0 -> 68144 bytes
+|  23127155/bug_screenshots/BUG-FR08-005.png         | Bin 0 -> 68530 bytes
+|  23127155/bug_screenshots/BUG-FR08-006.png         | Bin 0 -> 68419 bytes
+|  23127155/bug_screenshots/BUG-FR08-007.png         | Bin 0 -> 73146 bytes
+|  23127155/bug_screenshots/BUG-FR08-008.png         | Bin 0 -> 69704 bytes
+|  23127155/bug_screenshots/BUG-FR08-009.png         | Bin 0 -> 69865 bytes
+|  23127155/bug_screenshots/BUG-FR08-010.png         | Bin 0 -> 70314 bytes
+|  23127155/bug_screenshots/BUG-FR08-011.png         | Bin 0 -> 70158 bytes
+|  .../BUG-FR01-001-ISSUE.png                        | Bin 0 -> 197004 bytes
+|  .../BUG-FR01-002-ISSUE.png                        | Bin 0 -> 163353 bytes
+|  .../BUG-FR01-003-ISSUE.png                        | Bin 0 -> 172509 bytes
+|  .../BUG-FR01-004-ISSUE.png                        | Bin 0 -> 167408 bytes
+|  .../BUG-FR01-005-ISSUE.png                        | Bin 0 -> 168272 bytes
+|  .../BUG-FR01-006-ISSUE.png                        | Bin 0 -> 170673 bytes
+|  .../BUG-FR01-007-ISSUE.png                        | Bin 0 -> 170745 bytes
+|  .../BUG-FR01-008-ISSUE.png                        | Bin 0 -> 171158 bytes
+|  .../BUG-FR01-009-ISSUE.png                        | Bin 0 -> 167738 bytes
+|  .../BUG-FR01-010-ISSUE.png                        | Bin 0 -> 175922 bytes
+|  .../BUG-FR01-011-ISSUE.png                        | Bin 0 -> 171351 bytes
+|  .../BUG-FR01-012-ISSUE.png                        | Bin 0 -> 138350 bytes
+|  .../BUG-FR01-013-ISSUE.png                        | Bin 0 -> 183087 bytes
+|  .../BUG-FR01-014-ISSUE.png                        | Bin 0 -> 176481 bytes
+|  .../BUG-FR01-015-ISSUE.png                        | Bin 0 -> 172978 bytes
+|  .../BUG-FR01-016-ISSUE.png                        | Bin 0 -> 205342 bytes
+|  34 files changed, 430 insertions(+), 64 deletions(-)
+| 
+* commit 1af7ad734d679210a35e342528891297403fc0f2
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sun Jun 21 11:30:26 2026 +0700
+| 
+|     docs: add bug reporting for FR01
+| 
+|  23127155/.github/skills/domain-testing/SKILL.md |  16 +-
+|  23127155/Bug_Report.md                          |   6 +-
+|  23127155/Report.md                              | 616 ++++++++++++++++++++--
+|  23127155/bug_screenshots/BUG-FR01-002.png       | Bin 0 -> 64306 bytes
+|  23127155/bug_screenshots/BUG-FR01-003.png       | Bin 0 -> 73386 bytes
+|  23127155/bug_screenshots/BUG-FR01-004.png       | Bin 0 -> 73685 bytes
+|  23127155/bug_screenshots/BUG-FR01-005.png       | Bin 0 -> 74624 bytes
+|  23127155/bug_screenshots/BUG-FR01-006.png       | Bin 0 -> 72055 bytes
+|  23127155/bug_screenshots/BUG-FR01-007.png       | Bin 0 -> 74160 bytes
+|  23127155/bug_screenshots/BUG-FR01-008.png       | Bin 0 -> 79623 bytes
+|  23127155/bug_screenshots/BUG-FR01-009.png       | Bin 0 -> 74813 bytes
+|  23127155/bug_screenshots/BUG-FR01-010.png       | Bin 0 -> 74361 bytes
+|  23127155/bug_screenshots/BUG-FR01-011.png       | Bin 0 -> 74549 bytes
+|  23127155/bug_screenshots/BUG-FR01-012.png       | Bin 0 -> 43420 bytes
+|  23127155/bug_screenshots/BUG-FR01-013.png       | Bin 0 -> 78649 bytes
+|  23127155/bug_screenshots/BUG-FR01-014.png       | Bin 0 -> 74973 bytes
+|  23127155/bug_screenshots/BUG-FR01-015.png       | Bin 0 -> 73778 bytes
+|  23127155/bug_screenshots/BUG-FR01-016.png       | Bin 0 -> 75113 bytes
+|  23127155/bug_screenshots/BUG-FR01-017.png       | Bin 0 -> 81408 bytes
+|  19 files changed, 596 insertions(+), 42 deletions(-)
+| 
+* commit 7eb4f07eb6bc681e6be4cbe2496cad6010593456
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sat Jun 20 22:59:50 2026 +0700
+| 
+|     test(FR-20): Step 4 - boundary value analysis
+| 
+|  23127155/Report.md | 19 +++++++++++++++++++
+|  1 file changed, 19 insertions(+)
+| 
+* commit 56c80fa3c4fc5db37c26625a794768a98ab7281f
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sat Jun 20 22:58:22 2026 +0700
+| 
+|     test(FR-20): Step 3 - select representative test cases
+| 
+|  23127155/Report.md | 14 ++++++++++++++
+|  1 file changed, 14 insertions(+)
+| 
+* commit 54703b318e289229b455e7f9e8dcc65a0ee0aff1
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sat Jun 20 22:56:48 2026 +0700
+| 
+|     test(FR-20): Step 2 - identify equivalence classes
+| 
+|  23127155/Report.md | 24 ++++++++++++++++++++++++
+|  1 file changed, 24 insertions(+)
+| 
+* commit 4bb7235825eb0108adcde55c1541bf04e61e6c2b
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sat Jun 20 22:55:04 2026 +0700
+| 
+|     test(FR-20): Step 1 - add search length constraint (0-255 characters)
+| 
+|  23127155/Report.md | 33 +++++++++++++++++++++------------
+|  1 file changed, 21 insertions(+), 12 deletions(-)
+| 
+* commit d764f2dc1d0f0d31922fd9f272f83f033876e30b
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sat Jun 20 22:32:53 2026 +0700
+| 
+|     test(FR-20): Step 1 - identify input & output variables
+| 
+|  23127155/Report.md | 27 ++++++++++++++++++++++++++-
+|  1 file changed, 26 insertions(+), 1 deletion(-)
+| 
+* commit a05689742135eb31af26bb2b9ba6ac17da9201ef
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sat Jun 20 18:48:12 2026 +0700
+| 
+|     test(FR-15): Step 1-3 - fix/amend add price upper bound (100M VND) and Step 4 - boundary value analysis
+| 
+|  23127155/Report.md | 134 +++++++++++++++++++++++++++++++++++----------------
+|  1 file changed, 93 insertions(+), 41 deletions(-)
+| 
+* commit 7f7127a80ae2bde994706c5fbc1d1086fb258bd2
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sat Jun 20 18:35:21 2026 +0700
+| 
+|     test(FR-15): Step 3 - select representative test cases
+| 
+|  23127155/Report.md | 39 +++++++++++++++++++++++++++++++++++++++
+|  1 file changed, 39 insertions(+)
+| 
+* commit 5ad40eb637979e30422a83c856b0f6b884ad4cf8
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sat Jun 20 18:25:34 2026 +0700
+| 
+|     test(FR-15): Step 2 - identify equivalence classes
+| 
+|  23127155/Report.md | 63 +++++++++++++++++++++++++++++++++++++++++++++++++---
+|  1 file changed, 60 insertions(+), 3 deletions(-)
+| 
+* commit 0ed68a58a288b51509352b877acd71487dad0d70
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sat Jun 20 18:22:39 2026 +0700
+| 
+|     test(FR-15): Step 1 - identify input & output variables
+| 
+|  23127155/Report.md | 76 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+|  1 file changed, 76 insertions(+)
+| 
+* commit e6912cddc4d45cd9bb44a76b8fc9ce696bad6a7d
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sat Jun 20 17:39:22 2026 +0700
+| 
+|     test(FR-08): Step 4 - boundary value analysis
+| 
+|  23127155/Report.md | 19 +++++++++++++++++++
+|  1 file changed, 19 insertions(+)
+| 
+* commit d1898ea703a2833e55af4fa28f19985f9ed8d459
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sat Jun 20 17:35:53 2026 +0700
+| 
+|     test(FR-08): Step 3 - select representative test cases
+| 
+|  23127155/Report.md | 19 ++++++++++++++++++-
+|  1 file changed, 18 insertions(+), 1 deletion(-)
+| 
+* commit 487516c619667c64024781106aa8f86a164ab2f7
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sat Jun 20 17:32:58 2026 +0700
+| 
+|     docs: add bug report for FR01
+| 
+|  23127155/Report.md | 31 +++++++++++++++++++++++++++++++
+|  1 file changed, 31 insertions(+)
+| 
+* commit 0d83c074dc76911745e39a535e14a9147a2a8e25
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sat Jun 20 17:31:29 2026 +0700
+| 
+|     test(FR-08): Step 2 - identify equivalence classes
+| 
+|  23127155/Report.md | 90 ++++++++++++++++++++++++++++++++++++----------------
+|  1 file changed, 63 insertions(+), 27 deletions(-)
+| 
+* commit d7c8d8078a4e00e5d0b477bf55b6457fa1c0e419
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sat Jun 20 16:56:31 2026 +0700
+| 
+|     test(FR-08): Step 1 - identify input & output variables
+| 
+|  23127155/.github/skills/domain-testing/SKILL.md | 5 +++--
+|  23127155/Bug_Report.md                          | 4 +++-
+|  2 files changed, 6 insertions(+), 3 deletions(-)
+| 
+* commit 5fc61200a472ad6111855000b18c0d4894fa9b92
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Sat Jun 20 16:01:19 2026 +0700
+| 
+|     docs: add AI Gap Analysis in Report for FR01
+| 
+|  23127155/.github/skills/domain-testing/SKILL.md |  27 ++++++++--
+|  23127155/Bug_Report.md                          |   1 +
+|  23127155/Report.md                              |  59 +++++++++++++++++++++-
+|  23127155/bug_screenshots/BUG-FR01-001.png       | Bin 0 -> 93329 bytes
+|  4 files changed, 83 insertions(+), 4 deletions(-)
+| 
+* commit c6692b595be07db9e941d4f44c78d65063b043a0
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Fri Jun 19 22:53:36 2026 +0700
+| 
+|     test(FR-01): Step 4 - boundary value analysis
+| 
+|  23127155/Report.md | 13 +++++++++++++
+|  1 file changed, 13 insertions(+)
+| 
+* commit 8ec631b0d36384929150f55934f6751c057539a0
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Fri Jun 19 21:39:32 2026 +0700
+| 
+|     test(FR-01): Step 3 - select representative test cases
+| 
+|  23127155/Report.md | 42 ++++++++++++++++++++++++++++++------------
+|  1 file changed, 30 insertions(+), 12 deletions(-)
+| 
+* commit 55e1c55a27a66b7dfaac3d07105c44d4260e10f1
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Fri Jun 19 21:28:10 2026 +0700
+| 
+|     test(FR-01): add empty field error outputs in step 1 and Step 2 — Identify Equivalence Classes
+| 
+|  23127155/Report.md | 48 +++++++++++++++++++++++++++++++++++++++++++-----
+|  1 file changed, 43 insertions(+), 5 deletions(-)
+| 
+* commit a6d44539486b51da0d4094d520218a1a780027f7
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Fri Jun 19 20:46:37 2026 +0700
+| 
+|     test(FR-01): Step 1 - identify input & output variables
+| 
+|  23127155/Report.md | 20 ++++++++++++++++++++
+|  1 file changed, 20 insertions(+)
+| 
+* commit b3323ceb3d84cfa5ae735e21f4a2c208fe3b26ee
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Fri Jun 19 20:41:58 2026 +0700
+| 
+|     feat: add folder workspace for teamates
+| 
+|  23127070/text.txt | 0
+|  23127522/text.txt | 0
+|  2 files changed, 0 insertions(+), 0 deletions(-)
+| 
+* commit 71e7a442226dd7898154854754462c19cef2cd05
+| Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+| Date:   Fri Jun 19 20:40:21 2026 +0700
+| 
+|     feat: add ai-audit-report and domain-testing to do domain testing and boundary value analysis agent skills for github copilot
+| 
+|  23127155/.github/skills/ai-audit-report/SKILL.md  |  44 ++
+|  .../ai-audit-report/scripts/generate_report.py    | 148 +++++
+|  23127155/.github/skills/domain-testing/SKILL.md   | 171 +++++
+|  .../references/domain-testing-knowledge.md        | 134 ++++
+|  23127155/AI_Audit_Report.md                       | 184 ++++++
+|  23127155/AI_Critique.md                           |  14 +
+|  AI_Audit_Report.md => 23127155/Bug_Report.md      |   0
+|  23127155/README.md                                |  30 +
+|  23127155/Report.md                                |  33 +
+|  23127155/prompt_logs.md                           | 695 ++++++++++++++++++++
+|  AI_Critique.md                                    |   0
+|  README.md                                         |   1 -
+|  Report.md                                         |   0
+|  13 files changed, 1453 insertions(+), 1 deletion(-)
+| 
+* commit 8cadf69c1642e27e5bc32b00ae24b154e962de2d
+| Author: LeNgocBao145 <himagito@gmail.com>
+| Date:   Tue Jun 9 10:14:35 2026 +0700
+| 
+|     init proj
+| 
+|  AI_Audit_Report.md | 0
+|  AI_Critique.md     | 0
+|  Report.md          | 0
+|  3 files changed, 0 insertions(+), 0 deletions(-)
+| 
+* commit 15f7efeae26ff77c9f05aeced82b17cd74dbcda4
+  Author: LE DUC NGOC BAO <147987387+LeNgocBao145@users.noreply.github.com>
+  Date:   Tue Jun 9 10:10:08 2026 +0700
+  
+      Initial commit
+  
+   README.md | 1 +
+   1 file changed, 1 insertion(+)

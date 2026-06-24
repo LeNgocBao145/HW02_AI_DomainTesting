@@ -134,7 +134,7 @@ def append_new_audit_logs(log_file_path, report_file_path):
             f.write("\n")
         f.write("\n".join(new_report_lines))
         
-    print(f"🎉 Successfully detected and added {len(new_sessions_to_process)} new interactions to {report_file_path}!")
+    print(f"Successfully detected and added {len(new_sessions_to_process)} new interactions to {report_file_path}!")
 
 if __name__ == "__main__":
     # Auto-detect workspace root and required files
