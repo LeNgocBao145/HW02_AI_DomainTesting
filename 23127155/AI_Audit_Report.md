@@ -1,3 +1,40 @@
+<center>
+
+**Faculty of Information Technology (FIT) – Ho Chi Minh City University of Science (HCMUS)**
+
+**CS423 / CSC15003 – Software Testing (AI-augmented · 2026)**
+
+**AI POLICY · TEMPLATES — 2026 v1.0**
+
+</center>
+
+# AI Audit Report
+
+## Student Information
+
+| Field | Value |
+| --- | --- |
+| Student name (printed): | LÊ ĐỨC NGỌC BẢO |
+| Student ID: | 23127155 |
+| Class / Cohort: | Software Testing - 23KTPM1 |
+| Assignment ID: | HW#02 |
+| Assignment date: | Wednesday, June 24th, 2026 |
+| AI tool(s) used: | Gemini, Claude |
+| AI tool(s) used: | [ X ] Yes  [ ] No |
+
+## General Prompt to retrieve logs
+
+```prompt
+từ giờ trở đi nếu tôi dùng command prompt-log bạn sẽ phải tổng hợp toàn bộ lịch sử cuộc trò chuyện của chúng ta tính từ sau command prompt-log gần nhất theo các thông tin sau
+
+Name of the AI tool (mặc định Gemini)
+Date and time
+My prompt
+The AI output
+
+bỏ vào file markdown để tôi copy
+```
+
 I use AI tools for the following tasks:
 
 ### Interaction 1
@@ -1498,3 +1535,212 @@ I use AI tools for the following tasks:
 > Hiện tại, GitHub Copilot **KHÔNG thể trực tiếp tự động nhấn nút tạo (submit) một Issue mới** trên kho lưu trữ GitHub của bạn. Tuy nhiên, nó hỗ trợ bạn đắc lực thông qua:
 > 1. **Copilot Chat:** Soạn sẵn toàn bộ nội dung mẫu báo cáo lỗi (Bug Report) bằng định dạng Markdown cực chuẩn để bạn copy-paste lên GitHub.
 > 2. **GitHub CLI (`gh`):** Kết hợp với công cụ dòng lệnh của GitHub để chạy lệnh tạo issue trực tiếp từ Terminal dưới máy.
+
+### Interaction 46
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:00
+* **My prompt**: 
+> workflow của skill này tôi đang gặp vấn đề là khi continue và đã commit step 1 thì sau khi ai làm xong test 2 chờ continue thì tôi phát hiện lỗi hoặc thiếu sót ở step 1 và yêu cầu AI sửa hoặc bổ sung thì ngoài việc nó bổ sung hay sửa với tạo commit bổ sung ra thì nó lại tự ý ghi kết quả step 2 vào Report.md trong khi tôi chưa continue đây là prompt sau khi step 2 xong và chờ continue của tôi: "trước khi continue thì output variables đang thiếu các error empty các field có constraint required ngoài name đúng không nếu vậy hãy bổ sung thêm"
+* **The AI output**: 
+> Bạn hoàn toàn đúng! Đây là một vấn đề thiết kế quan trọng trong workflow của skill.
+>
+> **Vấn đề hiện tại:**
+> 1. AI tự động ghi Step 2 vào Report.md mà chưa nhận được confirmation từ bạn
+> 2. Khi bạn yêu cầu sửa Step 1, AI nên: sửa Step 1 output, tạo commit cho sửa đổi Step 1, XÓA hoặc không ghi Step 2 vào Report.md cho đến khi bạn confirm, chờ bạn review lại Step 1 đã sửa rồi mới tiến hành Step 2 lại từ đầu
+>
+> **Về lỗi thiếu sót của bạn:** Hoàn toàn chính xác! Output variables đang thiếu error cases cho empty field errors và constraint violation errors.
+>
+> **Giải pháp cho workflow:** Suggest sửa lại domain-testing skill để không tự động ghi vào Report.md cho các step chưa confirm, và khi có sửa đổi Step N thì hỏi lại bạn review Step N đã sửa, reset các Step N+1, N+2... và chờ confirm Step N mới trước khi làm Step N+1.
+
+---
+
+### Interaction 47
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:01
+* **My prompt**: 
+> bạn suggest update skill là nếu step trước có lỗi hay thiếu sót thì sẽ reset về step đó không giữ kết quả step vừa rồi? rồi chờ confirm trước khi tiếp tục step vừa nãy? Nhưng tạo lại kết quả step đã tạo có tốn token không thay vì chỉ bổ sung hoặc sửa đổi dựa trên kết quả step đã có
+* **The AI output**: 
+> Bạn nắm bắt đúng vấn đề trade-off! Đây là một câu hỏi rất thực tế về token efficiency vs workflow clarity.
+>
+> Phân tích hai cách tiếp cận: Cách 1 (Reset + Tái tạo) an toàn nhưng tốn token. Cách 2 (Incremental fix) tiết kiệm token nhưng cần discipline. Suggestion tối ưu là Cách 3 (Hybrid): fix step M, commit, auto-validate step N+1 có consistent không, nếu cần bổ sung thì bổ sung thêm (không tái tạo toàn bộ), hiển thị delta trước khi hỏi confirm.
+
+---
+
+### Interaction 48
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:02
+* **My prompt**: 
+> update skill cho tôi kiểu hybrid [kèm file SKILL.md]
+* **The AI output**: 
+> Đã update xong. Phần quan trọng nhất là section mới "Correcting an already-confirmed step (Hybrid Correction Protocol)", nằm ngay sau phần "How to run". Cơ chế: Fix step M (chỉ sửa phần bị thiếu/sai), impact-check từng step sau đó (M+1 → N) tuần tự, không bao giờ tự ý vượt qua step chưa confirm, Report.md chỉ ghi lại các step đã confirm, và có lối thoát an toàn khi lỗi là lỗi nền tảng.
+
+---
+
+### Interaction 49
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:03
+* **My prompt**: 
+> Correcting an already-confirmed step (Hybrid Correction Protocol) dài vậy tốn token chết
+* **The AI output**: 
+> Hợp lý. Phần đó dài vì mình viết theo kiểu giải thích nhiều — nhưng SKILL.md chỉ load 1 lần khi trigger, còn cái thực sự tốn token lặp lại mỗi lần sửa là AI in lại toàn bộ bảng thay vì chỉ in delta. Đã rút gọn phần hướng dẫn xuống 4 gạch đầu dòng cốt lõi: patch → impact-check delta-only → dừng đúng chỗ → Report.md chỉ ghi phần đã confirm.
+
+---
+
+### Interaction 50
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:04
+* **My prompt**: 
+> update skill cho tôi là step 5 không nhất thiết phải làm, đó là optional AI phải hỏi user và chờ xác nhận cho việc được cho phép thực hiện step 5
+* **The AI output**: 
+> Đã cập nhật. Step 5 đổi tên thành "Generate Executable Test Cases (Optional)". Sau khi Step 4 confirm + commit xong, AI không tự động chạy tiếp Step 5, mà phải hỏi user rõ ràng và chỉ bắt đầu khi user xác nhận. Nếu user từ chối hoặc không yêu cầu, coi như quy trình domain testing kết thúc ở Step 4.
+
+---
+
+### Interaction 51
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:05
+* **My prompt**: 
+> cho tôi chuỗi tên dài cỡ 1000 kí tự
+* **The AI output**: 
+> Bạn cho mình biết rõ hơn cần loại chuỗi gì nhé — vài ví dụ phổ biến: chuỗi ký tự ngẫu nhiên, chuỗi giả văn bản kiểu lorem ipsum, một "tên" hợp lệ nhưng siêu dài (để test boundary value cho field name). [Hỏi lại user về loại chuỗi cần]
+
+---
+
+### Interaction 52
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:05
+* **My prompt**: 
+> chuỗi để test name field cho feature đăng kí tài khoản
+* **The AI output**: 
+> Đây là chuỗi 1000 ký tự để test boundary value cho field "name" trong feature đăng ký tài khoản (BVA point UB+1):
+> NguyenNguyenNguyen...(1000 ký tự)
+> Nếu field "name" có giới hạn ký tự cụ thể (vd: max 50, 100, 255...), nói cho mình biết để tạo chuỗi đúng UB-1 / UB / UB+1 theo boundary thật.
+
+---
+
+### Interaction 53
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:06
+* **My prompt**: 
+> cho tôi Mật khẩu tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và KÝ TỰ ĐẶC BIỆT.
+* **The AI output**: 
+> Bạn cần mình tạo gì cụ thể với rule này — một bộ test data (valid + các trường hợp invalid thiếu từng loại ký tự) hay chỉ một password mẫu hợp lệ? [Hỏi lại user]
+
+---
+
+### Interaction 54
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:06
+* **My prompt**: 
+> 1 mật khẩu hợp lệ mẫu
+* **The AI output**: 
+> Mật khẩu hợp lệ mẫu (≥8 ký tự, có chữ hoa, chữ thường, số, ký tự đặc biệt):
+> Passw0rd!
+> 9 ký tự, gồm: P (hoa), assw rd (thường), 0 (số), ! (ký tự đặc biệt). Đáp ứng đủ điều kiện boundary LB (8) +1.
+
+---
+
+### Interaction 55
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:07
+* **My prompt**: 
+> [code React handleSubmit với flawedStrongPasswordRegex] tôi đã nhập đúng mật khẩu mà vẫn cứ báo Mật khẩu quá yếu! đây là bug?
+* **The AI output**: 
+> Đúng, đây là bug — và đúng ngay cái tên biến đã tự thú nhận rồi: flawedStrongPasswordRegex.
+>
+> **Nguyên nhân:** Lookahead thứ 4 là (?=.*\s) — regex đang bắt buộc password phải chứa whitespace (space, tab, newline...), không phải ký tự đặc biệt. Và character class cuối [A-Za-z\d\s] chỉ cho phép chữ, số, và khoảng trắng — không hề có ký tự đặc biệt trong danh sách ký tự được chấp nhận. Nên với Passw0rd!, ký tự ! không nằm trong [A-Za-z\d\s] → toàn bộ chuỗi fail match.
+>
+> **Sửa lại:** const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>])[A-Za-z\d!@#$%^&*(),.?":{}|<>]{8,}$/;
+
+---
+
+### Interaction 56
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:08
+* **My prompt**: 
+> vậy nếu theo code mật khẩu phải là gì
+* **The AI output**: 
+> Theo code gốc, password phải thỏa đồng thời: có ít nhất 1 chữ thường, 1 chữ hoa, 1 chữ số, 1 khoảng trắng (\s), toàn bộ chuỗi chỉ được chứa chữ cái/số/khoảng trắng (không được có ký tự đặc biệt như !@#$...), và tối thiểu 8 ký tự.
+>
+> Password hợp lệ theo code (dù sai với mô tả UI): "Passw0rd 1" hoặc "Abc12345 " (có khoảng trắng).
+>
+> Đây chính là minh chứng rõ cho bug: password đúng theo spec (Passw0rd!) bị từ chối, còn password sai theo spec nhưng có space (Passw0rd 1) lại được chấp nhận — ngược hoàn toàn với ý định ban đầu.
+
+---
+
+### Interaction 57
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:09
+* **My prompt**: 
+> update skill cho tôi là nếu proj không có api docs thì chỉ được đọc code backend để biết input và output gồm status, dữ liệu trả về của từng endpoint hoặc các file markdown, README.md... thôi không được đọc code frontend
+* **The AI output**: 
+> Đã thêm phần "Spec source priority" vào đầu Step 1: (1) API docs nếu có, (2) fallback đọc backend source code only + markdown/README.md, (3) cấm tuyệt đối đọc frontend code kể cả làm fallback — vì frontend validation có thể bị bug (đúng như case regex vừa rồi). Nếu chỉ có frontend code và không có nguồn nào khác, AI phải dừng và hỏi user.
+
+---
+
+### Interaction 58
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:10
+* **My prompt**: 
+> [kèm đoạn skill] khúc này sửa lại cho tôi là ưu tiên đọc đặc tả Yêu cầu Hệ thống (System Requirements Specification) có trong các file markdown trong project trước để làm bước 1 rồi mới đọc thêm api docs hay code backend để phục vụ cho việc thực hiện step 1 đó
+* **The AI output**: 
+> Đã sửa lại thứ tự ưu tiên trong Spec source priority: (1) SRS trong file markdown (README.md, docs/*.md, SRS.md...) — đọc đầu tiên, (2) API docs — xác nhận/bổ sung chi tiết, (3) fallback đọc backend source code nếu hai nguồn trên chưa đủ, (4) vẫn giữ cấm tuyệt đối đọc frontend code.
+
+---
+
+### Interaction 59
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:11
+* **My prompt**: 
+> tôi nghĩ là cần update lại skill khúc này [kèm đoạn spec source priority] do trong proj chứa code của tôi đã có api_specification.md với Đặc tả Yêu cầu Hệ thống (System Requirements Specification) trong README.md rồi nên tôi nghĩ không cần đọc code vì đây là blackbox testing
+* **The AI output**: 
+> Hợp lý — nếu project đã có sẵn cả README.md (SRS) và api_specification.md đầy đủ thì đúng tinh thần black-box testing là chỉ dựa vào đặc tả, không cần đọc code. Đã sửa lại: (1) Markdown specs (README.md + api_specification.md) là nguồn sự thật chính, (2) API docs khác cùng tier để fill chi tiết, (3) Chỉ fallback đọc backend code khi docs thiếu cho feature đang test — và phải báo user biết thay vì âm thầm đọc code, (4) Cấm tuyệt đối đọc frontend code.
+
+---
+
+### Interaction 60
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:12
+* **My prompt**: 
+> sao skill của tôi cứ hay bị đã continue và ghi vào Report.md nhưng không tạo commit
+* **The AI output**: 
+> Nguyên nhân: Skill cũ liệt kê "Where it goes in Report.md" và "Git commit after user accepts" như 2 mục thông tin riêng biệt, không có ràng buộc thứ tự hay tính bắt buộc. Khi user gõ continue, AI ưu tiên hành động dễ thấy nhất (ghi Report.md) còn git commit là bash command "ẩn" hơn, dễ bị bỏ sót.
+>
+> Đã sửa: thêm rule "atomic action" ngay sau "How to run" — write-Report.md + git-commit là một hành động nguyên tử, có thứ tự rõ: (1) ghi Report.md, (2) ngay lập tức chạy git add + git commit, (3) chỉ sau khi cả 2 xong mới in prompt "Step N complete". Nếu git commit bị bỏ qua thì step không được coi là hoàn thành.
+
+---
+
+### Interaction 61
+* **Name of the AI tool**: Claude
+* **Date and time**: 2026-06-24 00:13
+* **My prompt**: 
+> [kèm command prompt-log và format mẫu] từ giờ trở đi nếu tôi dùng command prompt-log bạn sẽ phải tổng hợp toàn bộ lịch sử cuộc trò chuyện...
+* **The AI output**: 
+> Đã lưu vào memory. Tên tool mặc định là "Claude" (không phải Gemini). Khi nào bạn muốn xuất, chỉ cần gõ "prompt-log" là được.
+
+## Signature
+
+| Student name (printed): | LÊ ĐỨC NGỌC BẢO |
+| --- | --- |
+| Student ID: | 23127155 |
+| Class / Cohort: | Software Testing - 23KTPM1 |
+| Course: | CS423 / CSC13003 – Software Testing |
+| Instructor: | [Lâm Quang Vũ](https://courses.ctda.hcmus.edu.vn/user/view.php?id=586&course=1) |
+| Date: | Wednesday, June 24th, 2026 |
+| Signature: | ![Signature](signature.png) |
+
+## References
+
+- Kharbach, M. (2026). AI Use Policy Templates for Higher Education. CC BY-NC-SA 4.0.
+
+- ISTQB Foundation Level Syllabus (latest version).
+
+- Hardman, P. (2025). A Post-AI Learning Taxonomy.
+
+- Fuster Rabella, M. (2025). OECD Education Working Paper No. 338.
+
+- Perkins, M., Roe, J., & Furze, L. (2025). AI Assessment Scale.
+
+- Anthropic (2025). Building reliable AI test agents — engineering blog.
+
+- DeepEval & Promptfoo documentation — testing frameworks for LLM systems.

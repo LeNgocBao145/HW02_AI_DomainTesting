@@ -58,20 +58,45 @@ def append_new_audit_logs(log_file_path, report_file_path):
         print(f"File {log_file_path} is empty. Nothing to update.")
         return
 
-    # 2. Determine the current number of Interactions in the Report file
+    # 2. Read existing report content and preserve header and footer
     current_interactions = 0
     file_exists = os.path.exists(report_file_path)
+    header_content = ""
+    existing_interactions_content = ""
+    footer_content = ""
     
     if file_exists:
         with open(report_file_path, "r", encoding="utf-8") as f:
             report_content = f.read()
+            
+            # Find the position where interactions start
+            match_start = re.search(r"(I use AI tools for the following tasks:)", report_content)
+            if match_start:
+                # Preserve everything before "I use AI tools..."
+                header_content = report_content[:match_start.start()]
+                
+                # Find where interactions end (look for any ## heading that comes after interactions)
+                # This will match any section like ## Signature, ## References, ## Notes, etc.
+                remaining_content = report_content[match_start.end():]
+                match_end = re.search(r"\n(## [^\n]+)", remaining_content)
+                if match_end:
+                    # There's a footer section (any ## heading)
+                    interactions_end_pos = match_end.start()
+                    existing_interactions_content = remaining_content[:interactions_end_pos]
+                    footer_content = remaining_content[interactions_end_pos:]
+                else:
+                    # No footer, all content after marker is interactions
+                    existing_interactions_content = remaining_content
+            else:
+                # No interactions marker found, preserve entire file as header
+                header_content = report_content
+            
             # Count the number of "### Interaction " strings already in the file
             current_interactions = len(re.findall(r"### Interaction \d+", report_content))
             
             # If the file previously had "I do not use any AI help...", remove it to write new logs
             if "I do not use any AI help in this exercise." in report_content:
                 current_interactions = 0
-                file_exists = False  # Treat as a fresh write
 
     # 3. Scan all sessions in the log file using Regex
     session_pattern = r"### \[(\d{4}-\d{2}-\d{2} \d{2}:\d{2})(?::\d{2})?\]\s*-\s*([^\n]+)"
@@ -92,12 +117,8 @@ def append_new_audit_logs(log_file_path, report_file_path):
     # 5. Prepare to write file
     new_report_lines = []
     
-    # If it's a completely new file or the previous file was empty, add the required header line
-    if current_interactions == 0:
-        new_report_lines.append("I use AI tools for the following tasks:\n")
-        open_mode = "w"  # Write new / Overwrite the initial header
-    else:
-        open_mode = "a"  # Append to the existing file
+    # We will always use write mode and reconstruct the full file
+    open_mode = "w"
 
     # Process only new sessions
     for i, match in enumerate(new_sessions_to_process):
@@ -127,12 +148,30 @@ def append_new_audit_logs(log_file_path, report_file_path):
         new_report_lines.append(f"* **My prompt**: \n{user_prompt}")
         new_report_lines.append(f"* **The AI output**: \n{ai_output}\n")
 
-    # 6. Proceed to write/append to report file
+    # 6. Reconstruct the entire file with header + old interactions + new interactions + footer
     with open(report_file_path, open_mode, encoding="utf-8") as f:
-        # If appending ("a"), add a blank line at the start to separate from old content
-        if open_mode == "a":
-            f.write("\n")
+        # Write preserved header
+        if header_content:
+            f.write(header_content)
+        
+        # Write the marker line if this is the first interaction section
+        if current_interactions == 0:
+            f.write("I use AI tools for the following tasks:\n\n")
+        
+        # Write existing interactions
+        if existing_interactions_content and current_interactions > 0:
+            f.write(existing_interactions_content)
+            if not existing_interactions_content.endswith("\n"):
+                f.write("\n")
+        
+        # Write new interactions
         f.write("\n".join(new_report_lines))
+        
+        # Write preserved footer
+        if footer_content:
+            if not footer_content.startswith("\n"):
+                f.write("\n")
+            f.write(footer_content)
         
     print(f"Successfully detected and added {len(new_sessions_to_process)} new interactions to {report_file_path}!")
 
