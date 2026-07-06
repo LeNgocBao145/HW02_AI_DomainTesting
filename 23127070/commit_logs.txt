@@ -1,0 +1,36 @@
+HW02 Git Commit Log
+===================
+
+Replace this skeleton with the actual output before submission:
+
+git log --date=iso --stat -- 23127070
+
+Required Commit Coverage
+------------------------
+[ ] FR-02 - identify input and output variables
+[ ] FR-02 - identify equivalence classes
+[ ] FR-02 - select representative domain test cases
+[ ] FR-02 - add boundary value analysis
+[ ] FR-02 - record execution results and AI gap analysis
+
+[ ] FR-07 - identify input and output variables
+[ ] FR-07 - identify equivalence classes
+[ ] FR-07 - select representative domain test cases
+[ ] FR-07 - add boundary value analysis
+[ ] FR-07 - record execution results and AI gap analysis
+
+[ ] FR-14 - identify input and output variables
+[ ] FR-14 - identify equivalence classes
+[ ] FR-14 - select representative domain test cases
+[ ] FR-14 - add boundary value analysis
+[ ] FR-14 - record execution results and AI gap analysis
+
+[ ] FR-06 Mobile - identify input and output variables
+[ ] FR-06 Mobile - identify equivalence classes
+[ ] FR-06 Mobile - select representative domain test cases
+[ ] FR-06 Mobile - add boundary value analysis
+[ ] FR-06 Mobile - record execution results and AI gap analysis
+
+Actual Commit Log
+-----------------
+TBD
