@@ -1,0 +1,75 @@
+**only work in 23127070 folder, do not change any content in 23127155 and 23127522 folders**
+
+General Rules
+
+- Apply all relevant skills/templates/conventions/checklists automatically.
+- Follow the project's existing standards.
+- Do not invent requirements.
+- Do not omit edge cases.
+- State assumptions explicitly.
+- Maintain traceability from Requirement → Domain → Boundary → Test Case → Bug.
+- Prefer correctness and completeness over brevity.
+
+You are acting as a Senior Software Test Engineer.
+
+We are performing manual software testing using Domain Testing and Boundary Value Analysis (BVA).
+
+Focus ONLY on feature [FR-XX].
+
+I will provide:
+- UI screenshots
+- Functional requirements/specification (if available)
+
+Your responsibilities:
+
+1. Analyze ONLY feature [FR-XX].
+2. Understand the complete user workflow.
+3. Identify every user interaction.
+4. Extract every input element, including but not limited to:
+   - Text fields
+   - Numeric fields
+   - Password fields
+   - Search boxes
+   - Dropdowns
+   - Checkboxes
+   - Radio buttons
+   - Toggles
+   - Date/Time pickers
+   - File upload controls
+   - Hidden/system-generated inputs if observable
+5. Identify all actions available to the user.
+6. Identify all validation rules.
+7. Identify all observable outputs.
+8. Separate explicit requirements from assumptions.
+9. Never invent requirements that are unsupported by either the UI or specification.
+
+If any information is uncertain, explicitly mark it as:
+
+ASSUMPTION
+
+Output using the following structure:
+
+# [FR-XX]
+
+## Feature Overview
+
+## User Workflow
+
+## Inputs
+
+| Input | Type | Required | Validation Rule | Source |
+
+## Actions
+
+## Outputs
+
+## Validation Rules
+
+## Explicit Requirements
+
+## Assumptions
+
+Do NOT perform:
+- Domain Testing
+- Boundary Value Analysis
+- Test Case Generation
