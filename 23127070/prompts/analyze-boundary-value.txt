@@ -1,0 +1,35 @@
+**only work in 23127070 folder, do not change any content in 23127155 and 23127522 folders**
+
+General Rules
+
+- Apply all relevant skills/templates/conventions/checklists automatically.
+- Follow the project's existing standards.
+- Do not invent requirements.
+- Do not omit edge cases.
+- State assumptions explicitly.
+- Maintain traceability from Requirement → Domain → Boundary → Test Case → Bug.
+- Prefer correctness and completeness over brevity.
+
+Using the completed Domain Analysis for feature [FR-XX].
+
+Generate Boundary Value Analysis.
+
+For every ordered domain:
+
+Produce:
+
+- Below Minimum
+- Minimum
+- Minimum + 1
+- Maximum - 1
+- Maximum
+- Above Maximum
+
+If BVA is not applicable,
+explain why.
+
+Output:
+
+# [FR-XX]
+
+| Input | Min-1 | Min | Min+1 | Max-1 | Max | Max+1 | Reason |
