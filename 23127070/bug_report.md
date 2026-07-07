@@ -1,6 +1,6 @@
 # Bug Report
 
-> **GitHub Issue Link:** `TBD`
+> **GitHub Issues:** see the per-bug issue links below.
 
 ## Pool A  Authentication, Categories, and Products
 
@@ -20,7 +20,7 @@
 | **Related Test Case** | `TC-FR02-DT-038` |
 | **Evidence** | N/A - screenshot not retained; reproduced behavior is documented in Actual Result. |
 | **Feature Bug File** | [features/fr-02/bugs.md](features/fr-02/bugs.md) |
-| **GitHub Issue** | Pending |
+| **GitHub Issue** | [BUG-FR02-001](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/63) |
 
 #### Environment
 
@@ -144,25 +144,25 @@ Full FR-14 bug details: [features/fr-14/bugs.md](features/fr-14/bugs.md)
 
 | Bug ID | Related Test Case | Title | Severity | Priority | Evidence | GitHub Issue |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `BUG-FR14-001` | `TC-FR14-DT-010` | Admin UI creates blank category when name is empty | Major | High | [screenshot](features/fr-14/evidence/TC-FR14-DT-010-empty-name-created.png) | [BUG-FR14-001](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/103) |
-| `BUG-FR14-002` | `TC-FR14-DT-011` | Admin UI creates blank category when name is whitespace-only | Major | High | [screenshot](features/fr-14/evidence/TC-FR14-DT-011-whitespace-name-created.png) | [BUG-FR14-002](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/104) |
-| `BUG-FR14-003` | `TC-FR14-DT-018` | Category create API allows non-admin user to create category | Critical | High | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-003](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/105) |
-| `BUG-FR14-004` | `TC-FR14-DT-020` | Category create API accepts omitted `name` field | Major | High | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-004](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/106) |
-| `BUG-FR14-005` | `TC-FR14-DT-021` | Category create API accepts `null` category name | Major | High | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-005](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/107) |
-| `BUG-FR14-006` | `TC-FR14-DT-022` | Category create API accepts empty string category name | Major | High | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-006](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/108) |
-| `BUG-FR14-007` | `TC-FR14-DT-023` | Category create API accepts whitespace-only category name | Major | High | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-007](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/109) |
-| `BUG-FR14-008` | `TC-FR14-DT-024` | Category create API accepts object value as category name | Major | High | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-008](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/110) |
-| `BUG-FR14-009` | `TC-FR14-DT-027` | Category update API allows non-admin user to update category | Critical | High | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-009](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/111) |
-| `BUG-FR14-010` | `TC-FR14-DT-028` | Category update API accepts empty string category name | Major | High | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-010](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/112) |
-| `BUG-FR14-011` | `TC-FR14-DT-029` | Category update API accepts whitespace-only category name | Major | High | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-011](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/113) |
-| `BUG-FR14-012` | `TC-FR14-DT-030` | Category update API accepts omitted `name` field and stores `null` | Major | High | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-012](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/114) |
-| `BUG-FR14-013` | `TC-FR14-DT-031` | Category update API reports success for nonexistent category ID | Minor | Medium | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-013](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/115) |
-| `BUG-FR14-014` | `TC-FR14-DT-032` | Category update API reports success for malformed category ID | Minor | Medium | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-014](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/116) |
-| `BUG-FR14-015` | `TC-FR14-DT-033` | Category update API reports success for zero category ID | Minor | Medium | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-015](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/117) |
-| `BUG-FR14-016` | `TC-FR14-DT-037` | Category delete API allows non-admin user to delete category | Critical | High | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-016](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/118) |
-| `BUG-FR14-017` | `TC-FR14-DT-038` | Category delete API reports success for nonexistent category ID | Minor | Medium | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-017](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/119) |
-| `BUG-FR14-018` | `TC-FR14-DT-039` | Category delete API reports success for malformed category ID | Minor | Medium | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-018](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/120) |
-| `BUG-FR14-019` | `TC-FR14-DT-040` | Category delete API reports success for zero category ID | Minor | Medium | [API log](features/fr-14/evidence/fr14-api-execution-log.json) | [BUG-FR14-019](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/121) |
+| `BUG-FR14-001` | `TC-FR14-DT-010` | Admin UI creates blank category when name is empty | Major | High | N/A - evidence not retained | [BUG-FR14-001](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/103) |
+| `BUG-FR14-002` | `TC-FR14-DT-011` | Admin UI creates blank category when name is whitespace-only | Major | High | N/A - evidence not retained | [BUG-FR14-002](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/104) |
+| `BUG-FR14-003` | `TC-FR14-DT-018` | Category create API allows non-admin user to create category | Critical | High | N/A - evidence not retained | [BUG-FR14-003](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/105) |
+| `BUG-FR14-004` | `TC-FR14-DT-020` | Category create API accepts omitted `name` field | Major | High | N/A - evidence not retained | [BUG-FR14-004](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/106) |
+| `BUG-FR14-005` | `TC-FR14-DT-021` | Category create API accepts `null` category name | Major | High | N/A - evidence not retained | [BUG-FR14-005](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/107) |
+| `BUG-FR14-006` | `TC-FR14-DT-022` | Category create API accepts empty string category name | Major | High | N/A - evidence not retained | [BUG-FR14-006](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/108) |
+| `BUG-FR14-007` | `TC-FR14-DT-023` | Category create API accepts whitespace-only category name | Major | High | N/A - evidence not retained | [BUG-FR14-007](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/109) |
+| `BUG-FR14-008` | `TC-FR14-DT-024` | Category create API accepts object value as category name | Major | High | N/A - evidence not retained | [BUG-FR14-008](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/110) |
+| `BUG-FR14-009` | `TC-FR14-DT-027` | Category update API allows non-admin user to update category | Critical | High | N/A - evidence not retained | [BUG-FR14-009](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/111) |
+| `BUG-FR14-010` | `TC-FR14-DT-028` | Category update API accepts empty string category name | Major | High | N/A - evidence not retained | [BUG-FR14-010](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/112) |
+| `BUG-FR14-011` | `TC-FR14-DT-029` | Category update API accepts whitespace-only category name | Major | High | N/A - evidence not retained | [BUG-FR14-011](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/113) |
+| `BUG-FR14-012` | `TC-FR14-DT-030` | Category update API accepts omitted `name` field and stores `null` | Major | High | N/A - evidence not retained | [BUG-FR14-012](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/114) |
+| `BUG-FR14-013` | `TC-FR14-DT-031` | Category update API reports success for nonexistent category ID | Minor | Medium | N/A - evidence not retained | [BUG-FR14-013](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/115) |
+| `BUG-FR14-014` | `TC-FR14-DT-032` | Category update API reports success for malformed category ID | Minor | Medium | N/A - evidence not retained | [BUG-FR14-014](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/116) |
+| `BUG-FR14-015` | `TC-FR14-DT-033` | Category update API reports success for zero category ID | Minor | Medium | N/A - evidence not retained | [BUG-FR14-015](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/117) |
+| `BUG-FR14-016` | `TC-FR14-DT-037` | Category delete API allows non-admin user to delete category | Critical | High | N/A - evidence not retained | [BUG-FR14-016](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/118) |
+| `BUG-FR14-017` | `TC-FR14-DT-038` | Category delete API reports success for nonexistent category ID | Minor | Medium | N/A - evidence not retained | [BUG-FR14-017](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/119) |
+| `BUG-FR14-018` | `TC-FR14-DT-039` | Category delete API reports success for malformed category ID | Minor | Medium | N/A - evidence not retained | [BUG-FR14-018](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/120) |
+| `BUG-FR14-019` | `TC-FR14-DT-040` | Category delete API reports success for zero category ID | Minor | Medium | N/A - evidence not retained | [BUG-FR14-019](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/121) |
 | `BUG-FR14-020` | `TC-FR14-DT-043` | Admin UI does not trim category name before storing | Major | High | N/A - screenshot not retained | [BUG-FR14-020](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/122) |
 | `BUG-FR14-021` | `TC-FR14-DT-044` | Admin UI deletes category without confirmation dialog | Major | High | N/A - screenshot not retained | [BUG-FR14-021](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/123) |
 | `BUG-FR14-022` | `TC-FR14-DT-045` | Admin UI has no edit action for category update | Major | High | N/A - screenshot not retained | [BUG-FR14-022](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/124) |
@@ -186,31 +186,43 @@ Full FR-14 bug details: [features/fr-14/bugs.md](features/fr-14/bugs.md)
 
 ## Pool D  Mobile App
 
-### FR-06: Product detail view (Mobile)
+### FR-21: Product detail view (Mobile)
 
 ### Bug reporting
 
-#### Bug Metadata
-| Attribute | Details |
+Detailed FR-21 bug status is stored in [features/fr-21/bugs.md](features/fr-21/bugs.md).
+
+#### Bug Summary
+
+| Metric | Count |
+| :--- | ---: |
+| Test cases executed or assessed | 36 |
+| Passed | 2 |
+| Failed | 0 |
+| Blocked | 34 |
+| Bugs reported | 0 |
+
+No confirmed FR-21 bug report was generated because no executed test case failed.
+
+#### Blocked Execution Notes
+
+| Reason | Impact |
 | :--- | :--- |
-| **Bug ID** | TBD |
-| **Title** | TBD |
-| **Severity** | TBD |
-| **Priority** | TBD |
+| Interactive mobile runtime unavailable | Mobile UI display, quantity input, add-to-cart, feedback, and cart-effect cases could not be executed. |
+| Controlled response/proxy/state editor unavailable | Missing-field, unexpected-type, null-state, and network-failure cases could not be executed. |
+| No separate FR-21 evidence artifact retained | Evidence is recorded textually in `features/fr-21/execution_results.md`. |
 
-#### Description
-TBD
+#### Traceability
 
-#### Steps to Reproduce
-1. TBD
+| Trace Level | Reference |
+| :--- | :--- |
+| Requirement | `FR21-RQ-*` in [features/fr-21/spec.md](features/fr-21/spec.md) |
+| Domain | `FR21-*` domains in [features/fr-21/domain_analysis.md](features/fr-21/domain_analysis.md) |
+| Boundary | N/A in [features/fr-21/bva_analysis.md](features/fr-21/bva_analysis.md) |
+| Test Case | `TC-FR21-DT-001` to `TC-FR21-DT-036` |
+| Bug | No confirmed bug |
 
-#### Expected Result
-TBD
+#### Notes
 
-#### Actual Result
-TBD
-
-#### Attachments
-N/A - screenshot not retained
-
-N/A - issue screenshot not retained
+- Blocked test cases are not defects.
+- Future bug reports should be generated only after the blocked mobile cases are executed against an interactive mobile runtime or controlled test environment.

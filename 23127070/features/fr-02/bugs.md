@@ -21,7 +21,7 @@ Generated on: 2026-07-07.
 | Priority | High |
 | Status | Open |
 | Evidence | N/A - screenshot not retained; reproduced behavior is documented in Actual Result. |
-| GitHub Issue | Pending |
+| GitHub Issue | [BUG-FR02-001](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/63) |
 
 ### Environment
 

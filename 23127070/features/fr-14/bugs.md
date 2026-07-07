@@ -10,25 +10,25 @@ Generated on: 2026-07-07.
 
 | Bug ID | Related Test Case | Title | Severity | Priority | Evidence | Status |
 |---|---|---|---|---|---|---|
-| BUG-FR14-001 | TC-FR14-DT-010 | Admin UI creates blank category when name is empty | Major | High | [screenshot](evidence/TC-FR14-DT-010-empty-name-created.png) | Open |
-| BUG-FR14-002 | TC-FR14-DT-011 | Admin UI creates blank category when name is whitespace-only | Major | High | [screenshot](evidence/TC-FR14-DT-011-whitespace-name-created.png) | Open |
-| BUG-FR14-003 | TC-FR14-DT-018 | Category create API allows non-admin user to create category | Critical | High | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-004 | TC-FR14-DT-020 | Category create API accepts omitted `name` field | Major | High | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-005 | TC-FR14-DT-021 | Category create API accepts `null` category name | Major | High | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-006 | TC-FR14-DT-022 | Category create API accepts empty string category name | Major | High | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-007 | TC-FR14-DT-023 | Category create API accepts whitespace-only category name | Major | High | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-008 | TC-FR14-DT-024 | Category create API accepts object value as category name | Major | High | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-009 | TC-FR14-DT-027 | Category update API allows non-admin user to update category | Critical | High | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-010 | TC-FR14-DT-028 | Category update API accepts empty string category name | Major | High | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-011 | TC-FR14-DT-029 | Category update API accepts whitespace-only category name | Major | High | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-012 | TC-FR14-DT-030 | Category update API accepts omitted `name` field and stores `null` | Major | High | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-013 | TC-FR14-DT-031 | Category update API reports success for nonexistent category ID | Minor | Medium | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-014 | TC-FR14-DT-032 | Category update API reports success for malformed category ID | Minor | Medium | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-015 | TC-FR14-DT-033 | Category update API reports success for zero category ID | Minor | Medium | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-016 | TC-FR14-DT-037 | Category delete API allows non-admin user to delete category | Critical | High | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-017 | TC-FR14-DT-038 | Category delete API reports success for nonexistent category ID | Minor | Medium | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-018 | TC-FR14-DT-039 | Category delete API reports success for malformed category ID | Minor | Medium | [API log](evidence/fr14-api-execution-log.json) | Open |
-| BUG-FR14-019 | TC-FR14-DT-040 | Category delete API reports success for zero category ID | Minor | Medium | [API log](evidence/fr14-api-execution-log.json) | Open |
+| BUG-FR14-001 | TC-FR14-DT-010 | Admin UI creates blank category when name is empty | Major | High | N/A - evidence not retained | Open |
+| BUG-FR14-002 | TC-FR14-DT-011 | Admin UI creates blank category when name is whitespace-only | Major | High | N/A - evidence not retained | Open |
+| BUG-FR14-003 | TC-FR14-DT-018 | Category create API allows non-admin user to create category | Critical | High | N/A - evidence not retained | Open |
+| BUG-FR14-004 | TC-FR14-DT-020 | Category create API accepts omitted `name` field | Major | High | N/A - evidence not retained | Open |
+| BUG-FR14-005 | TC-FR14-DT-021 | Category create API accepts `null` category name | Major | High | N/A - evidence not retained | Open |
+| BUG-FR14-006 | TC-FR14-DT-022 | Category create API accepts empty string category name | Major | High | N/A - evidence not retained | Open |
+| BUG-FR14-007 | TC-FR14-DT-023 | Category create API accepts whitespace-only category name | Major | High | N/A - evidence not retained | Open |
+| BUG-FR14-008 | TC-FR14-DT-024 | Category create API accepts object value as category name | Major | High | N/A - evidence not retained | Open |
+| BUG-FR14-009 | TC-FR14-DT-027 | Category update API allows non-admin user to update category | Critical | High | N/A - evidence not retained | Open |
+| BUG-FR14-010 | TC-FR14-DT-028 | Category update API accepts empty string category name | Major | High | N/A - evidence not retained | Open |
+| BUG-FR14-011 | TC-FR14-DT-029 | Category update API accepts whitespace-only category name | Major | High | N/A - evidence not retained | Open |
+| BUG-FR14-012 | TC-FR14-DT-030 | Category update API accepts omitted `name` field and stores `null` | Major | High | N/A - evidence not retained | Open |
+| BUG-FR14-013 | TC-FR14-DT-031 | Category update API reports success for nonexistent category ID | Minor | Medium | N/A - evidence not retained | Open |
+| BUG-FR14-014 | TC-FR14-DT-032 | Category update API reports success for malformed category ID | Minor | Medium | N/A - evidence not retained | Open |
+| BUG-FR14-015 | TC-FR14-DT-033 | Category update API reports success for zero category ID | Minor | Medium | N/A - evidence not retained | Open |
+| BUG-FR14-016 | TC-FR14-DT-037 | Category delete API allows non-admin user to delete category | Critical | High | N/A - evidence not retained | Open |
+| BUG-FR14-017 | TC-FR14-DT-038 | Category delete API reports success for nonexistent category ID | Minor | Medium | N/A - evidence not retained | Open |
+| BUG-FR14-018 | TC-FR14-DT-039 | Category delete API reports success for malformed category ID | Minor | Medium | N/A - evidence not retained | Open |
+| BUG-FR14-019 | TC-FR14-DT-040 | Category delete API reports success for zero category ID | Minor | Medium | N/A - evidence not retained | Open |
 | BUG-FR14-020 | TC-FR14-DT-043 | Admin UI does not trim category name before storing | Major | High | N/A - screenshot not retained | Open |
 | BUG-FR14-021 | TC-FR14-DT-044 | Admin UI deletes category without confirmation dialog | Major | High | N/A - screenshot not retained | Open |
 | BUG-FR14-022 | TC-FR14-DT-045 | Admin UI has no edit action for category update | Major | High | N/A - screenshot not retained | Open |
@@ -47,7 +47,7 @@ Generated on: 2026-07-07.
 | Related Domain | `FR14-NAME-I03`; `FR14-LIST-I06`; `FR14-BR-I03` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-010` |
-| Evidence | [screenshot](evidence/TC-FR14-DT-010-empty-name-created.png) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-001](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/103) |
 
 ### Preconditions
@@ -88,7 +88,7 @@ ASSUMPTION: The UI submits the empty string and the backend insert endpoint does
 | Related Domain | `FR14-NAME-I04`; `FR14-LIST-I06`; `FR14-BR-I03` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-011` |
-| Evidence | [screenshot](evidence/TC-FR14-DT-011-whitespace-name-created.png) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-002](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/104) |
 
 ### Preconditions
@@ -129,7 +129,7 @@ ASSUMPTION: Category name is not trimmed before required-field validation.
 | Related Domain | `FR14-AUTH-I04`; `FR14-BR-I01` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-018` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-003](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/105) |
 
 ### Preconditions
@@ -169,7 +169,7 @@ ASSUMPTION: The category create route verifies token validity but does not enfor
 | Related Domain | `FR14-NAME-I01`; `FR14-BR-I03` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-020` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-004](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/106) |
 
 ### Preconditions
@@ -209,7 +209,7 @@ ASSUMPTION: Backend insert route destructures `name` without checking that it ex
 | Related Domain | `FR14-NAME-I02`; `FR14-BR-I03` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-021` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-005](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/107) |
 
 ### Preconditions
@@ -249,7 +249,7 @@ ASSUMPTION: Backend does not reject `null` before database insert.
 | Related Domain | `FR14-NAME-I03`; `FR14-BR-I03` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-022` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-006](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/108) |
 
 ### Preconditions
@@ -289,7 +289,7 @@ ASSUMPTION: Backend does not check for empty string before insert.
 | Related Domain | `FR14-NAME-I04`; `FR14-BR-I03` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-023` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-007](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/109) |
 
 ### Preconditions
@@ -329,7 +329,7 @@ ASSUMPTION: Backend does not trim or validate whitespace-only category names.
 | Related Domain | `FR14-NAME-I05`; `FR14-BR-I03` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-024` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-008](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/110) |
 
 ### Preconditions
@@ -369,7 +369,7 @@ ASSUMPTION: Backend does not enforce a string type and coerces object values dur
 | Related Domain | `FR14-AUTH-I04`; `FR14-BR-I01` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-027` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-009](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/111) |
 
 ### Preconditions
@@ -410,7 +410,7 @@ ASSUMPTION: The update route uses token authentication but does not enforce admi
 | Related Domain | `FR14-NAME-I03`; `FR14-BR-I03` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-028` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-010](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/112) |
 
 ### Preconditions
@@ -451,7 +451,7 @@ ASSUMPTION: Update route does not validate `name` before saving.
 | Related Domain | `FR14-NAME-I04`; `FR14-BR-I03` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-029` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-011](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/113) |
 
 ### Preconditions
@@ -492,7 +492,7 @@ ASSUMPTION: Update route does not trim or reject whitespace-only names.
 | Related Domain | `FR14-NAME-I01`; `FR14-BR-I03` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-030` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-012](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/114) |
 
 ### Preconditions
@@ -533,7 +533,7 @@ ASSUMPTION: Update route destructures missing `name` as `undefined`, which is st
 | Related Domain | `FR14-ID-I03`; `FR14-BR-I04` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-031` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-013](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/115) |
 
 ### Preconditions
@@ -573,7 +573,7 @@ ASSUMPTION: Update route does not check affected row count after executing SQL.
 | Related Domain | `FR14-ID-I04`; `FR14-BR-I04` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-032` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-014](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/116) |
 
 ### Preconditions
@@ -612,7 +612,7 @@ ASSUMPTION: Update route does not validate `:id` format and does not verify whet
 | Related Domain | `FR14-ID-I05`; `FR14-BR-I04` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-033` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-015](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/117) |
 
 ### Preconditions
@@ -651,7 +651,7 @@ ASSUMPTION: Update route does not validate nonpositive IDs or affected row count
 | Related Domain | `FR14-AUTH-I04`; `FR14-BR-I01` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-037` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-016](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/118) |
 
 ### Preconditions
@@ -691,7 +691,7 @@ ASSUMPTION: Delete route uses token authentication but does not enforce admin ro
 | Related Domain | `FR14-ID-I03`; `FR14-BR-I04` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-038` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-017](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/119) |
 
 ### Preconditions
@@ -730,7 +730,7 @@ ASSUMPTION: Delete route does not check affected row count after executing SQL.
 | Related Domain | `FR14-ID-I04`; `FR14-BR-I04` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-039` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-018](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/120) |
 
 ### Preconditions
@@ -768,7 +768,7 @@ ASSUMPTION: Delete route does not validate `:id` format and does not verify whet
 | Related Domain | `FR14-ID-I05`; `FR14-BR-I04` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR14-DT-040` |
-| Evidence | [API log](evidence/fr14-api-execution-log.json) |
+| Evidence | N/A - evidence not retained |
 | GitHub Issue | [BUG-FR14-019](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/121) |
 
 ### Preconditions
