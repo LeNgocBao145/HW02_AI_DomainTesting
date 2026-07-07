@@ -15,7 +15,7 @@
 - FR-02: Login and account lockout (Pool A)
 - FR-07: Shopping cart (Pool B)
 - FR-14: Category management CRUD (Pool C)
-- FR-20: Product detail view - Mobile (Pool D)
+- FR-21: Product detail view - Mobile (Pool D)
 
 ## Number of test cases
 
@@ -23,25 +23,25 @@
 - FR-02: 0 test cases (0 TC + 0 BVA)
 - FR-07: 0 test cases (0 TC + 0 BVA)
 - FR-14: 0 test cases (0 TC + 0 BVA)
-- FR-20: 0 test cases (0 TC + 0 BVA)
+- FR-21: 0 test cases (0 TC + 0 BVA)
 
 ### Executed: 0
 - FR-02: 0 test cases executed
 - FR-07: 0 test cases executed
 - FR-14: 0 test cases executed
-- FR-20: 0 test cases executed
+- FR-21: 0 test cases executed
 
 ### Passed: 0
 - FR-02: 0 test cases passed
 - FR-07: 0 test cases passed
 - FR-14: 0 test cases passed
-- FR-20: 0 test cases passed
+- FR-21: 0 test cases passed
 
 ### Failed: 0
 - FR-02: 0 test cases failed (0 bugs reported)
 - FR-07: 0 test cases failed (0 bugs reported)
 - FR-14: 0 test cases failed (0 bugs reported)
-- FR-20: 0 test cases failed (0 bugs reported)
+- FR-21: 0 test cases failed (0 bugs reported)
 
 ### Not yet executed: 0
 
@@ -49,6 +49,6 @@
 - FR-02: 0 bugs
 - FR-07: 0 bugs
 - FR-14: 0 bugs
-- FR-20: 0 bugs
+- FR-21: 0 bugs
 
 ## Demo videos: TBD
