@@ -1,0 +1,55 @@
+**only work in 23127070 folder, do not change any content in 23127155 and 23127522 folders**
+
+General Rules
+
+- Apply all relevant skills/templates/conventions/checklists automatically.
+- Follow the project's existing standards.
+- Do not invent requirements.
+- Do not omit edge cases.
+- State assumptions explicitly.
+- Maintain traceability from Requirement → Domain → Boundary → Test Case → Bug.
+- Prefer correctness and completeness over brevity.
+
+This task is TEST EXECUTION.
+
+Use ONLY:
+- Approved Specification
+- Domain Analysis
+- Boundary Value Analysis
+- Existing Test Cases
+- The running Software Under Test (SUT)
+
+Your responsibilities:
+
+1. Execute every existing manual test case for feature [FR-XX] against the running SUT.
+2. Follow each test case exactly as written.
+3. Record the actual behavior observed from the software.
+4. Compare the actual behavior with the expected result.
+5. Determine whether each test case is:
+   - Pass
+   - Fail
+   - Blocked (if execution cannot continue)
+   - Not Applicable (if justified)
+6. Capture execution evidence whenever possible (screenshots, logs, console output, error messages, etc.).
+7. If a failure is found:
+   - Do NOT fix the software.
+   - Do NOT modify the specification.
+   - Record enough information for a future bug report.
+8. If execution cannot determine the result because of missing requirements, clearly state the reason.
+
+For every executed test case update:
+
+- Test ID
+- Execution Date
+- Tester
+- Environment
+- Test Data Used
+- Actual Result
+- Status
+- Evidence
+- Notes
+
+Output all results as markdown tables.
+
+Do NOT generate bug reports yet.
+Only identify failures that will become bug reports in the next step.
