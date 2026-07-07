@@ -1,0 +1,31 @@
+**only work in 23127070 folder, do not change any content in 23127155 and 23127522 folders**
+
+General Rules
+
+- Apply all relevant skills/templates/conventions/checklists automatically.
+- Follow the project's existing standards.
+- Do not invent requirements.
+- Do not omit edge cases.
+- State assumptions explicitly.
+- Maintain traceability from Requirement → Domain → Boundary → Test Case → Bug.
+- Prefer correctness and completeness over brevity.
+
+Feature: [FR-XX]
+
+I will provide executed test results.
+
+For every failed test case generate:
+
+- Bug ID
+- Bug Title
+- Severity
+- Priority
+- Environment
+- Preconditions
+- Steps to Reproduce
+- Expected Result
+- Actual Result
+- Root Cause Hypothesis
+- Related Test Case
+
+Output one complete bug report per failure.
