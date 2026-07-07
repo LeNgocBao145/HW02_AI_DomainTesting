@@ -26,6 +26,8 @@
 Extract AI interactions from prompt_logs.md and populate AI_Audit_Report.md with tool name, date and time, user prompt, and AI output. If no AI was used, declare that no AI help was used.
 ```
 
+The full verbatim prompt/response transcript is retained in [../prompt_logs.md](../prompt_logs.md). The entries below summarize the major AI-assisted work units used to produce the submitted artifacts.
+
 I use AI tools for the following tasks:
 
 ### Interaction 1
@@ -67,6 +69,46 @@ I use AI tools for the following tasks:
 > Write a prompt for using Codex to create skill contents.
 * **The AI output**:
 > Produced a reusable Codex prompt for generating a modular AI Agent skill library, including required `SKILL.md` sections, skill-specific expectations, and quality requirements.
+
+### Interaction 6
+* **Name of the AI tool**: Codex
+* **Date and time**: 2026-07-07 11:25 to 15:11
+* **My prompt**:
+> Apply the project skills/templates workflow to FR-02, including feature specification, domain analysis, BVA review, test case design, environment preparation, execution, coverage review, and bug reporting.
+* **The AI output**:
+> Produced the FR-02 testing artifacts, executed or assessed 38 test cases, documented one confirmed bug (`BUG-FR02-001`), and updated the related root summaries.
+
+### Interaction 7
+* **Name of the AI tool**: Codex
+* **Date and time**: 2026-07-07 16:03 to 16:04
+* **My prompt**:
+> Confirm the reusable project workflow for testing one feature and remember to use the prompts under `23127070/prompts/`.
+* **The AI output**:
+> Restated the workflow as specification, domain analysis, BVA analysis, test cases, environment preparation, execution results, bug/GitHub issue reporting, coverage review, and clean commits.
+
+### Interaction 8
+* **Name of the AI tool**: Codex
+* **Date and time**: 2026-07-07 16:05
+* **My prompt**:
+> Follow that workflow and apply project skills/templates to FR-07.
+* **The AI output**:
+> Generated the FR-07 feature artifacts, execution results, coverage report, and bug-report updates for the shopping cart feature.
+
+### Interaction 9
+* **Name of the AI tool**: Codex
+* **Date and time**: 2026-07-07 17:55
+* **My prompt**:
+> Follow the workflow and apply project skills/templates to FR-14.
+* **The AI output**:
+> Generated the FR-14 category-management artifacts, execution results, coverage report, and bug-report updates.
+
+### Interaction 10
+* **Name of the AI tool**: Codex
+* **Date and time**: 2026-07-07 23:34
+* **My prompt**:
+> Follow the workflow and apply project skills/templates to FR-21, without creating an evidence folder, and check other feature testing for unity first.
+* **The AI output**:
+> Checked artifact consistency across existing features, completed the FR-21 mobile product-detail artifacts, documented blocked mobile-runtime limitations, and updated root summaries.
 
 ## Signature
 
