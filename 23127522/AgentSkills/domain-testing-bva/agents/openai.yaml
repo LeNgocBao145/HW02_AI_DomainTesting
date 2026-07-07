@@ -1,0 +1,7 @@
+interface:
+  display_name: "Domain Testing BVA"
+  short_description: "Create domain and BVA test artifacts"
+  default_prompt: "Use $domain-testing-bva to create preparation, frontend/backend test cases, bug reports, and AI gap analysis for this feature."
+
+policy:
+  allow_implicit_invocation: true
