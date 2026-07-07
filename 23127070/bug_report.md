@@ -93,30 +93,43 @@ This is a hypothesis only. No source code fix or confirmed root-cause investigat
 
 ### Bug reporting
 
-#### Bug Metadata
-| Attribute | Details |
-| :--- | :--- |
-| **Bug ID** | TBD |
-| **Title** | TBD |
-| **Severity** | TBD |
-| **Priority** | TBD |
+#### Bug Summary
 
-#### Description
-TBD
+Detailed FR-07 bug reports are stored in [features/fr-07/bugs.md](features/fr-07/bugs.md).
 
-#### Steps to Reproduce
-1. TBD
+| Bug ID | Related Test Case | Title | Severity | Priority | Evidence | GitHub Issue |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `BUG-FR07-001` | `TC-FR07-DT-002` | Empty cart does not display required illustration | Minor | Medium | [screenshot](bug_screenshots/bug-fr07-001/empty-card-without-illustration.png) | [BUG-FR07-001](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/64) |
+| `BUG-FR07-002` | `TC-FR07-DT-004` | Cart table uses `Giá` instead of required `Đơn giá` column | Minor | Medium | [screenshot](bug_screenshots/bug-fr07-002/wrong-header-name.png) | [BUG-FR07-002](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/65) |
+| `BUG-FR07-003` | `TC-FR07-DT-006` | Cart total label uses `Tổng tạm tính` instead of `Tổng cộng` | Minor | Medium | [screenshot](bug_screenshots/bug-fr07-003/wrong-total-price-label.png) | [BUG-FR07-003](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/66) |
+| `BUG-FR07-004` | `TC-FR07-DT-008` | Adding the same product creates duplicate cart rows | Major | High | [screenshot](bug_screenshots/bug-fr07-004/duplicate.png) | [BUG-FR07-004](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/67) |
+| `BUG-FR07-005` | `TC-FR07-DT-010` | Quantity adjustment controls are missing from cart rows | Major | High | [screenshot](bug_screenshots/bug-fr07-005/no-adjustment-controls.png) | [BUG-FR07-005](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/68) |
+| `BUG-FR07-006` | `TC-FR07-DT-014` | Product removal bypasses required confirmation dialog | Major | High | N/A - screenshot not retained | [BUG-FR07-006](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/69) |
+| `BUG-FR07-007` | `TC-FR07-DT-024` | Cart API duplicate product add creates duplicate rows | Major | High | [screenshot](bug_screenshots/bug-fr07-007/add-to-cart-bug.png) | [BUG-FR07-007](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/70) |
+| `BUG-FR07-008` | `TC-FR07-DT-025` | Cart API accepts add request missing product ID | Major | Medium | [screenshot](bug_screenshots/bug-fr07-008/add-to-cart-bug.png) | [BUG-FR07-008](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/71) |
+| `BUG-FR07-009` | `TC-FR07-DT-026` | Cart API accepts product ID with unexpected type | Major | Medium | [screenshot](bug_screenshots/bug-fr07-009/add-to-cart-bug.png) | [BUG-FR07-009](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/72) |
+| `BUG-FR07-010` | `TC-FR07-DT-027` | Cart API accepts nonexistent product ID | Major | Medium | [screenshot](bug_screenshots/bug-fr07-010/add-to-cart-bug.png) | [BUG-FR07-010](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/73) |
+| `BUG-FR07-011` | `TC-FR07-DT-028` | Cart API accepts item missing product name | Major | Medium | [screenshot](bug_screenshots/bug-fr07-011/add-to-cart-bug.png) | [BUG-FR07-011](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/74) |
+| `BUG-FR07-012` | `TC-FR07-DT-029` | Cart API accepts whitespace-only product name | Major | Medium | [screenshot](bug_screenshots/bug-fr07-012/add-to-cart-bug.png) | [BUG-FR07-012](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/75) |
+| `BUG-FR07-013` | `TC-FR07-DT-030` | Cart API accepts non-string product name | Major | Medium | [screenshot](bug_screenshots/bug-fr07-013/add-to-cart-bug.png) | [BUG-FR07-013](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/76) |
+| `BUG-FR07-014` | `TC-FR07-DT-031` | Cart API accepts item missing price | Major | High | [screenshot](bug_screenshots/bug-fr07-014/add-to-cart-bug.png) | [BUG-FR07-014](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/77) |
+| `BUG-FR07-015` | `TC-FR07-DT-032` | Cart API accepts non-numeric price | Major | High | [screenshot](bug_screenshots/bug-fr07-015/add-to-cart-bug.png) | [BUG-FR07-015](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/78) |
+| `BUG-FR07-016` | `TC-FR07-DT-033` | Cart API accepts negative price | Major | High | [screenshot](bug_screenshots/bug-fr07-016/add-to-cart-bug.png) | [BUG-FR07-016](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/79) |
+| `BUG-FR07-017` | `TC-FR07-DT-034` | Cart API accepts item missing quantity | Major | High | [screenshot](bug_screenshots/bug-fr07-017/add-to-cart-bug.png) | [BUG-FR07-017](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/80) |
+| `BUG-FR07-018` | `TC-FR07-DT-035` | Cart API accepts zero quantity | Major | High | [screenshot](bug_screenshots/bug-fr07-018/add-to-cart-bug.png) | [BUG-FR07-018](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/81) |
+| `BUG-FR07-019` | `TC-FR07-DT-036` | Cart API accepts negative quantity | Major | High | [screenshot](bug_screenshots/bug-fr07-019/add-to-cart-bug.png) | [BUG-FR07-019](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/82) |
+| `BUG-FR07-020` | `TC-FR07-DT-037` | Cart API accepts decimal quantity | Major | High | [screenshot](bug_screenshots/bug-fr07-020/add-to-cart-bug.png) | [BUG-FR07-020](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/83) |
+| `BUG-FR07-021` | `TC-FR07-DT-038` | Cart API accepts non-numeric quantity | Major | High | [screenshot](bug_screenshots/bug-fr07-021/add-to-cart-bug.png) | [BUG-FR07-021](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/84) |
 
-#### Expected Result
-TBD
+#### Execution Summary
 
-#### Actual Result
-TBD
-
-#### Attachments
-![Bug screenshot](bug_screenshots/TBD.png)
-
-![GitHub issue screenshot](github_issue_screenshots/TBD-ISSUE.png)
+| Metric | Count |
+| :--- | ---: |
+| Test cases executed or assessed | 40 |
+| Passed | 12 |
+| Failed | 21 |
+| Blocked | 7 |
+| Bugs reported | 21 |
 
 ---
 
