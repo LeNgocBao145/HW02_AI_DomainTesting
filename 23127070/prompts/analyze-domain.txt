@@ -1,0 +1,45 @@
+**only work in 23127070 folder, do not change any content in 23127155 and 23127522 folders**
+
+General Rules
+
+- Apply all relevant skills/templates/conventions/checklists automatically.
+- Follow the project's existing standards.
+- Do not invent requirements.
+- Do not omit edge cases.
+- State assumptions explicitly.
+- Maintain traceability from Requirement → Domain → Boundary → Test Case → Bug.
+- Prefer correctness and completeness over brevity.
+
+Using ONLY the approved specification for feature [FR-XX].
+
+Perform complete Domain Testing analysis.
+
+For every input:
+
+1. Identify Valid Equivalence Classes.
+2. Identify Invalid Equivalence Classes.
+3. Explain why each domain exists.
+4. Identify invalid formats.
+5. Identify null/empty domains.
+6. Identify unexpected data types.
+7. Identify business-rule domains.
+
+Output:
+
+# [FR-XX]
+
+## Input: <name>
+
+### Valid Domains
+
+| ID | Description |
+
+### Invalid Domains
+
+| ID | Description |
+
+### Rationale
+
+Do NOT generate Boundary Values.
+
+Do NOT generate Test Cases.
