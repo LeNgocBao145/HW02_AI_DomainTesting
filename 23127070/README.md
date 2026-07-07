@@ -19,35 +19,35 @@
 
 ## Number of test cases
 
-### Designed: 0
-- FR-02: 0 test cases (0 TC + 0 BVA)
-- FR-07: 0 test cases (0 TC + 0 BVA)
+### Designed: 78
+- FR-02: 38 test cases (38 TC + 0 BVA)
+- FR-07: 40 test cases (40 TC + 0 BVA)
 - FR-14: 0 test cases (0 TC + 0 BVA)
 - FR-21: 0 test cases (0 TC + 0 BVA)
 
-### Executed: 0
-- FR-02: 0 test cases executed
-- FR-07: 0 test cases executed
+### Executed: 78
+- FR-02: 38 test cases executed or assessed
+- FR-07: 40 test cases executed or assessed
 - FR-14: 0 test cases executed
 - FR-21: 0 test cases executed
 
-### Passed: 0
-- FR-02: 0 test cases passed
-- FR-07: 0 test cases passed
+### Passed: 44
+- FR-02: 32 test cases passed
+- FR-07: 12 test cases passed
 - FR-14: 0 test cases passed
 - FR-21: 0 test cases passed
 
-### Failed: 0
-- FR-02: 0 test cases failed (0 bugs reported)
-- FR-07: 0 test cases failed (0 bugs reported)
+### Failed: 22
+- FR-02: 1 test case failed (1 bug reported)
+- FR-07: 21 test cases failed (21 bugs reported)
 - FR-14: 0 test cases failed (0 bugs reported)
 - FR-21: 0 test cases failed (0 bugs reported)
 
-### Not yet executed: 0
+### Not yet executed: TBD for remaining unprepared features
 
-## Number of bugs: 0
-- FR-02: 0 bugs
-- FR-07: 0 bugs
+## Number of bugs: 22
+- FR-02: 1 bug
+- FR-07: 21 bugs
 - FR-14: 0 bugs
 - FR-21: 0 bugs
 
