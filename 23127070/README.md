@@ -19,36 +19,36 @@
 
 ## Number of test cases
 
-### Designed: 78
+### Designed: 124
 - FR-02: 38 test cases (38 TC + 0 BVA)
-- FR-07: 40 test cases (40 TC + 0 BVA)
-- FR-14: 0 test cases (0 TC + 0 BVA)
+- FR-07: 41 test cases (41 TC + 0 BVA)
+- FR-14: 45 test cases (45 TC + 0 BVA)
 - FR-21: 0 test cases (0 TC + 0 BVA)
 
-### Executed: 78
+### Executed: 124
 - FR-02: 38 test cases executed or assessed
-- FR-07: 40 test cases executed or assessed
-- FR-14: 0 test cases executed
+- FR-07: 41 test cases executed or assessed
+- FR-14: 45 test cases executed
 - FR-21: 0 test cases executed
 
-### Passed: 44
+### Passed: 67
 - FR-02: 32 test cases passed
 - FR-07: 12 test cases passed
-- FR-14: 0 test cases passed
+- FR-14: 23 test cases passed
 - FR-21: 0 test cases passed
 
-### Failed: 22
+### Failed: 45
 - FR-02: 1 test case failed (1 bug reported)
-- FR-07: 21 test cases failed (21 bugs reported)
-- FR-14: 0 test cases failed (0 bugs reported)
+- FR-07: 22 test cases failed (22 bugs reported)
+- FR-14: 22 test cases failed (22 bugs reported)
 - FR-21: 0 test cases failed (0 bugs reported)
 
 ### Not yet executed: TBD for remaining unprepared features
 
-## Number of bugs: 22
+## Number of bugs: 45
 - FR-02: 1 bug
-- FR-07: 21 bugs
-- FR-14: 0 bugs
+- FR-07: 22 bugs
+- FR-14: 22 bugs
 - FR-21: 0 bugs
 
-## Demo videos: TBD
+## Demo videos: [youtube](https://youtu.be/fHzGheb5cwY)
