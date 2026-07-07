@@ -1,36 +1,556 @@
 HW02 Git Commit Log
 ===================
 
-Replace this skeleton with the actual output before submission:
-
-git log --date=iso --stat -- 23127070
+Generated on: 2026-07-08
+Repository branch: 23127070
+Command used: git log --graph --all --stat -- 23127070
+Scope filter: only commits that touched 23127070/ are included.
 
 Required Commit Coverage
 ------------------------
-[ ] FR-02 - identify input and output variables
-[ ] FR-02 - identify equivalence classes
-[ ] FR-02 - select representative domain test cases
-[ ] FR-02 - add boundary value analysis
-[ ] FR-02 - record execution results and AI gap analysis
+[x] FR-02 - identify input and output variables
+[x] FR-02 - identify equivalence classes
+[x] FR-02 - select representative domain test cases
+[x] FR-02 - add boundary value analysis
+[x] FR-02 - record execution results and AI gap analysis
 
-[ ] FR-07 - identify input and output variables
-[ ] FR-07 - identify equivalence classes
-[ ] FR-07 - select representative domain test cases
-[ ] FR-07 - add boundary value analysis
-[ ] FR-07 - record execution results and AI gap analysis
+[x] FR-07 - identify input and output variables
+[x] FR-07 - identify equivalence classes
+[x] FR-07 - select representative domain test cases
+[x] FR-07 - add boundary value analysis
+[x] FR-07 - record execution results and AI gap analysis
 
-[ ] FR-14 - identify input and output variables
-[ ] FR-14 - identify equivalence classes
-[ ] FR-14 - select representative domain test cases
-[ ] FR-14 - add boundary value analysis
-[ ] FR-14 - record execution results and AI gap analysis
+[x] FR-14 - identify input and output variables
+[x] FR-14 - identify equivalence classes
+[x] FR-14 - select representative domain test cases
+[x] FR-14 - add boundary value analysis
+[x] FR-14 - record execution results and AI gap analysis
 
-[ ] FR-06 Mobile - identify input and output variables
-[ ] FR-06 Mobile - identify equivalence classes
-[ ] FR-06 Mobile - select representative domain test cases
-[ ] FR-06 Mobile - add boundary value analysis
-[ ] FR-06 Mobile - record execution results and AI gap analysis
+[x] FR-21 Mobile - identify input and output variables
+[x] FR-21 Mobile - identify equivalence classes
+[x] FR-21 Mobile - select representative domain test cases
+[x] FR-21 Mobile - add boundary value analysis
+[x] FR-21 Mobile - record execution results and AI gap analysis
 
 Actual Commit Log
 -----------------
-TBD
+* commit a815c12b9f2975e3f0ef919d1120c4a76aa48bf8
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Wed Jul 8 00:10:04 2026 +0700
+| 
+|     docs: finalize submission summaries and AI appendix
+| 
+|  23127070/README.md                   |  30 ++++---
+|  23127070/appendix/AI_audit_report.md |  56 ++++++++----
+|  23127070/appendix/AI_critique.md     |  18 ++--
+|  23127070/report.md                   | 159 ++++++++++++++++++++++++++++-----
+|  4 files changed, 206 insertions(+), 57 deletions(-)
+| 
+* commit 6efdd3cc1acee99d2ecd4dfc519aff4bf9053854
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Wed Jul 8 00:09:48 2026 +0700
+| 
+|     docs(bugs): align issue links and evidence policy
+| 
+|  23127070/bug_report.md                       |  92 ++++++++++++----------
+|  23127070/features/fr-02/bugs.md              |   2 +-
+|  23127070/features/fr-14/bugs.md              |  76 +++++++++---------
+|  23127070/features/fr-14/execution_results.md | 104 ++++++++++++-------------
+|  4 files changed, 143 insertions(+), 131 deletions(-)
+| 
+* commit df96b8bdb251c9530864c32a5ed2c5f954821ead
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Wed Jul 8 00:09:38 2026 +0700
+| 
+|     docs(fr-21): add mobile product detail artifacts
+| 
+|  23127070/features/fr-21/bugs.md                   |  53 ++++++
+|  23127070/features/fr-21/bva_analysis.md           |  23 +++
+|  23127070/features/fr-21/coverage_report.md        | 129 ++++++++++++++
+|  23127070/features/fr-21/domain_analysis.md        | 181 ++++++++++++++++++++
+|  .../features/fr-21/environment_preparation.md     | 131 ++++++++++++++
+|  23127070/features/fr-21/execution_results.md      |  85 +++++++++
+|  23127070/features/fr-21/spec.md                   | 181 ++++++++++++++++++++
+|  23127070/features/fr-21/test_cases.md             |  92 ++++++++++
+|  8 files changed, 875 insertions(+)
+| 
+* commit eeffc32cc1e12f8800430da6b63523f20533437a
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 23:33:15 2026 +0700
+| 
+|     chore: remove bug screenshot artifacts
+| 
+|  .../01-login-to-user-to-get-token.png             | Bin 280706 -> 0 bytes
+|  .../02-admin-got-bypassed-by-user-token.png       | Bin 236465 -> 0 bytes
+|  .../empty-card-without-illustration.png           | Bin 27890 -> 0 bytes
+|  .../bug-fr07-002/wrong-header-name.png            | Bin 32745 -> 0 bytes
+|  .../bug-fr07-003/wrong-total-price-label.png      | Bin 32745 -> 0 bytes
+|  .../bug_screenshots/bug-fr07-004/duplicate.png    | Bin 39637 -> 0 bytes
+|  .../bug-fr07-005/no-adjustment-controls.png       | Bin 32656 -> 0 bytes
+|  .../bug-fr07-007/add-to-cart-bug.png              | Bin 201521 -> 0 bytes
+|  .../bug-fr07-008/add-to-cart-bug.png              | Bin 201521 -> 0 bytes
+|  .../bug-fr07-009/add-to-cart-bug.png              | Bin 201521 -> 0 bytes
+|  .../bug-fr07-010/add-to-cart-bug.png              | Bin 201521 -> 0 bytes
+|  .../bug-fr07-011/add-to-cart-bug.png              | Bin 201521 -> 0 bytes
+|  .../bug-fr07-012/add-to-cart-bug.png              | Bin 201521 -> 0 bytes
+|  .../bug-fr07-013/add-to-cart-bug.png              | Bin 201521 -> 0 bytes
+|  .../bug-fr07-014/add-to-cart-bug.png              | Bin 201521 -> 0 bytes
+|  .../bug-fr07-015/add-to-cart-bug.png              | Bin 201521 -> 0 bytes
+|  .../bug-fr07-016/add-to-cart-bug.png              | Bin 201521 -> 0 bytes
+|  .../bug-fr07-017/add-to-cart-bug.png              | Bin 201521 -> 0 bytes
+|  .../bug-fr07-018/add-to-cart-bug.png              | Bin 201521 -> 0 bytes
+|  .../bug-fr07-019/add-to-cart-bug.png              | Bin 201521 -> 0 bytes
+|  .../bug-fr07-020/add-to-cart-bug.png              | Bin 201521 -> 0 bytes
+|  .../bug-fr07-021/add-to-cart-bug.png              | Bin 201521 -> 0 bytes
+|  23127070/features/fr-02/bugs.md                   |   6 ++----
+|  23127070/prompt_logs.md                           |   2 +-
+|  23127070/skills/bug/SKILL.md                      |  21 ++++++++++----------
+|  23127070/skills/excel/SKILL.md                    |   2 +-
+|  23127070/skills/github/issue/SKILL.md             |  15 +++++++-------
+|  23127070/skills/markdown/checklist/SKILL.md       |   2 +-
+|  23127070/skills/markdown/references/SKILL.md      |  14 ++++++-------
+|  23127070/skills/markdown/tables/SKILL.md          |   4 ++--
+|  23127070/skills/project/conventions/SKILL.md      |  10 +++-------
+|  23127070/skills/project/folder-structure/SKILL.md |  12 +++++------
+|  23127070/skills/project/naming/SKILL.md           |   8 +++-----
+|  33 files changed, 42 insertions(+), 54 deletions(-)
+| 
+* commit 3b7463807312e587f18414763eaf3cebd84d1d03
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 23:32:56 2026 +0700
+| 
+|     docs: update 23127070 report summaries
+| 
+|  23127070/README.md     |  30 ++++++-------
+|  23127070/bug_report.md | 112 +++++++++++++++++++++++++++-------------------
+|  23127070/report.md     | 114 +++++++++++++++++++++++++++++++++++++++--------
+|  3 files changed, 176 insertions(+), 80 deletions(-)
+| 
+* commit 484c5703c67ec7813accdb75550ebb8e79168cef
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 23:32:43 2026 +0700
+| 
+|     docs(fr-14): add category execution and bug issues
+| 
+|  23127070/features/fr-14/bugs.md                   | 917 ++++++++++++++++++++
+|  23127070/features/fr-14/bva_analysis.md           |  28 +
+|  23127070/features/fr-14/coverage_report.md        | 107 +++
+|  23127070/features/fr-14/domain_analysis.md        | 204 +++++
+|  .../features/fr-14/environment_preparation.md     | 138 +++
+|  23127070/features/fr-14/execution_results.md      |  85 ++
+|  23127070/features/fr-14/spec.md                   | 189 ++++
+|  23127070/features/fr-14/test_cases.md             | 108 +++
+|  8 files changed, 1776 insertions(+)
+| 
+* commit 26593fdf764445c9446e2f46b3df81088c86610f
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 23:32:29 2026 +0700
+| 
+|     docs(fr-07): add product detail cart bug coverage
+| 
+|  23127070/features/fr-07/bugs.md                   | 124 +++++++++++++-------
+|  23127070/features/fr-07/coverage_report.md        |  25 ++--
+|  23127070/features/fr-07/domain_analysis.md        |   5 +
+|  .../features/fr-07/environment_preparation.md     |   2 +-
+|  23127070/features/fr-07/execution_results.md      | 104 ++++++++--------
+|  23127070/features/fr-07/spec.md                   |  14 +++
+|  23127070/features/fr-07/test_cases.md             |   4 +
+|  7 files changed, 174 insertions(+), 104 deletions(-)
+| 
+* commit 3b749972837fc4a191bba9118ba87787c1808f8d
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 17:43:53 2026 +0700
+| 
+|     docs: update testing summary for fr-07
+| 
+|  23127070/README.md | 32 +++++++++++++--------------
+|  23127070/report.md | 62 ++++++++++++++++++++++++++++++++++++++++++++++------
+|  2 files changed, 71 insertions(+), 23 deletions(-)
+| 
+* commit b1285ecfb3e8f42714f6a6284425a4fb7a0d067d
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 17:43:41 2026 +0700
+| 
+|     docs(fr-07): add coverage review
+| 
+|  23127070/features/fr-07/coverage_report.md | 123 +++++++++++++++++++++++++++
+|  1 file changed, 123 insertions(+)
+| 
+* commit 90c9ffbbd9ddffae747a202a9cfa6fa1a4003792
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 17:43:32 2026 +0700
+| 
+|     docs(fr-07): add shopping cart bug reports
+| 
+|  23127070/bug_report.md                            |  61 +-
+|  .../empty-card-without-illustration.png           | Bin 0 -> 27890 bytes
+|  .../bug-fr07-002/wrong-header-name.png            | Bin 0 -> 32745 bytes
+|  .../bug-fr07-003/wrong-total-price-label.png      | Bin 0 -> 32745 bytes
+|  .../bug_screenshots/bug-fr07-004/duplicate.png    | Bin 0 -> 39637 bytes
+|  .../bug-fr07-005/no-adjustment-controls.png       | Bin 0 -> 32656 bytes
+|  23127070/features/fr-07/bugs.md                   | 873 ++++++++++++++++++++
+|  7 files changed, 910 insertions(+), 24 deletions(-)
+| 
+* commit d3cdb0bedb323520211e59f7e7e811a48bf37ca4
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 17:40:35 2026 +0700
+| 
+|     docs(fr-07): add test execution results
+| 
+|  23127070/features/fr-07/execution_results.md | 139 +++++++++++++++++++++++++
+|  1 file changed, 139 insertions(+)
+| 
+* commit 890a99b9635d49b754516bf4641485995fca2c96
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 17:40:28 2026 +0700
+| 
+|     docs(fr-07): add test environment preparation
+| 
+|  .../features/fr-07/environment_preparation.md     | 123 ++++++++++++++++++++
+|  1 file changed, 123 insertions(+)
+| 
+* commit f267d6f2351cf6e4d62f51e96d8224a99d8b3d84
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 17:40:21 2026 +0700
+| 
+|     docs(fr-07): add test cases
+| 
+|  23127070/features/fr-07/test_cases.md | 169 ++++++++++++++++++++++++++++++++
+|  1 file changed, 169 insertions(+)
+| 
+* commit 4a665995f6462e1860ca564520fc8715889dc50f
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 17:40:09 2026 +0700
+| 
+|     docs(fr-07): add feature bva analysis
+| 
+|  23127070/features/fr-07/bva_analysis.md | 29 +++++++++++++++++++++++++++++
+|  1 file changed, 29 insertions(+)
+| 
+* commit 831053d4f4a45aeb7240f1cd3c12db1d146f9496
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 17:40:02 2026 +0700
+| 
+|     docs(fr-07): add feature domain analysis
+| 
+|  23127070/features/fr-07/domain_analysis.md | 244 +++++++++++++++++++++++++++
+|  1 file changed, 244 insertions(+)
+| 
+* commit 32d623ae69fc37d050e7f6ca355f73a185b6c80e
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 17:39:56 2026 +0700
+| 
+|     docs(fr-07): add feature specifications
+| 
+|  23127070/features/fr-07/spec.md | 176 ++++++++++++++++++++++++++++++++++++++
+|  1 file changed, 176 insertions(+)
+| 
+* commit 7669e25815832c5ea6766e2df3ea0f5d76eb8f7e
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 17:32:08 2026 +0700
+| 
+|     docs(fr-07): add bug evidence screenshots
+| 
+|  .../bug_screenshots/bug-fr07-007/add-to-cart-bug.png | Bin 0 -> 201521 bytes
+|  .../bug_screenshots/bug-fr07-008/add-to-cart-bug.png | Bin 0 -> 201521 bytes
+|  .../bug_screenshots/bug-fr07-009/add-to-cart-bug.png | Bin 0 -> 201521 bytes
+|  .../bug_screenshots/bug-fr07-010/add-to-cart-bug.png | Bin 0 -> 201521 bytes
+|  .../bug_screenshots/bug-fr07-011/add-to-cart-bug.png | Bin 0 -> 201521 bytes
+|  .../bug_screenshots/bug-fr07-012/add-to-cart-bug.png | Bin 0 -> 201521 bytes
+|  .../bug_screenshots/bug-fr07-013/add-to-cart-bug.png | Bin 0 -> 201521 bytes
+|  .../bug_screenshots/bug-fr07-014/add-to-cart-bug.png | Bin 0 -> 201521 bytes
+|  .../bug_screenshots/bug-fr07-015/add-to-cart-bug.png | Bin 0 -> 201521 bytes
+|  .../bug_screenshots/bug-fr07-016/add-to-cart-bug.png | Bin 0 -> 201521 bytes
+|  .../bug_screenshots/bug-fr07-017/add-to-cart-bug.png | Bin 0 -> 201521 bytes
+|  .../bug_screenshots/bug-fr07-018/add-to-cart-bug.png | Bin 0 -> 201521 bytes
+|  .../bug_screenshots/bug-fr07-019/add-to-cart-bug.png | Bin 0 -> 201521 bytes
+|  .../bug_screenshots/bug-fr07-020/add-to-cart-bug.png | Bin 0 -> 201521 bytes
+|  .../bug_screenshots/bug-fr07-021/add-to-cart-bug.png | Bin 0 -> 201521 bytes
+|  15 files changed, 0 insertions(+), 0 deletions(-)
+| 
+* commit a2695ad0be15bbbf42cab3b864192d68ed478f66
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 15:58:48 2026 +0700
+| 
+|     chores: rename mobile feature requirement to fr-21
+| 
+|  23127070/README.md                                        |  12 ++++++------
+|  23127070/features/{fr-20 => fr-21}/bugs.md                |   0
+|  23127070/features/{fr-20 => fr-21}/bva_analysis.md        |   0
+|  23127070/features/{fr-20 => fr-21}/domain_analysis.md     |   0
+|  .../feature-ui/ui-mobile-product-details.png              | Bin
+|  23127070/features/{fr-20 => fr-21}/spec.md                |   0
+|  23127070/features/{fr-20 => fr-21}/test_cases.md          |   0
+|  7 files changed, 6 insertions(+), 6 deletions(-)
+| 
+* commit cb6421a221f952cf637d52a54c70af78acf9a340
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 15:58:38 2026 +0700
+| 
+|     docs(fr-02): add admin access bypass bug report
+| 
+|  23127070/bug_report.md                            |  74 +++++++++++--
+|  .../01-login-to-user-to-get-token.png             | Bin 0 -> 280706 bytes
+|  .../02-admin-got-bypassed-by-user-token.png       | Bin 0 -> 236465 bytes
+|  23127070/features/fr-02/bugs.md                   | 110 ++++++++++++++++++++
+|  4 files changed, 173 insertions(+), 11 deletions(-)
+| 
+* commit 97876e32ed0b278a1df7661ab4d7047bb86dbfd4
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 15:58:26 2026 +0700
+| 
+|     docs(fr-02): add test execution results
+| 
+|  23127070/features/fr-02/execution_results.md | 132 +++++++++++++++++++++++++
+|  1 file changed, 132 insertions(+)
+| 
+* commit 252da2511ffd9d3c05c8d81c67e5d94f03d2f499
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 15:58:18 2026 +0700
+| 
+|     docs(fr-02): add coverage review
+| 
+|  23127070/features/fr-02/coverage_report.md | 152 +++++++++++++++++++++++++++
+|  1 file changed, 152 insertions(+)
+| 
+* commit 01f78b74f138869e42d3831b274600f9b5c909d9
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 15:58:11 2026 +0700
+| 
+|     docs(fr-02): add test environment preparation
+| 
+|  .../features/fr-02/environment_preparation.md     | 151 ++++++++++++++++++++
+|  1 file changed, 151 insertions(+)
+| 
+* commit 2d05945043a5a4bb4e2c5bf4362ed91750a62616
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 11:56:51 2026 +0700
+| 
+|     ai(prompt): add a new prompt for coverage review
+| 
+|  23127070/prompts/review-coverage.txt | 37 ++++++++++++++++++++++++++++++++++
+|  1 file changed, 37 insertions(+)
+| 
+* commit 5ed3ad054ab691127b2932349cc0fd6e4aa994b2
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 11:56:32 2026 +0700
+| 
+|     ai(prompt): add a new prompt for bugs report
+| 
+|  23127070/prompts/report-bugs.txt | 31 +++++++++++++++++++++++++++++++
+|  1 file changed, 31 insertions(+)
+| 
+* commit fa2ae954a314ff74560c05e46f7e09746ca65adb
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 11:56:09 2026 +0700
+| 
+|     ai(prompt): add a new prompt for test cases execution
+| 
+|  23127070/prompts/execute-test-cases.txt | 55 +++++++++++++++++++++++++++++++
+|  1 file changed, 55 insertions(+)
+| 
+* commit b9687bda2c01e1b5a8634191d32fdff8f57f37cb
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 11:55:38 2026 +0700
+| 
+|     ai(prompt): add a new prompt for test cases preparation
+| 
+|  23127070/prompts/prepare-test-cases.txt | 71 +++++++++++++++++++++++++++++++
+|  1 file changed, 71 insertions(+)
+| 
+* commit 90a5da1e593cc6c6472aa7370f27998df01e52d9
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 11:53:05 2026 +0700
+| 
+|     docs(fr-02): add test cases
+| 
+|  23127070/features/fr-02/test_cases.md | 174 ++++++++++++++++++++++++++++++++
+|  1 file changed, 174 insertions(+)
+| 
+* commit c68cc4cf028d377b50f70172ee5fc581dda2b39a
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 11:52:36 2026 +0700
+| 
+|     ai(prompt): adjust prompt for test cases design only
+| 
+|  23127070/prompts/generate-test-cases.txt | 13 ++++++++++---
+|  1 file changed, 10 insertions(+), 3 deletions(-)
+| 
+* commit cbd34b00cf5aef8c283c39ddfadda2301c5c5bc9
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 11:41:50 2026 +0700
+| 
+|     ai(prompt): add a new prompt for test cases generation
+| 
+|  23127070/prompts/generate-test-cases.txt | 39 ++++++++++++++++++++++++++++++
+|  1 file changed, 39 insertions(+)
+| 
+* commit 32391a821ded1dfb4e41993e56ab6b1c5c5360f3
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 11:41:15 2026 +0700
+| 
+|     docs(fr-02): add feature bva analysis
+| 
+|  23127070/features/fr-02/bva_analysis.md | 24 ++++++++++++++++++++++++
+|  1 file changed, 24 insertions(+)
+| 
+* commit 1ccaaf66a74a6967d4a37c57170d1c104c9dc6f3
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 11:39:33 2026 +0700
+| 
+|     ai(prompt): add a new prompt for feature boundary value analysis
+| 
+|  23127070/prompts/analyze-boundary-value.txt | 35 +++++++++++++++++++++++++++
+|  1 file changed, 35 insertions(+)
+| 
+* commit 0c809d4e45353bd73b1e72dd07b319388dcb3417
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 11:37:35 2026 +0700
+| 
+|     docs(fr-02): add feature domain analysis
+| 
+|  23127070/features/fr-02/domain_analysis.md | 221 +++++++++++++++++++++++++++
+|  1 file changed, 221 insertions(+)
+| 
+* commit 3e913511f76037eeee6f6811ff1a621577eebd3b
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 11:36:21 2026 +0700
+| 
+|     ai(prompt): add a new prompt for feature domain analysis
+| 
+|  23127070/prompts/analyze-domain.txt | 45 +++++++++++++++++++++++++++++++++++
+|  1 file changed, 45 insertions(+)
+| 
+* commit 6b3c32b2a13f4dda8131762a304b2ae14d0ca2a4
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 11:35:50 2026 +0700
+| 
+|     docs(fr-02): add feature specifications
+| 
+|  23127070/features/fr-02/spec.md | 122 ++++++++++++++++++++++++++++++++++++++
+|  1 file changed, 122 insertions(+)
+| 
+* commit 8aa4d39c02ee81c6f2664678b1385558991b5ef4
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 11:32:28 2026 +0700
+| 
+|     ai(prompt): add a new prompt for feature specifications generation
+| 
+|  .../prompts/generate-feature-specification.txt    | 75 +++++++++++++++++++++
+|  1 file changed, 75 insertions(+)
+| 
+* commit f2b23b8b84f88618b46740f24354212e75d02bc5
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 11:19:13 2026 +0700
+| 
+|     chores: add features folder for analysis
+| 
+|  23127070/features/fr-02/bugs.md                       |   0
+|  23127070/features/fr-02/bva_analysis.md               |   0
+|  23127070/features/fr-02/domain_analysis.md            |   0
+|  23127070/features/fr-02/feature-ui/ui-admin-login.png | Bin 0 -> 11974 bytes
+|  .../features/fr-02/feature-ui/ui-admin-logout.png     | Bin 0 -> 33926 bytes
+|  23127070/features/fr-02/feature-ui/ui-user-login.png  | Bin 0 -> 22759 bytes
+|  23127070/features/fr-02/feature-ui/ui-user-logout.png | Bin 0 -> 8192 bytes
+|  23127070/features/fr-02/spec.md                       |   0
+|  23127070/features/fr-02/test_cases.md                 |   0
+|  23127070/features/fr-07/bugs.md                       |   0
+|  23127070/features/fr-07/bva_analysis.md               |   0
+|  23127070/features/fr-07/domain_analysis.md            |   0
+|  23127070/features/fr-07/feature-ui/ui-empty-cart.png  | Bin 0 -> 26674 bytes
+|  23127070/features/fr-07/feature-ui/ui-filled-cart.png | Bin 0 -> 77697 bytes
+|  23127070/features/fr-07/spec.md                       |   0
+|  23127070/features/fr-07/test_cases.md                 |   0
+|  23127070/features/fr-14/bugs.md                       |   0
+|  23127070/features/fr-14/bva_analysis.md               |   0
+|  23127070/features/fr-14/domain_analysis.md            |   0
+|  .../features/fr-14/feature-ui/ui-admin-category.png   | Bin 0 -> 57415 bytes
+|  23127070/features/fr-14/spec.md                       |   0
+|  23127070/features/fr-14/test_cases.md                 |   0
+|  23127070/features/fr-20/bugs.md                       |   0
+|  23127070/features/fr-20/bva_analysis.md               |   0
+|  23127070/features/fr-20/domain_analysis.md            |   0
+|  .../fr-20/feature-ui/ui-mobile-product-details.png    | Bin 0 -> 55021 bytes
+|  23127070/features/fr-20/spec.md                       |   0
+|  23127070/features/fr-20/test_cases.md                 |   0
+|  28 files changed, 0 insertions(+), 0 deletions(-)
+| 
+* commit 55e419e6d1a5ac2bba35401466df3af928d67e5a
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Tue Jul 7 10:04:36 2026 +0700
+| 
+|     chores: modify mobile testing requirement ID
+| 
+|  23127070/README.md | 12 ++++++------
+|  1 file changed, 6 insertions(+), 6 deletions(-)
+| 
+* commit 777e26c51d9e7e849a79f6caffdf72dfa57e9e0d
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Mon Jul 6 22:36:31 2026 +0700
+| 
+|     chores: modify deliverables for team conventions
+| 
+|  23127070/README.md                   |  54 +++
+|  23127070/appendix/AI_audit_report.md |  62 +++
+|  23127070/appendix/AI_critique.md     |  22 +
+|  23127070/bug_report.md               | 133 ++++++
+|  23127070/bug_report.xlsx             | Bin 0 -> 13935 bytes
+|  23127070/commit_logs.txt             |  36 ++
+|  23127070/prompt_logs.md              | 738 +++++++++++++++++++++++++++++++++
+|  23127070/report.md                   | 167 ++++++++
+|  8 files changed, 1212 insertions(+)
+| 
+* commit c313a01f6540a2fbad64778ce3e98703e84bafb1
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Mon Jul 6 21:37:33 2026 +0700
+| 
+|     docs(skills): add initial AI agent skill knowledge base
+| 
+|  23127070/skills/ai/audit/SKILL.md                 | 222 ++++++++++
+|  23127070/skills/ai/critique/SKILL.md              | 196 +++++++++
+|  23127070/skills/ai/hallucination/SKILL.md         | 219 ++++++++++
+|  23127070/skills/bug/SKILL.md                      | 273 ++++++++++++
+|  23127070/skills/documentation/changelog/SKILL.md  | 237 +++++++++++
+|  23127070/skills/documentation/readme/SKILL.md     | 280 +++++++++++++
+|  23127070/skills/excel/SKILL.md                    | 286 +++++++++++++
+|  23127070/skills/git/commit/SKILL.md               | 262 ++++++++++++
+|  23127070/skills/github/issue/SKILL.md             | 274 ++++++++++++
+|  23127070/skills/markdown/checklist/SKILL.md       | 198 +++++++++
+|  23127070/skills/markdown/references/SKILL.md      | 209 +++++++++
+|  23127070/skills/markdown/tables/SKILL.md          | 206 +++++++++
+|  23127070/skills/markdown/toc/SKILL.md             | 209 +++++++++
+|  23127070/skills/project/conventions/SKILL.md      | 257 ++++++++++++
+|  23127070/skills/project/folder-structure/SKILL.md | 253 +++++++++++
+|  23127070/skills/project/naming/SKILL.md           | 299 +++++++++++++
+|  23127070/skills/project/report-format/SKILL.md    | 290 +++++++++++++
+|  23127070/skills/templates/SKILL.md                | 192 +++++++++
+|  .../testing/boundary-value-analysis/SKILL.md      | 342 +++++++++++++++
+|  23127070/skills/testing/domain-testing/SKILL.md   | 443 ++++++++++++++++++++
+|  20 files changed, 5147 insertions(+)
+| 
+* commit 926bd6d8bfa0616934fcdf87b25d94ea89c79206
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Mon Jul 6 21:08:06 2026 +0700
+| 
+|     chores: define project skeleton structure
+| 
+|  23127070/{text.txt => README.md}                      |   0
+|  23127070/appendix/AI_audit_report.md                  |   0
+|  23127070/appendix/AI_critique.md                      |   0
+|  23127070/bug_report.md                                |   0
+|  23127070/bug_report.xlsx                              |   0
+|  23127070/commit_logs.txt                              |   0
+|  23127070/prompt_logs.md                               |   0
+|  23127070/report.md                                    |   0
+|  23127070/skills/templates/Test Cases Template.xls     | Bin 0 -> 20480 bytes
+|  .../skills/templates/Test report_Template_En.xlsx     | Bin 0 -> 13503 bytes
+|  10 files changed, 0 insertions(+), 0 deletions(-)
+| 
+* commit b3323ceb3d84cfa5ae735e21f4a2c208fe3b26ee
+  Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
+  Date:   Fri Jun 19 20:41:58 2026 +0700
+  
+      feat: add folder workspace for teamates
+  
+   23127070/text.txt | 0
+   1 file changed, 0 insertions(+), 0 deletions(-)
