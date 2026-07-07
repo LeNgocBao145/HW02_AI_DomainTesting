@@ -10,8 +10,14 @@ General Rules
 - Maintain traceability from Requirement → Domain → Boundary → Test Case → Bug.
 - Prefer correctness and completeness over brevity.
 
-Using ONLY:
+Task Scope:
+This task is for TEST CASE DESIGN ONLY.
+Do NOT execute tests on the software.
+Do NOT mark any test case as Pass or Fail.
+Do NOT invent Actual Results.
+Leave execution-related fields empty or mark them as Not Run.
 
+Using ONLY:
 - Approved Specification
 - Domain Analysis
 - Boundary Value Analysis
@@ -19,7 +25,6 @@ Using ONLY:
 Generate complete manual test cases for feature [FR-XX].
 
 Requirements:
-
 - One testing objective per test case.
 - Every equivalence class must be covered.
 - Every applicable boundary value must be covered.
@@ -27,7 +32,6 @@ Requirements:
 - Use clear manual testing steps.
 
 For each test case include:
-
 - Test ID
 - Feature ID
 - Testing Technique (Domain/BVA)
@@ -35,5 +39,8 @@ For each test case include:
 - Test Data
 - Steps
 - Expected Result
+- Actual Result = Not Run
+- Status = Not Run
+- Bug ID = N/A
 
 Output as markdown tables.
