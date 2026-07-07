@@ -53,4 +53,7 @@ FR-21 has 34 blocked mobile UI/control-state test cases because no interactive m
 - FR-14: 22 bugs
 - FR-21: 0 bugs
 
+## GitHub issue screenshots
+45 GitHub Issue screenshots are retained in [github_issue_screenshots/](github_issue_screenshots/), one image per reported bug.
+
 ## Demo videos: [youtube](https://youtu.be/fHzGheb5cwY)

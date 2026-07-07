@@ -2,6 +2,16 @@
 
 > **GitHub Issues:** see the per-bug issue links below.
 
+## GitHub Issue Screenshot Evidence
+
+Original execution evidence images are not retained in this submission. GitHub Issue screenshots are retained separately in [github_issue_screenshots/](github_issue_screenshots/), with one PNG per reported bug.
+
+| Feature | Reported Bugs | GitHub Issue Screenshot Files |
+| --- | --- | --- |
+| FR-02 | `BUG-FR02-001` | `github_issue_screenshots/bug-fr02-001.png` |
+| FR-07 | `BUG-FR07-001` to `BUG-FR07-022` | `github_issue_screenshots/bug-fr07-001.png` to `github_issue_screenshots/bug-fr07-022.png` |
+| FR-14 | `BUG-FR14-001` to `BUG-FR14-022` | `github_issue_screenshots/bug-fr14-001.png` to `github_issue_screenshots/bug-fr14-022.png` |
+
 ## Pool A  Authentication, Categories, and Products
 
 ### FR-02: Login and account lockout
