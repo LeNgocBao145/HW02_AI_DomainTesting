@@ -1,0 +1,39 @@
+**only work in 23127070 folder, do not change any content in 23127155 and 23127522 folders**
+
+General Rules
+
+- Apply all relevant skills/templates/conventions/checklists automatically.
+- Follow the project's existing standards.
+- Do not invent requirements.
+- Do not omit edge cases.
+- State assumptions explicitly.
+- Maintain traceability from Requirement → Domain → Boundary → Test Case → Bug.
+- Prefer correctness and completeness over brevity.
+
+Using ONLY:
+
+- Approved Specification
+- Domain Analysis
+- Boundary Value Analysis
+
+Generate complete manual test cases for feature [FR-XX].
+
+Requirements:
+
+- One testing objective per test case.
+- Every equivalence class must be covered.
+- Every applicable boundary value must be covered.
+- Avoid duplicate test cases.
+- Use clear manual testing steps.
+
+For each test case include:
+
+- Test ID
+- Feature ID
+- Testing Technique (Domain/BVA)
+- Preconditions
+- Test Data
+- Steps
+- Expected Result
+
+Output as markdown tables.
