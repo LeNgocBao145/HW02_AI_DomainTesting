@@ -733,6 +733,6 @@
 > - `commit_logs.txt` now tracks required commits by selected feature.
 > - `appendix/AI_audit_report.md` and `appendix/AI_critique.md` now follow the reference-style header/signature structure.
 > - `bug_report.xlsx` now matches the selected features.
-> - Renamed the empty issue screenshot folder to `github_issue_screenshots` to match `23127155`.
+> - Issue evidence is tracked by GitHub Issue URL/status; no issue screenshot folder is required.
 > 
 > Verified no changes in `23127155` or `23127522`.

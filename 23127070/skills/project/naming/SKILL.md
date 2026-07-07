@@ -134,8 +134,6 @@ Produce:
 
 Recommended:
 
-- `bug_screenshots`
-- `github_issues_screenshots`
 - `appendix`
 - `skills`
 - `domain-testing`
@@ -257,18 +255,18 @@ HW02_final.zip
 
 ## Examples
 
-### Example 1: Bug Screenshot
+### Example 1: Bug Evidence Status
 
 For bug `BUG-003` about checkout stock validation:
 
 ```text
-bug_screenshots/BUG-003-checkout-stock.png
+N/A - screenshot not retained
 ```
 
 Reference:
 
 ```md
-[BUG-003 evidence](bug_screenshots/BUG-003-checkout-stock.png)
+[BUG-003](https://github.com/group/eshop-sut/issues/3)
 ```
 
 ### Example 2: Skill File

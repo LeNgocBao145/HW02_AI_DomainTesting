@@ -122,15 +122,14 @@ Produce bug records containing:
    - Separate expected and actual result.
    - Include severity and priority.
 
-5. Add screenshot evidence.
-   - Store bug screenshots in `bug_screenshots/`.
-   - Use relative links.
-   - Ensure screenshots show the defect clearly.
+5. Add evidence status.
+   - Link retained evidence when it exists.
+   - If no screenshot is retained, write `N/A - screenshot not retained`.
+   - Do not reference local folders that are not part of the submission.
 
 6. Create or document GitHub Issue.
    - Use `../github/issue` for title, labels, environment, and reproduction format.
-   - Attach the bug screenshot to the issue.
-   - Store GitHub Issue screenshots in `github_issues_screenshots/`.
+   - Attach evidence only when the user explicitly keeps it.
    - Link the issue from the bug report when available.
 
 7. Update spreadsheet if used.
@@ -182,8 +181,8 @@ Recommended Markdown fields:
 - Severity: Major
 - Priority: High
 - Status: Open
-- Evidence: [screenshot](bug_screenshots/BUG-001.png)
-- GitHub Issue: [link or screenshot reference](github_issues_screenshots/BUG-001.png)
+- Evidence: N/A - screenshot not retained
+- GitHub Issue: https://github.com/group/eshop-sut/issues/1
 ```
 
 ---
@@ -237,8 +236,8 @@ Recommended Markdown fields:
 - Severity: Major
 - Priority: High
 - Status: Open
-- Evidence: [BUG-001 screenshot](bug_screenshots/BUG-001-checkout-stock.png)
-- GitHub Issue: [BUG-001 issue screenshot](github_issues_screenshots/BUG-001-github-issue.png)
+- Evidence: N/A - screenshot not retained
+- GitHub Issue: N/A - issue screenshot not retained
 
 ### Steps to Reproduce
 
@@ -259,7 +258,7 @@ The product is added to the cart with quantity `6`.
 
 | Bug ID | Feature | Test Case | Severity | Evidence | GitHub Issue | Status |
 |---|---|---|---|---|---|---|
-| BUG-001 | FR-08 | TC-FR08-DT-006 | Major | `bug_screenshots/BUG-001-checkout-stock.png` | `github_issues_screenshots/BUG-001-github-issue.png` | Open |
+| BUG-001 | FR-08 | TC-FR08-DT-006 | Major | N/A - screenshot not retained | https://github.com/group/eshop-sut/issues/1 | Open |
 
 ---
 

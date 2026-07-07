@@ -20,7 +20,7 @@ Generated on: 2026-07-07.
 | Severity | Critical |
 | Priority | High |
 | Status | Open |
-| Evidence | Bug screenshots attached below; reproduced behavior is documented in Actual Result. |
+| Evidence | N/A - screenshot not retained; reproduced behavior is documented in Actual Result. |
 | GitHub Issue | Pending |
 
 ### Environment
@@ -82,9 +82,7 @@ Observed behavior:
 
 ### Attachments
 
-![Login as non-admin user to get token](../../bug_screenshots/bug-fr02-001/01-login-to-user-to-get-token.png)
-
-![Admin users API bypassed with user token](../../bug_screenshots/bug-fr02-001/02-admin-got-bypassed-by-user-token.png)
+N/A - screenshot not retained
 
 ### Root Cause Hypothesis
 

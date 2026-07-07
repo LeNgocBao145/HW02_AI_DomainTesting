@@ -92,7 +92,7 @@ Produce a GitHub Issue body containing:
 Also produce a submission evidence note:
 
 - GitHub Issue URL, if available.
-- Screenshot path under `github_issues_screenshots/`, if captured.
+- Evidence status, such as `N/A - screenshot not retained`, when no image is kept.
 
 ---
 
@@ -126,10 +126,10 @@ Also produce a submission evidence note:
    - Suggest `bug`, severity, priority, or feature labels when available.
    - Avoid excessive labels.
 
-6. Capture issue evidence.
-   - After creating the issue, save a screenshot showing the created issue and attachment.
-   - Store it in `github_issues_screenshots/`.
-   - Reference it from `bug_report.md` and `README.md` if needed.
+6. Record issue evidence.
+   - Record the GitHub Issue URL.
+   - Record `N/A - screenshot not retained` when no image is kept.
+   - Reference the issue URL from `bug_report.md` and `README.md` if needed.
 
 7. Review for privacy.
    - Redact secrets, tokens, private accounts, and personal data.
@@ -209,10 +209,9 @@ Do not invent labels if the repository has a fixed label set.
 - [ ] Expected result is observable.
 - [ ] Actual result is observable.
 - [ ] Environment is included.
-- [ ] Screenshot is attached to the GitHub Issue.
+- [ ] Evidence status is documented.
 - [ ] Labels are selected or suggested.
 - [ ] GitHub Issue URL is recorded when available.
-- [ ] Issue screenshot is stored in `github_issues_screenshots/`.
 - [ ] Sensitive data is removed.
 
 ---
@@ -260,7 +259,7 @@ Screenshot attached to this issue.
 
 ```md
 - GitHub Issue: https://github.com/group/eshop-sut/issues/12
-- Issue screenshot: `github_issues_screenshots/BUG-001-github-issue.png`
+- Evidence: N/A - screenshot not retained
 ```
 
 ---

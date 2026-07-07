@@ -266,7 +266,7 @@ Recommended status values:
 
 | Bug ID | Feature ID | Test Case ID | Title | Severity | Evidence | Status |
 |---|---|---|---|---|---|---|
-| BUG-001 | FR-01 | TC-FR01-DT-003 | Whitespace-only email accepted | Major | `bug_screenshots/BUG-001-whitespace-email.png` | Open |
+| BUG-001 | FR-01 | TC-FR01-DT-003 | Whitespace-only email accepted | Major | N/A - screenshot not retained | Open |
 
 ### Example 3: Test Summary Row
 

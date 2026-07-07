@@ -170,7 +170,7 @@ Recommended wording:
 ## Submission Checklist
 
 - [ ] Complete `report.md`.
-- [ ] Add bug evidence to `bug_screenshots/`.
+- [ ] Document bug evidence status.
 - [ ] Fill `bug_report.xlsx`.
 - [ ] Review all relative links.
 - [ ] Confirm no placeholder text remains.

@@ -148,8 +148,6 @@ Reasonable default structure:
 |   |-- AI_audit_report.pdf
 |   |-- AI_critique.md
 |   `-- AI_critique.pdf
-|-- bug_screenshots/
-|-- github_issues_screenshots/
 `-- skills/
     `-- <category>/
         `-- <skill>/
@@ -196,18 +194,18 @@ Use this as a default only when it matches the repository's purpose.
 
 ## Examples
 
-### Example 1: Adding Bug Evidence
+### Example 1: Adding Bug Evidence Status
 
-Place a screenshot for bug `BUG-001` in:
+Record screenshot evidence as not retained when the submission does not keep image files:
 
 ```text
-bug_screenshots/BUG-001.png
+N/A - screenshot not retained
 ```
 
-Reference it from the report:
+Reference the GitHub Issue URL from the report:
 
 ```md
-[BUG-001 evidence](bug_screenshots/BUG-001.png)
+[BUG-001](https://github.com/group/eshop-sut/issues/1)
 ```
 
 ### Example 2: Adding a Skill

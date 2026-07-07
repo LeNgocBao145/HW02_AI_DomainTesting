@@ -68,7 +68,7 @@ Useful optional inputs:
 Produce Markdown references such as:
 
 ```md
-See [bug screenshot](../bug_screenshots/BUG-001.png).
+See N/A - screenshot not retained.
 ```
 
 or:
@@ -139,14 +139,14 @@ Outputs may include:
 
 Good link text:
 
-- `[checkout bug screenshot](../bug_screenshots/BUG-002.png)`
-- `[GitHub issue](../github_issues_screenshots/BUG-002.png)`
+- `N/A - screenshot not retained`
+- `[GitHub issue](https://github.com/group/eshop-sut/issues/2)`
 - `[test report](../report.md)`
 
 Weak link text:
 
 - `[click here](../report.md)`
-- `[link](../bug_screenshots/BUG-002.png)`
+- `[link](../report.md)`
 - Raw pasted URL without context.
 
 ---
@@ -185,7 +185,7 @@ Weak link text:
 
 ```md
 The system accepts a whitespace-only email value. Evidence is available in
-[BUG-001 screenshot](../bug_screenshots/BUG-001.png).
+N/A - screenshot not retained.
 ```
 
 ### Example 2: References Section
@@ -194,8 +194,8 @@ The system accepts a whitespace-only email value. Evidence is available in
 ## References
 
 - Project requirement: `README.md`, section "Validation Rules".
-- Evidence: [BUG-001 screenshot](../bug_screenshots/BUG-001.png).
-- Issue record: [BUG-001 GitHub issue](../github_issues_screenshots/BUG-001.png).
+- Evidence: N/A - screenshot not retained.
+- Issue record: [BUG-001 GitHub issue](https://github.com/group/eshop-sut/issues/1).
 ```
 
 ---

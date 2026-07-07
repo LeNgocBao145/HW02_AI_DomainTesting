@@ -196,7 +196,7 @@ Use:
 - `report.md` for the main report.
 - `bug_report.md` for Markdown bug details.
 - `bug_report.xlsx` for spreadsheet bug tracking.
-- Relative screenshot links such as `bug_screenshots/BUG-001.png`.
+- Evidence status such as `N/A - screenshot not retained`.
 
 Avoid:
 
@@ -209,8 +209,6 @@ Avoid:
 If the repository already has:
 
 ```text
-bug_screenshots/
-github_issues_screenshots/
 prompt_logs.md
 commit_logs.txt
 ```
@@ -218,8 +216,8 @@ commit_logs.txt
 Then new related artifacts should use compatible names:
 
 ```text
-bug_screenshots/BUG-001.png
-github_issues_screenshots/ISSUE-001.png
+features/fr-XX/evidence/<artifact-name>
+GitHub Issue URL
 ```
 
 Do not introduce unrelated naming schemes unless required by the user.
@@ -239,8 +237,6 @@ appendix/AI_audit_report.md
 appendix/AI_audit_report.pdf
 appendix/AI_critique.md
 appendix/AI_critique.pdf
-bug_screenshots/
-github_issues_screenshots/
 skills/
 ```
 

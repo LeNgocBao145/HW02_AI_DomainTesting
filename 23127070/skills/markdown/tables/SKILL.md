@@ -192,8 +192,8 @@ Readable status values:
 ```md
 | Bug ID | Title | Severity | Evidence | Status |
 |---|---|---|---|---|
-| BUG-001 | Whitespace email accepted | Major | [screenshot](../bug_screenshots/BUG-001.png) | Open |
-| BUG-002 | Quantity exceeds stock | Major | [screenshot](../bug_screenshots/BUG-002.png) | Open |
+| BUG-001 | Whitespace email accepted | Major | N/A - screenshot not retained | Open |
+| BUG-002 | Quantity exceeds stock | Major | N/A - screenshot not retained | Open |
 ```
 
 ---
