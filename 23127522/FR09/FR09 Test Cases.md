@@ -49,27 +49,27 @@ Content-Type: application/json
 
 | TC ID | Purpose | Preconditions | Request | Steps | Expected result | Actual result | Status | Evidence | Bug ID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FR09-BE-001 | Reject missing coupon code | None | `POST /api/apply-coupon` body `{ "code": "", "total_amount": 500000, "user_id": 1 }` | 1. Send request. | Backend returns 400 with clear error. | TBD | Not run | TBD | TBD |
-| FR09-BE-002 | Reject non-existent coupon | None | Body `{ "code": "NOPE", "total_amount": 500000, "user_id": 1 }` | 1. Send request. | Backend returns 404; no discount. | TBD | Not run | TBD | TBD |
-| FR09-BE-003 | Reject expired coupon | None | Body `{ "code": "EXPIRED", "total_amount": 500000, "user_id": 1 }` | 1. Send request. | Backend returns error "Mã giảm giá đã hết hạn". | TBD | Not run | TBD | TBD |
-| FR09-BE-004 | Apply valid percent coupon SAVE10 | SAVE10 unused for user | Body `{ "code": "SAVE10", "total_amount": 500000, "user_id": 1 }` | 1. Send request. | `discount_amount=50000`, `final_amount=450000`. | TBD | Not run | TBD | TBD |
-| FR09-BE-005 | Apply valid fixed coupon BIGBUY | BIGBUY unused for user | Body `{ "code": "BIGBUY", "total_amount": 500000, "user_id": 1 }` | 1. Send request. | `discount_amount=50000`, `final_amount=450000`. | TBD | Not run | TBD | TBD |
-| FR09-BE-006 | Apply valid fixed coupon VIP100 | VIP100 usage count < 2 | Body `{ "code": "VIP100", "total_amount": 300001, "user_id": 1 }` | 1. Send request. | `discount_amount=100000`, `final_amount=200001`. | TBD | Not run | TBD | TBD |
-| FR09-BE-007 | Reject total below min order | SAVE10 active and unused | Body `{ "code": "SAVE10", "total_amount": 299999, "user_id": 1 }` | 1. Send request. | Backend rejects because total < 300000. | TBD | Not run | TBD | TBD |
-| FR09-BE-008 | Accept total equal min order | SAVE10 active and unused | Body `{ "code": "SAVE10", "total_amount": 300000, "user_id": 1 }` | 1. Send request. | Backend accepts because spec says `>= min_order_amount`; discount 30000, final 270000. | TBD | Not run | TBD | TBD |
-| FR09-BE-009 | Accept total just above min order | SAVE10 active and unused | Body `{ "code": "SAVE10", "total_amount": 300001, "user_id": 1 }` | 1. Send request. | Backend accepts; discount 30000.1 or rounded consistently; final near 270001. | TBD | Not run | TBD | TBD |
-| FR09-BE-010 | Reject missing authentication | No token | `POST /api/apply-coupon` without `Authorization`, body has `code=SAVE10`, `total_amount=500000`, `user_id=1` | 1. Send request without token. | Backend rejects because FR09 requires logged-in user with valid JWT. | TBD | Not run | TBD | TBD |
-| FR09-BE-011 | Reject invalid token | Token invalid | Header `Authorization: Bearer invalid-token`, body valid | 1. Send request. | Backend rejects invalid token. | TBD | Not run | TBD | TBD |
-| FR09-BE-012 | Ignore or reject spoofed user_id | Logged in as User A | Body has `user_id` of User B | 1. Send request with User A token and User B id. | Backend must use token identity, not body `user_id`. | TBD | Not run | TBD | TBD |
-| FR09-BE-013 | Enforce SAVE10 usage limit | User already used SAVE10 once | Body `{ "code": "SAVE10", "total_amount": 500000, "user_id": 1 }` | 1. Ensure one usage exists. 2. Send request. | Backend rejects because max uses/user = 1. | TBD | Not run | TBD | TBD |
-| FR09-BE-014 | Enforce VIP100 usage at limit | User already used VIP100 twice | Body `{ "code": "VIP100", "total_amount": 500000, "user_id": 1 }` | 1. Ensure two usages exist. 2. Send request. | Backend rejects because usage count = max 2. | TBD | Not run | TBD | TBD |
-| FR09-BE-015 | Accept VIP100 below usage limit | User used VIP100 once | Body `{ "code": "VIP100", "total_amount": 500000, "user_id": 1 }` | 1. Ensure one usage exists. 2. Send request. | Backend accepts because usage count 1 < max 2. | TBD | Not run | TBD | TBD |
-| FR09-BE-016 | Reject negative total | None | Body `{ "code": "SAVE10", "total_amount": -1, "user_id": 1 }` | 1. Send request. | Backend rejects invalid total. | TBD | Not run | TBD | TBD |
-| FR09-BE-017 | Reject zero total | None | Body `{ "code": "SAVE10", "total_amount": 0, "user_id": 1 }` | 1. Send request. | Backend rejects invalid/insufficient total. | TBD | Not run | TBD | TBD |
-| FR09-BE-018 | Reject wrong total type | None | Body `{ "code": "SAVE10", "total_amount": "500000", "user_id": 1 }` | 1. Send request. | Backend should validate numeric type or safely handle conversion. | TBD | Not run | TBD | TBD |
-| FR09-BE-019 | Reject null user_id when login required | No user id and no token | Body `{ "code": "SAVE10", "total_amount": 500000, "user_id": null }` | 1. Send request. | Backend rejects because user must be authenticated. | TBD | Not run | TBD | TBD |
-| FR09-BE-020 | Coupon usage requires auth | No token | `POST /api/coupon-usage` body `{ "coupon_id": 1 }` without token | 1. Send request. | Backend rejects unauthenticated usage record. | TBD | Not run | TBD | TBD |
-| FR09-BE-021 | Coupon usage with invalid coupon id | Valid token | `POST /api/coupon-usage` body `{ "coupon_id": 99999 }` | 1. Send request. | Backend should reject invalid coupon id. | TBD | Not run | TBD | TBD |
+| FR09-BE-001 | Reject missing coupon code | None | `POST /api/apply-coupon` body `{ "code": "", "total_amount": 500000, "user_id": 1 }` | 1. Send request. | Backend returns 400 with clear error. | Backend returned 400 with empty-code error. | Passed | Automation report: `FR09/fr09-be-automation-report.md` | N/A |
+| FR09-BE-002 | Reject non-existent coupon | None | Body `{ "code": "NOPE", "total_amount": 500000, "user_id": 1 }` | 1. Send request. | Backend returns 404; no discount. | Backend returned 404 for unknown coupon. | Passed | Automation report: `FR09/fr09-be-automation-report.md` | N/A |
+| FR09-BE-003 | Reject expired coupon | None | Body `{ "code": "EXPIRED", "total_amount": 500000, "user_id": 1 }` | 1. Send request. | Backend returns error "Mã giảm giá đã hết hạn". | Backend returned 400 expired-coupon error. | Passed | Automation report: `FR09/fr09-be-automation-report.md` | N/A |
+| FR09-BE-004 | Apply valid percent coupon SAVE10 | SAVE10 unused for user | Body `{ "code": "SAVE10", "total_amount": 500000, "user_id": 1 }` | 1. Send request. | `discount_amount=50000`, `final_amount=450000`. | Backend returned 200 but `discount_amount=-4500000`, `final_amount=5000000`. | Failed | Automation report: `FR09/fr09-be-automation-report.md` | BUG-FR09-003 |
+| FR09-BE-005 | Apply valid fixed coupon BIGBUY | BIGBUY unused for user | Body `{ "code": "BIGBUY", "total_amount": 500000, "user_id": 1 }` | 1. Send request. | `discount_amount=50000`, `final_amount=450000`. | Backend returned 400 minimum-order error at exactly 500000. | Failed | Automation report: `FR09/fr09-be-automation-report.md` | BUG-FR09-002 |
+| FR09-BE-006 | Apply valid fixed coupon VIP100 | VIP100 usage count < 2 | Body `{ "code": "VIP100", "total_amount": 300001, "user_id": 1 }` | 1. Send request. | `discount_amount=100000`, `final_amount=200001`. | Backend returned 200 with `discount_amount=100000`, `final_amount=200001`. | Passed | Automation report: `FR09/fr09-be-automation-report.md` | N/A |
+| FR09-BE-007 | Reject total below min order | SAVE10 active and unused | Body `{ "code": "SAVE10", "total_amount": 299999, "user_id": 1 }` | 1. Send request. | Backend rejects because total < 300000. | Backend returned 400 minimum-order error. | Passed | Automation report: `FR09/fr09-be-automation-report.md` | N/A |
+| FR09-BE-008 | Accept total equal min order | SAVE10 active and unused | Body `{ "code": "SAVE10", "total_amount": 300000, "user_id": 1 }` | 1. Send request. | Backend accepts because spec says `>= min_order_amount`; discount 30000, final 270000. | Backend returned 400 minimum-order error at exactly 300000. | Failed | Automation report: `FR09/fr09-be-automation-report.md` | BUG-FR09-002 |
+| FR09-BE-009 | Accept total just above min order | SAVE10 active and unused | Body `{ "code": "SAVE10", "total_amount": 300001, "user_id": 1 }` | 1. Send request. | Backend accepts; discount 30000.1 or rounded consistently; final near 270001. | Backend returned 200 but `discount_amount=-2700009`, `final_amount=3000010`. | Failed | Automation report: `FR09/fr09-be-automation-report.md` | BUG-FR09-003 |
+| FR09-BE-010 | Reject missing authentication | No token | `POST /api/apply-coupon` without `Authorization`, body has `code=SAVE10`, `total_amount=500000`, `user_id=1` | 1. Send request without token. | Backend rejects because FR09 requires logged-in user with valid JWT. | Backend returned 200 and applied coupon without token. | Failed | Automation report: `FR09/fr09-be-automation-report.md` | BUG-FR09-001 |
+| FR09-BE-011 | Reject invalid token | Token invalid | Header `Authorization: Bearer invalid-token`, body valid | 1. Send request. | Backend rejects invalid token. | Backend returned 200 and applied coupon despite invalid token. | Failed | Automation report: `FR09/fr09-be-automation-report.md` | BUG-FR09-001 |
+| FR09-BE-012 | Ignore or reject spoofed user_id | Logged in as User A | Body has `user_id` of User B | 1. Send request with User A token and User B id. | Backend must use token identity, not body `user_id`. | Backend returned 200 using spoofed `user_id`; usage-limit identity can be bypassed. | Failed | Automation report: `FR09/fr09-be-automation-report.md` | BUG-FR09-004 |
+| FR09-BE-013 | Enforce SAVE10 usage limit | User already used SAVE10 once | Body `{ "code": "SAVE10", "total_amount": 500000, "user_id": 1 }` | 1. Ensure one usage exists. 2. Send request. | Backend rejects because max uses/user = 1. | Backend returned 400 usage-limit error for SAVE10. | Passed | Automation report: `FR09/fr09-be-automation-report.md` | N/A |
+| FR09-BE-014 | Enforce VIP100 usage at limit | User already used VIP100 twice | Body `{ "code": "VIP100", "total_amount": 500000, "user_id": 1 }` | 1. Ensure two usages exist. 2. Send request. | Backend rejects because usage count = max 2. | Backend returned 400 usage-limit error for VIP100. | Passed | Automation report: `FR09/fr09-be-automation-report.md` | N/A |
+| FR09-BE-015 | Accept VIP100 below usage limit | User used VIP100 once | Body `{ "code": "VIP100", "total_amount": 500000, "user_id": 1 }` | 1. Ensure one usage exists. 2. Send request. | Backend accepts because usage count 1 < max 2. | Backend returned 200 and accepted VIP100 because usage count 1 < max 2. | Passed | Automation report: `FR09/fr09-be-automation-report.md` | N/A |
+| FR09-BE-016 | Reject negative total | None | Body `{ "code": "SAVE10", "total_amount": -1, "user_id": 1 }` | 1. Send request. | Backend rejects invalid total. | Backend returned 400 minimum-order/invalid-total error. | Passed | Automation report: `FR09/fr09-be-automation-report.md` | N/A |
+| FR09-BE-017 | Reject zero total | None | Body `{ "code": "SAVE10", "total_amount": 0, "user_id": 1 }` | 1. Send request. | Backend rejects invalid/insufficient total. | Backend returned 400 insufficient/invalid-total error. | Passed | Automation report: `FR09/fr09-be-automation-report.md` | N/A |
+| FR09-BE-018 | Reject wrong total type | None | Body `{ "code": "SAVE10", "total_amount": "500000", "user_id": 1 }` | 1. Send request. | Backend should validate numeric type or safely handle conversion. | Backend returned 200 and applied coupon with string `total_amount`. | Failed | Automation report: `FR09/fr09-be-automation-report.md` | BUG-FR09-006 |
+| FR09-BE-019 | Reject null user_id when login required | No user id and no token | Body `{ "code": "SAVE10", "total_amount": 500000, "user_id": null }` | 1. Send request. | Backend rejects because user must be authenticated. | Backend returned 200 and applied coupon without authenticated user identity. | Failed | Automation report: `FR09/fr09-be-automation-report.md` | BUG-FR09-001 |
+| FR09-BE-020 | Coupon usage requires auth | No token | `POST /api/coupon-usage` body `{ "coupon_id": 1 }` without token | 1. Send request. | Backend rejects unauthenticated usage record. | Backend returned 401 Unauthorized. | Passed | Automation report: `FR09/fr09-be-automation-report.md` | N/A |
+| FR09-BE-021 | Coupon usage with invalid coupon id | Valid token | `POST /api/coupon-usage` body `{ "coupon_id": 99999 }` | 1. Send request with valid Bearer token. | Backend should reject invalid coupon id with 400/404. | Manual retest returned 401 Unauthorized, so the request failed authentication before validating `coupon_id`. This result belongs to auth/precondition behavior, not invalid coupon id validation. | Retest needed | Manual retest; automation expectation corrected | N/A |
 
 ## 5. Boundary Coverage
 
@@ -85,8 +85,8 @@ Additional BVA cases for BIGBUY if time allows:
 
 | TC ID | Purpose | Preconditions | Request | Steps | Expected result | Actual result | Status | Evidence | Bug ID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FR09-BE-022 | Reject BIGBUY below min order | BIGBUY active and unused | Body `{ "code": "BIGBUY", "total_amount": 499999, "user_id": 1 }` | 1. Send request. | Backend rejects because total < 500000. | TBD | Not run | TBD | TBD |
-| FR09-BE-023 | Accept BIGBUY just above min order | BIGBUY active and unused | Body `{ "code": "BIGBUY", "total_amount": 500001, "user_id": 1 }` | 1. Send request. | Backend accepts; discount 50000; final 450001. | TBD | Not run | TBD | TBD |
+| FR09-BE-022 | Reject BIGBUY below min order | BIGBUY active and unused | Body `{ "code": "BIGBUY", "total_amount": 499999, "user_id": 1 }` | 1. Send request. | Backend rejects because total < 500000. | Backend returned 400 minimum-order error for 499999. | Passed | Automation report: `FR09/fr09-be-automation-report.md` | N/A |
+| FR09-BE-023 | Accept BIGBUY just above min order | BIGBUY active and unused | Body `{ "code": "BIGBUY", "total_amount": 500001, "user_id": 1 }` | 1. Send request. | Backend accepts; discount 50000; final 450001. | Backend returned 200 with `discount_amount=50000`, `final_amount=450001`. | Passed | Automation report: `FR09/fr09-be-automation-report.md` | N/A |
 
 ## 6. API Request Samples
 
@@ -141,13 +141,56 @@ Expected: usage is recorded for authenticated user only.
 
 ## 7. Confirmed Bugs
 
-Điền sau khi test xong. Các bug nghi vấn từ code cần ưu tiên xác nhận:
+Các bug đã được xác nhận từ manual testing và backend automation:
 
 - `BUG-FR09-001`: Backend does not require JWT for `POST /api/apply-coupon`.
 - `BUG-FR09-002`: Backend uses `>` instead of `>=` for `min_order_amount`.
 - `BUG-FR09-003`: Backend percent discount formula is incorrect.
 - `BUG-FR09-004`: Backend trusts `user_id` from request body for usage-limit check.
 - `BUG-FR09-005`: Checkout UI lets user edit total amount used for coupon calculation.
+- `BUG-FR09-006`: Backend accepts invalid `total_amount` data type.
+
+### BUG-FR09-001 - Apply coupon API does not require valid authentication
+
+| Field | Detail |
+| --- | --- |
+| Feature | FR09 - Discount Coupons |
+| Related test case | FR09-BE-010, FR09-BE-011, FR09-BE-019 |
+| Severity | Critical |
+| Preconditions | Backend is running; no valid JWT is provided |
+| Test data | Missing token, invalid token, or `user_id=null` |
+| Expected result | Backend rejects request with 401/403 or validation error because applying coupon requires an authenticated user. |
+| Actual result | Backend returned 200 and applied coupon even without a valid authenticated identity. |
+| Evidence | `FR09/fr09-be-automation-report.md` |
+| Notes | This can allow unauthenticated coupon calculation and weakens usage-limit enforcement. |
+
+### BUG-FR09-004 - Backend trusts spoofed user_id from request body
+
+| Field | Detail |
+| --- | --- |
+| Feature | FR09 - Discount Coupons |
+| Related test case | FR09-BE-012 |
+| Severity | High |
+| Preconditions | Authenticated user already reached SAVE10 usage limit |
+| Test data | Request body uses another user's `user_id` |
+| Expected result | Backend must derive user identity from JWT and ignore/reject body `user_id`. |
+| Actual result | Backend returned 200 when body `user_id` was changed, allowing usage-limit bypass. |
+| Evidence | `FR09/fr09-be-automation-report.md` |
+| Notes | Usage limit can be bypassed by changing `user_id` in the request body. |
+
+### BUG-FR09-006 - Backend accepts invalid total_amount data type
+
+| Field | Detail |
+| --- | --- |
+| Feature | FR09 - Discount Coupons |
+| Related test case | FR09-BE-018 |
+| Severity | Medium |
+| Preconditions | Backend is running |
+| Test data | `total_amount="500000"` as a string |
+| Expected result | Backend should reject invalid data type or perform explicit validated conversion. |
+| Actual result | Backend returned 200 and applied coupon with string `total_amount`. |
+| Evidence | `FR09/fr09-be-automation-report.md` |
+| Notes | Missing strict type validation can hide calculation and input-validation defects. |
 
 ### BUG-FR09-XXX - <title>
 

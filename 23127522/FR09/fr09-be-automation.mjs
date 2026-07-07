@@ -280,7 +280,8 @@ async function main() {
       title: "Coupon usage rejects invalid coupon id",
       expected: "400/404 for invalid coupon_id",
       run: () => recordUsage(token, 99999),
-      expect: expectReject,
+      expect: expectStatus(400, 404),
+      notes: "401 means the request failed authentication before coupon_id validation; rerun with a valid Bearer token.",
     },
     {
       id: "FR09-BE-022",

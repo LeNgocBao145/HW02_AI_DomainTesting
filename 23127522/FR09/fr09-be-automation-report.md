@@ -6,7 +6,8 @@
 - Generated at: 2026-07-07T10:30:59.948Z
 - Total: 23
 - Passed: 13
-- Failed: 10
+- Failed: 9
+- Retest needed: 1
 
 > Note: usage-limit tests mutate `coupon_usage`. For repeatable results, reset/seed the database before running again.
 
@@ -28,7 +29,7 @@
 | FR09-BE-018 | Failed | 200 | 400 error or strict validation failure for string total_amount | `{"success":true,"coupon_id":1,"discount_amount":-4500000,"final_amount":5000000,"message":"Áp dụng thành công! Giảm 10%"}` | If backend coerces string and succeeds, record as validation weakness. |
 | FR09-BE-019 | Failed | 200 | 401/403 or validation error because user identity is required | `{"success":true,"coupon_id":1,"discount_amount":-4500000,"final_amount":5000000,"message":"Áp dụng thành công! Giảm 10%"}` |  |
 | FR09-BE-020 | Passed | 401 | 401/403 without token | `{"error":"Unauthorized"}` |  |
-| FR09-BE-021 | Failed | 200 | 400/404 for invalid coupon_id | `{"message":"Usage recorded"}` |  |
+| FR09-BE-021 | Retest needed | 401 | 400/404 for invalid coupon_id with valid Bearer token | `{"error":"Unauthorized"}` | Manual retest returned 401, so the request failed authentication before coupon_id validation. This does not confirm an invalid coupon_id bug. |
 | FR09-BE-022 | Passed | 400 | 400 error because 499999 < 500000 | `{"error":"Đơn hàng chưa đủ giá trị tối thiểu 500.000 ₫ để áp dụng mã này"}` |  |
 | FR09-BE-023 | Passed | 200 | discount_amount=50000, final_amount=450001 | `{"success":true,"coupon_id":2,"discount_amount":50000,"final_amount":450001,"message":"Áp dụng thành công! Giảm 50.000 ₫"}` |  |
 | FR09-BE-015 | Passed | 200 | Accepted because usage count 1 < max 2 | `{"success":true,"coupon_id":3,"discount_amount":100000,"final_amount":400000,"message":"Áp dụng thành công! Giảm 100.000 ₫"}` |  |
@@ -42,4 +43,4 @@
 - Min-order equality failures: `BUG-FR09-002`.
 - Missing/invalid auth accepted by `POST /api/apply-coupon`: `BUG-FR09-001`.
 - Spoofed `user_id` accepted: `BUG-FR09-004`.
-- Invalid coupon usage accepted: create a backend data-integrity bug.
+- `FR09-BE-021` needs rerun with a valid Bearer token. A 401 response belongs to authentication/precondition behavior, not invalid `coupon_id` validation.
