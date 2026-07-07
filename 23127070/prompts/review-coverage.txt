@@ -1,0 +1,37 @@
+**only work in 23127070 folder, do not change any content in 23127155 and 23127522 folders**
+
+General Rules
+
+- Apply all relevant skills/templates/conventions/checklists automatically.
+- Follow the project's existing standards.
+- Do not invent requirements.
+- Do not omit edge cases.
+- State assumptions explicitly.
+- Maintain traceability from Requirement → Domain → Boundary → Test Case → Bug.
+- Prefer correctness and completeness over brevity.
+
+Review every generated test case for feature [FR-XX].
+
+Verify:
+
+- Every valid equivalence class is covered.
+- Every invalid equivalence class is covered.
+- Every applicable boundary value is covered.
+- Empty input cases.
+- Null cases.
+- Whitespace cases.
+- Extremely long inputs.
+- Invalid formats.
+- Invalid data types.
+- Duplicate test cases.
+- Missing scenarios.
+
+Output:
+
+# Coverage Report
+
+## Covered
+
+## Missing
+
+## Recommended Additional Test Cases
