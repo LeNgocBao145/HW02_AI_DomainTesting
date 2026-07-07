@@ -10,27 +10,28 @@ Generated on: 2026-07-07.
 
 | Bug ID | Related Test Case | Title | Severity | Priority | Evidence | Status |
 |---|---|---|---|---|---|---|
-| BUG-FR07-001 | TC-FR07-DT-002 | Empty cart does not display required illustration | Minor | Medium | [screenshot](../../bug_screenshots/bug-fr07-001/empty-card-without-illustration.png) | Open |
-| BUG-FR07-002 | TC-FR07-DT-004 | Cart table uses `Giá` instead of required `Đơn giá` column | Minor | Medium | [screenshot](../../bug_screenshots/bug-fr07-002/wrong-header-name.png) | Open |
-| BUG-FR07-003 | TC-FR07-DT-006 | Cart total label uses `Tổng tạm tính` instead of `Tổng cộng` | Minor | Medium | [screenshot](../../bug_screenshots/bug-fr07-003/wrong-total-price-label.png) | Open |
-| BUG-FR07-004 | TC-FR07-DT-008 | Adding the same product creates duplicate cart rows | Major | High | [screenshot](../../bug_screenshots/bug-fr07-004/duplicate.png) | Open |
-| BUG-FR07-005 | TC-FR07-DT-010 | Quantity adjustment controls are missing from cart rows | Major | High | [screenshot](../../bug_screenshots/bug-fr07-005/no-adjustment-controls.png) | Open |
+| BUG-FR07-001 | TC-FR07-DT-002 | Empty cart does not display required illustration | Minor | Medium | N/A - screenshot not retained | Open |
+| BUG-FR07-002 | TC-FR07-DT-004 | Cart table uses `Giá` instead of required `Đơn giá` column | Minor | Medium | N/A - screenshot not retained | Open |
+| BUG-FR07-003 | TC-FR07-DT-006 | Cart total label uses `Tổng tạm tính` instead of `Tổng cộng` | Minor | Medium | N/A - screenshot not retained | Open |
+| BUG-FR07-004 | TC-FR07-DT-008 | Adding the same product creates duplicate cart rows | Major | High | N/A - screenshot not retained | Open |
+| BUG-FR07-005 | TC-FR07-DT-010 | Quantity adjustment controls are missing from cart rows | Major | High | N/A - screenshot not retained | Open |
 | BUG-FR07-006 | TC-FR07-DT-014 | Product removal bypasses required confirmation dialog | Major | High | N/A - screenshot not retained | Open |
-| BUG-FR07-007 | TC-FR07-DT-024 | Cart API duplicate product add creates duplicate rows | Major | High | [screenshot](../../bug_screenshots/bug-fr07-007/add-to-cart-bug.png) | Open |
-| BUG-FR07-008 | TC-FR07-DT-025 | Cart API accepts add request missing product ID | Major | Medium | [screenshot](../../bug_screenshots/bug-fr07-008/add-to-cart-bug.png) | Open |
-| BUG-FR07-009 | TC-FR07-DT-026 | Cart API accepts product ID with unexpected type | Major | Medium | [screenshot](../../bug_screenshots/bug-fr07-009/add-to-cart-bug.png) | Open |
-| BUG-FR07-010 | TC-FR07-DT-027 | Cart API accepts nonexistent product ID | Major | Medium | [screenshot](../../bug_screenshots/bug-fr07-010/add-to-cart-bug.png) | Open |
-| BUG-FR07-011 | TC-FR07-DT-028 | Cart API accepts item missing product name | Major | Medium | [screenshot](../../bug_screenshots/bug-fr07-011/add-to-cart-bug.png) | Open |
-| BUG-FR07-012 | TC-FR07-DT-029 | Cart API accepts whitespace-only product name | Major | Medium | [screenshot](../../bug_screenshots/bug-fr07-012/add-to-cart-bug.png) | Open |
-| BUG-FR07-013 | TC-FR07-DT-030 | Cart API accepts non-string product name | Major | Medium | [screenshot](../../bug_screenshots/bug-fr07-013/add-to-cart-bug.png) | Open |
-| BUG-FR07-014 | TC-FR07-DT-031 | Cart API accepts item missing price | Major | High | [screenshot](../../bug_screenshots/bug-fr07-014/add-to-cart-bug.png) | Open |
-| BUG-FR07-015 | TC-FR07-DT-032 | Cart API accepts non-numeric price | Major | High | [screenshot](../../bug_screenshots/bug-fr07-015/add-to-cart-bug.png) | Open |
-| BUG-FR07-016 | TC-FR07-DT-033 | Cart API accepts negative price | Major | High | [screenshot](../../bug_screenshots/bug-fr07-016/add-to-cart-bug.png) | Open |
-| BUG-FR07-017 | TC-FR07-DT-034 | Cart API accepts item missing quantity | Major | High | [screenshot](../../bug_screenshots/bug-fr07-017/add-to-cart-bug.png) | Open |
-| BUG-FR07-018 | TC-FR07-DT-035 | Cart API accepts zero quantity | Major | High | [screenshot](../../bug_screenshots/bug-fr07-018/add-to-cart-bug.png) | Open |
-| BUG-FR07-019 | TC-FR07-DT-036 | Cart API accepts negative quantity | Major | High | [screenshot](../../bug_screenshots/bug-fr07-019/add-to-cart-bug.png) | Open |
-| BUG-FR07-020 | TC-FR07-DT-037 | Cart API accepts decimal quantity | Major | High | [screenshot](../../bug_screenshots/bug-fr07-020/add-to-cart-bug.png) | Open |
-| BUG-FR07-021 | TC-FR07-DT-038 | Cart API accepts non-numeric quantity | Major | High | [screenshot](../../bug_screenshots/bug-fr07-021/add-to-cart-bug.png) | Open |
+| BUG-FR07-007 | TC-FR07-DT-024 | Cart API duplicate product add creates duplicate rows | Major | High | N/A - screenshot not retained | Open |
+| BUG-FR07-008 | TC-FR07-DT-025 | Cart API accepts add request missing product ID | Major | Medium | N/A - screenshot not retained | Open |
+| BUG-FR07-009 | TC-FR07-DT-026 | Cart API accepts product ID with unexpected type | Major | Medium | N/A - screenshot not retained | Open |
+| BUG-FR07-010 | TC-FR07-DT-027 | Cart API accepts nonexistent product ID | Major | Medium | N/A - screenshot not retained | Open |
+| BUG-FR07-011 | TC-FR07-DT-028 | Cart API accepts item missing product name | Major | Medium | N/A - screenshot not retained | Open |
+| BUG-FR07-012 | TC-FR07-DT-029 | Cart API accepts whitespace-only product name | Major | Medium | N/A - screenshot not retained | Open |
+| BUG-FR07-013 | TC-FR07-DT-030 | Cart API accepts non-string product name | Major | Medium | N/A - screenshot not retained | Open |
+| BUG-FR07-014 | TC-FR07-DT-031 | Cart API accepts item missing price | Major | High | N/A - screenshot not retained | Open |
+| BUG-FR07-015 | TC-FR07-DT-032 | Cart API accepts non-numeric price | Major | High | N/A - screenshot not retained | Open |
+| BUG-FR07-016 | TC-FR07-DT-033 | Cart API accepts negative price | Major | High | N/A - screenshot not retained | Open |
+| BUG-FR07-017 | TC-FR07-DT-034 | Cart API accepts item missing quantity | Major | High | N/A - screenshot not retained | Open |
+| BUG-FR07-018 | TC-FR07-DT-035 | Cart API accepts zero quantity | Major | High | N/A - screenshot not retained | Open |
+| BUG-FR07-019 | TC-FR07-DT-036 | Cart API accepts negative quantity | Major | High | N/A - screenshot not retained | Open |
+| BUG-FR07-020 | TC-FR07-DT-037 | Cart API accepts decimal quantity | Major | High | N/A - screenshot not retained | Open |
+| BUG-FR07-021 | TC-FR07-DT-038 | Cart API accepts non-numeric quantity | Major | High | N/A - screenshot not retained | Open |
+| BUG-FR07-022 | TC-FR07-DT-041 | Product detail page add-to-cart does not add product to cart | Major | High | N/A - screenshot not retained | Open |
 
 ## BUG-FR07-001: Empty cart does not display required illustration
 
@@ -44,7 +45,7 @@ Generated on: 2026-07-07.
 | Related Domain | `FR07-CARTSTATE-I02` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-002` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-001/empty-card-without-illustration.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-001](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/64) |
 
 ### Preconditions
@@ -83,7 +84,7 @@ ASSUMPTION: The empty-cart component renders text only and does not include an i
 | Related Domain | `FR07-CARTSTATE-I04` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-004` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-002/wrong-header-name.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-002](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/65) |
 
 ### Preconditions
@@ -123,7 +124,7 @@ ASSUMPTION: The cart table header text is outdated or uses an implementation lab
 | Related Domain | `FR07-CARTSTATE-I05` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-006` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-003/wrong-total-price-label.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-003](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/66) |
 
 ### Preconditions
@@ -163,7 +164,7 @@ ASSUMPTION: The cart page uses an older subtotal label instead of the explicit F
 | Related Domain | `FR07-PRODUCT-I01`; `FR07-BR-I01` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-008` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-004/duplicate.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-004](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/67) |
 
 ### Preconditions
@@ -205,7 +206,7 @@ ASSUMPTION: The frontend cart add operation appends a new item every time instea
 | Related Domain | `FR07-QTY-I01` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-010` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-005/no-adjustment-controls.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-005](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/68) |
 
 ### Preconditions
@@ -285,7 +286,7 @@ ASSUMPTION: The remove button directly calls the cart removal function without w
 | Related Domain | `FR07-PRODUCT-I01`; `FR07-BR-I01` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-024` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-007/add-to-cart-bug.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-007](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/70) |
 
 ### Preconditions
@@ -326,7 +327,7 @@ ASSUMPTION: The backend add-cart handler appends the request body to the cart ar
 | Related Domain | `FR07-PRODUCT-I02` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-025` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-008/add-to-cart-bug.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-008](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/71) |
 
 ### Preconditions
@@ -366,7 +367,7 @@ ASSUMPTION: The add-cart API does not validate required product identifier befor
 | Related Domain | `FR07-PRODUCT-I03` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-026` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-009/add-to-cart-bug.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-009](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/72) |
 
 ### Preconditions
@@ -406,7 +407,7 @@ ASSUMPTION: The add-cart API does not validate the product ID type before accept
 | Related Domain | `FR07-PRODUCT-I04` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-027` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-010/add-to-cart-bug.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-010](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/73) |
 
 ### Preconditions
@@ -446,7 +447,7 @@ ASSUMPTION: The add-cart API does not verify that the submitted product ID exist
 | Related Domain | `FR07-PRODUCT-I05` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-028` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-011/add-to-cart-bug.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-011](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/74) |
 
 ### Preconditions
@@ -486,7 +487,7 @@ ASSUMPTION: The add-cart API does not validate required product name before acce
 | Related Domain | `FR07-PRODUCT-I05` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-029` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-012/add-to-cart-bug.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-012](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/75) |
 
 ### Preconditions
@@ -526,7 +527,7 @@ ASSUMPTION: The add-cart API does not trim or validate product name content.
 | Related Domain | `FR07-PRODUCT-I06` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-030` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-013/add-to-cart-bug.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-013](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/76) |
 
 ### Preconditions
@@ -566,7 +567,7 @@ ASSUMPTION: The add-cart API does not enforce the expected string type for produ
 | Related Domain | `FR07-PRICE-I01` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-031` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-014/add-to-cart-bug.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-014](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/77) |
 
 ### Preconditions
@@ -606,7 +607,7 @@ ASSUMPTION: The add-cart API does not validate required price before accepting c
 | Related Domain | `FR07-PRICE-I02` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-032` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-015/add-to-cart-bug.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-015](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/78) |
 
 ### Preconditions
@@ -646,7 +647,7 @@ ASSUMPTION: The add-cart API does not enforce numeric price type before acceptin
 | Related Domain | `FR07-PRICE-I03` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-033` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-016/add-to-cart-bug.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-016](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/79) |
 
 ### Preconditions
@@ -686,7 +687,7 @@ ASSUMPTION: The add-cart API does not validate price sign before accepting cart 
 | Related Domain | `FR07-QTY-I02` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-034` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-017/add-to-cart-bug.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-017](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/80) |
 
 ### Preconditions
@@ -726,7 +727,7 @@ ASSUMPTION: The add-cart API does not validate required quantity before acceptin
 | Related Domain | `FR07-QTY-I03` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-035` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-018/add-to-cart-bug.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-018](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/81) |
 
 ### Preconditions
@@ -766,7 +767,7 @@ ASSUMPTION: The add-cart API does not enforce a positive quantity rule.
 | Related Domain | `FR07-QTY-I03` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-036` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-019/add-to-cart-bug.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-019](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/82) |
 
 ### Preconditions
@@ -806,7 +807,7 @@ ASSUMPTION: The add-cart API does not enforce a positive quantity rule.
 | Related Domain | `FR07-QTY-I04` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-037` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-020/add-to-cart-bug.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-020](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/83) |
 
 ### Preconditions
@@ -846,7 +847,7 @@ ASSUMPTION: The add-cart API does not enforce integer quantity.
 | Related Domain | `FR07-QTY-I05` |
 | Related Boundary | N/A |
 | Related Test Case | `TC-FR07-DT-038` |
-| Evidence | [screenshot](../../bug_screenshots/bug-fr07-021/add-to-cart-bug.png) |
+| Evidence | N/A - screenshot not retained |
 | GitHub Issue | [BUG-FR07-021](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/84) |
 
 ### Preconditions
@@ -871,3 +872,46 @@ The API returned HTTP `200` and created a cart item with non-numeric quantity.
 ### Root Cause Hypothesis
 
 ASSUMPTION: The add-cart API does not enforce numeric quantity type before accepting cart data.
+
+---
+
+## BUG-FR07-022: Product detail page add-to-cart does not add product to cart
+
+| Field | Value |
+|---|---|
+| Bug ID | `BUG-FR07-022` |
+| Severity | Major |
+| Priority | High |
+| Environment | Windows 11 Home; Chrome `150.0.7871.46`; User Web `http://localhost:5173`; Backend `http://localhost:3000` |
+| Related Requirement | `FR07-RQ-DETAIL-ADD-CART` |
+| Related Domain | `FR07-PRODUCT-I07`; `FR07-BR-I05` |
+| Related Boundary | N/A |
+| Related Test Case | `TC-FR07-DT-041` |
+| Evidence | N/A - screenshot not retained |
+| GitHub Issue | [BUG-FR07-022](https://github.com/LeNgocBao145/HW02_AI_DomainTesting/issues/102) |
+
+### Preconditions
+
+- User web frontend is running.
+- Backend is running.
+- Product detail page `http://localhost:5173/product/1` is reachable.
+- Cart is empty or the current cart row count is known.
+
+### Steps to Reproduce
+
+1. Open `http://localhost:5173/product/1`.
+2. Click the add-to-cart action on the product detail page.
+3. Open the cart page.
+4. Observe whether product 1 appears in the cart.
+
+### Expected Result
+
+Product 1 is added to the cart and appears as a cart row with the correct product data.
+
+### Actual Result
+
+The product is not added to the cart from the product detail page. The cart page does not show the expected newly added product row.
+
+### Root Cause Hypothesis
+
+ASSUMPTION: The product detail add-to-cart handler is not dispatching the same cart update path used by the product listing or cart API flow.

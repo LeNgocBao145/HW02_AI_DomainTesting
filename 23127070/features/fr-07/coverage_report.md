@@ -19,9 +19,9 @@ Review date: 2026-07-07.
 
 | Coverage Item | Result | Notes |
 |---|---|---|
-| Generated test cases reviewed | Covered | 40 FR-07 test cases reviewed: TC-FR07-DT-001 to TC-FR07-DT-040. |
+| Generated test cases reviewed | Covered | 41 FR-07 test cases reviewed: TC-FR07-DT-001 to TC-FR07-DT-041. |
 | Valid equivalence classes | Covered | 28 of 28 valid EC/business-rule domains are referenced by at least one test case. |
-| Invalid equivalence classes | Covered | 40 of 40 invalid EC/business-rule domains are referenced by at least one test case. |
+| Invalid equivalence classes | Covered | 42 of 42 invalid EC/business-rule domains are referenced by at least one test case. |
 | Applicable boundary values | Covered / N/A | No approved ordered lower and upper boundary exists in `bva_analysis.md`; all BVA values are N/A. |
 | Empty input/state cases | Covered | Empty cart state, missing payload fields, and missing authorization cases are covered. |
 | Null cases | Covered with missing/null payload classes | Product name, price, and quantity missing/null domains are covered in API cases. |
@@ -30,7 +30,7 @@ Review date: 2026-07-07.
 | Invalid data types | Covered | Unexpected product ID, name, price, quantity, and token values are covered. |
 | Duplicate test cases | Covered | No duplicate test IDs were found. |
 | Missing scenarios | Covered for approved scope | Approved cart display, add, merge, remove, continue-shopping, total label, API auth, and API payload scenarios are covered. |
-| Bug traceability | Covered | 21 failed cases are linked to `BUG-FR07-001` through `BUG-FR07-021`. |
+| Bug traceability | Covered | 22 failed cases are linked to `BUG-FR07-001` through `BUG-FR07-022`. |
 
 ### Domain Coverage Totals
 
@@ -44,7 +44,7 @@ Review date: 2026-07-07.
 | Continue-shopping action | 3/3 | 4/4 | Covered |
 | Auth token | 1/1 | 3/3 | Covered |
 | Cross-input business rules | 4/4 | 4/4 | Covered |
-| Total | 28/28 | 40/40 | Covered |
+| Total | 30/30 | 42/42 | Covered |
 
 ### Specific Checklist Coverage
 
@@ -55,6 +55,7 @@ Review date: 2026-07-07.
 | Required cart columns | Covered | TC-FR07-DT-004 |
 | Total label | Covered | TC-FR07-DT-006 |
 | Same-product add behavior | Covered | TC-FR07-DT-008, TC-FR07-DT-024 |
+| Product detail add-to-cart | Covered | TC-FR07-DT-041 |
 | Different-product add behavior | Covered | TC-FR07-DT-009 |
 | Quantity controls | Covered | TC-FR07-DT-010 to TC-FR07-DT-013 |
 | Remove confirmation | Covered | TC-FR07-DT-014 to TC-FR07-DT-018 |
@@ -106,18 +107,18 @@ Add the following only if robustness testing beyond the approved FR-07 equivalen
 
 | Proposed Test ID | Purpose | Test Data | Expected Result | Traceability |
 |---|---|---|---|---|
-| TC-FR07-DT-041 | Verify API safely handles extremely long product name. | `POST /api/cart` with `name` length 4096 characters and otherwise valid fields. | ASSUMPTION: Request is rejected or safely handled without creating unusable cart display. | New robustness domain: extremely long product name. |
-| TC-FR07-DT-042 | Verify API safely handles extremely large price. | `POST /api/cart` with very large numeric `price` and otherwise valid fields. | ASSUMPTION: Request is rejected or safely handled without overflow/invalid total. | New robustness domain: extremely large price. |
-| TC-FR07-DT-043 | Verify API safely handles extremely large quantity. | `POST /api/cart` with very large numeric `quantity` and otherwise valid fields. | ASSUMPTION: Request is rejected or safely handled without overflow/invalid total. | New robustness domain: extremely large quantity. |
-| TC-FR07-DT-044 | Split explicit null product ID from omitted product ID. | Payload includes `"id": null` with otherwise valid fields. | ASSUMPTION: Request is rejected or does not create a valid cart item. | Refinement of `FR07-PRODUCT-I02`. |
-| TC-FR07-DT-045 | Split explicit null product name from omitted product name. | Payload includes `"name": null` with otherwise valid fields. | ASSUMPTION: Request is rejected or does not create a displayable cart item. | Refinement of `FR07-PRODUCT-I05`. |
-| TC-FR07-DT-046 | Split explicit null price from omitted price. | Payload includes `"price": null` with otherwise valid fields. | ASSUMPTION: Request is rejected or does not create a valid cart item. | Refinement of `FR07-PRICE-I01`. |
-| TC-FR07-DT-047 | Split explicit null quantity from omitted quantity. | Payload includes `"quantity": null` with otherwise valid fields. | ASSUMPTION: Request is rejected or does not create a valid cart item. | Refinement of `FR07-QTY-I02`. |
+| TC-FR07-DT-042 | Verify API safely handles extremely long product name. | `POST /api/cart` with `name` length 4096 characters and otherwise valid fields. | ASSUMPTION: Request is rejected or safely handled without creating unusable cart display. | New robustness domain: extremely long product name. |
+| TC-FR07-DT-043 | Verify API safely handles extremely large price. | `POST /api/cart` with very large numeric `price` and otherwise valid fields. | ASSUMPTION: Request is rejected or safely handled without overflow/invalid total. | New robustness domain: extremely large price. |
+| TC-FR07-DT-044 | Verify API safely handles extremely large quantity. | `POST /api/cart` with very large numeric `quantity` and otherwise valid fields. | ASSUMPTION: Request is rejected or safely handled without overflow/invalid total. | New robustness domain: extremely large quantity. |
+| TC-FR07-DT-045 | Split explicit null product ID from omitted product ID. | Payload includes `"id": null` with otherwise valid fields. | ASSUMPTION: Request is rejected or does not create a valid cart item. | Refinement of `FR07-PRODUCT-I02`. |
+| TC-FR07-DT-046 | Split explicit null product name from omitted product name. | Payload includes `"name": null` with otherwise valid fields. | ASSUMPTION: Request is rejected or does not create a displayable cart item. | Refinement of `FR07-PRODUCT-I05`. |
+| TC-FR07-DT-047 | Split explicit null price from omitted price. | Payload includes `"price": null` with otherwise valid fields. | ASSUMPTION: Request is rejected or does not create a valid cart item. | Refinement of `FR07-PRICE-I01`. |
+| TC-FR07-DT-048 | Split explicit null quantity from omitted quantity. | Payload includes `"quantity": null` with otherwise valid fields. | ASSUMPTION: Request is rejected or does not create a valid cart item. | Refinement of `FR07-QTY-I02`. |
 
 ## Review Notes
 
 - Test design coverage is complete for the approved domains.
-- Execution found 21 failures and 7 blocked cases.
+- Execution found 22 failures and 7 blocked cases.
 - Blocked cases are caused by missing required controls/dialogs, not by missing test design.
 - All failed cases are linked to bug IDs in `bugs.md`.
 - BVA remains N/A until approved FR-07 boundaries are added.

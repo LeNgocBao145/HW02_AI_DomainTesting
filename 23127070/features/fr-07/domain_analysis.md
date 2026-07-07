@@ -59,6 +59,7 @@ No boundary values and no test cases are generated in this document.
 | FR07-PRODUCT-V02 | Existing product different from current cart products is added and creates a new distinct product row. Trace: `FR07-RQ-CART-LIST`. |
 | FR07-PRODUCT-V03 | Existing product already in the cart is added again and increases the existing row quantity. Trace: `FR07-RQ-MERGE-SAME-PRODUCT`. |
 | FR07-PRODUCT-V04 | Product display data includes name and unit price for the cart row. Trace: `FR07-RQ-CART-LIST`; `FR07-RQ-API-ADD-CART`. |
+| FR07-PRODUCT-V05 | Existing product is added from the product detail page and appears in the cart. Trace: `FR07-RQ-DETAIL-ADD-CART`. |
 
 ### Invalid Domains
 
@@ -70,10 +71,12 @@ No boundary values and no test cases are generated in this document.
 | FR07-PRODUCT-I04 | Product identifier does not reference a valid product. Trace: `FR07-RQ-API-ADD-CART`; ASSUMPTION because product existence validation is not explicitly specified. |
 | FR07-PRODUCT-I05 | Product name is missing, null, empty, or whitespace-only in an API add-cart request. Trace: `FR07-RQ-API-ADD-CART`; ASSUMPTION because the cart row needs a displayable product name. |
 | FR07-PRODUCT-I06 | Product name has an unexpected non-string type. Trace: `FR07-RQ-API-ADD-CART`; ASSUMPTION because product name is display text. |
+| FR07-PRODUCT-I07 | Product detail add-to-cart action does not add the selected product to the cart. Trace: `FR07-RQ-DETAIL-ADD-CART`. |
 
 ### Rationale
 
 - FR-07 explicitly states that adding the same product must increase quantity and not create a new row.
+- Product detail add-to-cart is included because FR-07 owns cart entry behavior when a selected product is added.
 - Distinct products and repeated products are separate valid domains because they have different expected cart-row behavior.
 - API payload domains are included because the approved spec references `POST /api/cart` with product fields.
 - Missing, null, empty, whitespace, and unexpected-type values are robustness domains for non-UI submissions.
@@ -230,10 +233,12 @@ No boundary values and no test cases are generated in this document.
 | FR07-BR-V02 | Cart total equals the sum of all row totals. ASSUMPTION from cart total display requirements. |
 | FR07-BR-V03 | Adding an existing cart product updates quantity on the existing row, not row count. Trace: `FR07-RQ-MERGE-SAME-PRODUCT`. |
 | FR07-BR-V04 | Confirmed remove updates row count and total consistently. Trace: `FR07-RQ-REMOVE-CONFIRM`. |
+| FR07-BR-V05 | Product detail add-to-cart creates a cart row for the selected product. Trace: `FR07-RQ-DETAIL-ADD-CART`; `FR07-RQ-CART-LIST`. |
 | FR07-BR-I01 | Same product creates duplicate rows. Trace: `FR07-RQ-MERGE-SAME-PRODUCT`. |
 | FR07-BR-I02 | Row total or cart total is inconsistent with item price and quantity. Trace: `FR07-ASM-TOTAL-CALCULATION`. |
 | FR07-BR-I03 | Remove confirmation is bypassed. Trace: `FR07-RQ-REMOVE-CONFIRM`. |
 | FR07-BR-I04 | Cart API accepts invalid or unauthenticated cart request as valid. Trace: `FR07-RQ-API-GET-CART`; `FR07-RQ-API-ADD-CART`. |
+| FR07-BR-I05 | Product detail add-to-cart leaves the cart unchanged. Trace: `FR07-RQ-DETAIL-ADD-CART`. |
 
 ## Domain Coverage Notes
 

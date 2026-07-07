@@ -91,7 +91,7 @@ Prepared on: 2026-07-07.
 | Reviewed FR-07 feature spec | Verified | `features/fr-07/spec.md` created from SUT README, API spec, and UI screenshots. |
 | Reviewed FR-07 domain analysis | Verified | `features/fr-07/domain_analysis.md` exists and covers cart/UI/API domains. |
 | Reviewed FR-07 BVA analysis | Verified | `features/fr-07/bva_analysis.md` exists and marks BVA as N/A due to no approved boundaries. |
-| Reviewed FR-07 test cases | Verified | `features/fr-07/test_cases.md` contains 40 designed test cases with `Not Run` execution fields. |
+| Reviewed FR-07 test cases | Verified | `features/fr-07/test_cases.md` contains 41 designed test cases with `Not Run` execution fields. |
 | Dependencies are installed | Partial | Active services imply dependencies exist for the running instance, but local clone `node_modules` folders are missing. |
 | Build succeeds | Not verified | Build was not run to avoid modifying the SUT folder outside `23127070`. |
 | Application starts correctly | Verified for running instance | Backend and user frontend are reachable. |

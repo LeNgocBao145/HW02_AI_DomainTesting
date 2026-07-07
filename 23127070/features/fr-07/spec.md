@@ -22,6 +22,7 @@ Included:
 - Displaying a cart with product rows.
 - Product row columns required by FR-07.
 - Cart item quantity display and quantity adjustment controls.
+- Adding a product from the product detail page into the cart.
 - Adding the same product to the cart.
 - Removing a product from the cart.
 - Remove confirmation before deletion.
@@ -44,6 +45,7 @@ Excluded:
 | FR07-RQ-CART-LIST | Cart with items displays product rows with columns `Sản phẩm`, `Đơn giá`, `Số lượng`, `Thành tiền`, and `Thao tác`. |
 | FR07-RQ-QUANTITY-ADJUST | The `Số lượng` column provides `+` and `-` controls to adjust quantity. |
 | FR07-RQ-MERGE-SAME-PRODUCT | Adding the same product to the cart increases the existing row quantity instead of creating a new row. |
+| FR07-RQ-DETAIL-ADD-CART | Adding a product from its product detail page adds that selected product to the cart. |
 | FR07-RQ-REMOVE-CONFIRM | Removing a product requires a confirmation dialog before deletion. |
 | FR07-RQ-CONTINUE-SHOPPING | Cart provides a `Tiếp tục mua sắm` action that returns the user to the home page. |
 | FR07-RQ-TOTAL-LABEL | Cart total displays the exact label `Tổng cộng`, not `Tổng tạm tính`. |
@@ -78,6 +80,14 @@ Excluded:
 11. If the user confirms, the system removes the item and updates totals.
 12. If the user cancels, the system keeps the item unchanged.
 
+### Product Detail Add To Cart
+
+1. User opens a product detail page such as `/product/1`.
+2. User selects the add-to-cart action.
+3. System adds the selected product to the cart.
+4. User opens the cart page.
+5. System displays the newly added product row.
+
 ### API Cart Workflow
 
 1. Authenticated client sends `GET /api/cart` with `Authorization: Bearer <token>`.
@@ -103,6 +113,7 @@ Excluded:
 |---|---|---|---|
 | Open cart page | User | `ui-empty-cart.png`, `ui-filled-cart.png` | Included |
 | Add product to cart | User/system | `README.md`, `api_specification.md` | Included |
+| Add product to cart from product detail page | User | `README.md`; product detail page route observed in SUT | Included |
 | Add same product again | User/system | `README.md` | Included |
 | Increase quantity with `+` | User | `README.md` | Included |
 | Decrease quantity with `-` | User | `README.md` | Included |
@@ -123,6 +134,7 @@ Excluded:
 | Required cart columns are displayed: `Sản phẩm`, `Đơn giá`, `Số lượng`, `Thành tiền`, `Thao tác`. | `README.md` |
 | Cart item quantity can be adjusted by `+` and `-` controls. | `README.md` |
 | Same product appears as one row with increased quantity. | `README.md` |
+| Product added from the product detail page appears in the cart. | `README.md`; observed product detail add-cart workflow |
 | Remove confirmation dialog appears before deleting item. | `README.md` |
 | Confirmed removal updates cart rows and total. | `README.md` |
 | Canceled removal keeps cart rows and total unchanged. | `README.md` |
@@ -137,6 +149,7 @@ Explicit validation rules:
 - Cart with items must show the required columns.
 - Quantity must provide `+` and `-` adjustment controls.
 - Adding the same product must increase quantity and must not create a duplicate row.
+- Adding a product from the product detail page must add the selected product to the cart.
 - Removing a product requires confirmation before deletion.
 - Continue-shopping action must return to the home page.
 - Total label must be exactly `Tổng cộng`.
@@ -158,6 +171,7 @@ ASSUMPTION:
 - Display cart item list with columns `Sản phẩm`, `Đơn giá`, `Số lượng`, `Thành tiền`, and `Thao tác`.
 - Provide `+` and `-` quantity controls.
 - Add same product by increasing quantity instead of adding a new row.
+- Add product from the product detail page into the cart.
 - Show confirmation dialog before removing a product.
 - Provide `Tiếp tục mua sắm` action to return to the home page.
 - Display total label exactly as `Tổng cộng`.

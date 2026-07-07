@@ -92,6 +92,7 @@ Template note: the repository provides `skills/templates/Test Cases Template.xls
 | TC-FR07-DT-038 | FR-07 | Domain | Verify API rejects add-cart payload with unexpected quantity type. | Backend is running. `<valid_token>` exists. | Payload quantity: `"abc"`, boolean, array, or object<br>Domains: `FR07-QTY-I05`<br>Boundary: N/A | 1. Send `POST /api/cart` with unexpected `quantity` type and otherwise valid fields.<br>2. Send `GET /api/cart`.<br>3. Observe whether a valid cart item was created. | ASSUMPTION: Request is rejected or does not create a valid cart item. | Not Run | Not Run | N/A |
 | TC-FR07-DT-039 | FR-07 | Domain | Verify add-cart API rejects missing authorization. | Backend is running. | Header: omitted<br>Payload: valid cart item<br>Domains: `FR07-AUTH-I01`, `FR07-BR-I04`<br>Requirement: `FR07-RQ-API-ADD-CART`<br>Boundary: N/A | 1. Send `POST /api/cart` with valid payload and no authorization header.<br>2. Observe response. | Request is rejected. Cart item is not added as an authenticated user's cart item. | Not Run | Not Run | N/A |
 | TC-FR07-DT-040 | FR-07 | Domain | Verify add-cart API rejects invalid authorization token. | Backend is running. | Header: `Authorization: Bearer <invalid_token>`<br>Payload: valid cart item<br>Domains: `FR07-AUTH-I02`, `FR07-BR-I04`<br>Requirement: `FR07-RQ-API-ADD-CART`<br>Boundary: N/A | 1. Send `POST /api/cart` with valid payload and invalid token.<br>2. Observe response. | Request is rejected. Cart item is not added as an authenticated user's cart item. | Not Run | Not Run | N/A |
+| TC-FR07-DT-041 | FR-07 | Domain | Verify add-to-cart from product detail page adds the selected product to cart. | User web is running. Product detail page `/product/1` is reachable. Cart is empty or current row count is known. | Product detail URL: `http://localhost:5173/product/1`<br>Domains: `FR07-PRODUCT-V05`, `FR07-PRODUCT-I07`, `FR07-BR-V05`, `FR07-BR-I05`<br>Requirement: `FR07-RQ-DETAIL-ADD-CART`<br>Boundary: N/A | 1. Open `http://localhost:5173/product/1`.<br>2. Click the add-to-cart action on the product detail page.<br>3. Open the cart page.<br>4. Observe whether product 1 was added. | Product 1 appears in the cart as a newly added row with correct product data. | Not Run | Not Run | N/A |
 
 ## Coverage Matrix
 
@@ -106,6 +107,7 @@ Template note: the repository provides `skills/templates/Test Cases Template.xls
 | `FR07-RQ-EMPTY-CART` | TC-FR07-DT-001, TC-FR07-DT-002, TC-FR07-DT-018 |
 | `FR07-RQ-API-GET-CART` | TC-FR07-DT-019 to TC-FR07-DT-022 |
 | `FR07-RQ-API-ADD-CART` | TC-FR07-DT-023 to TC-FR07-DT-040 |
+| `FR07-RQ-DETAIL-ADD-CART` | TC-FR07-DT-041 |
 | `FR07-CARTSTATE-V01` | TC-FR07-DT-001, TC-FR07-DT-002, TC-FR07-DT-018 |
 | `FR07-CARTSTATE-V02` | TC-FR07-DT-004 |
 | `FR07-CARTSTATE-V03` | TC-FR07-DT-009 |
@@ -119,6 +121,7 @@ Template note: the repository provides `skills/templates/Test Cases Template.xls
 | `FR07-PRODUCT-V01`, `FR07-PRODUCT-V04` | TC-FR07-DT-005, TC-FR07-DT-023 |
 | `FR07-PRODUCT-V02` | TC-FR07-DT-009 |
 | `FR07-PRODUCT-V03`, `FR07-PRODUCT-I01` | TC-FR07-DT-008, TC-FR07-DT-024 |
+| `FR07-PRODUCT-V05`, `FR07-PRODUCT-I07` | TC-FR07-DT-041 |
 | `FR07-PRODUCT-I02` | TC-FR07-DT-025 |
 | `FR07-PRODUCT-I03` | TC-FR07-DT-026 |
 | `FR07-PRODUCT-I04` | TC-FR07-DT-027 |
@@ -156,6 +159,7 @@ Template note: the repository provides `skills/templates/Test Cases Template.xls
 | `FR07-BR-V04`, `FR07-BR-I03` | TC-FR07-DT-014, TC-FR07-DT-016 |
 | `FR07-BR-I02` | TC-FR07-DT-005 |
 | `FR07-BR-I04` | TC-FR07-DT-020 to TC-FR07-DT-022, TC-FR07-DT-039, TC-FR07-DT-040 |
+| `FR07-BR-V05`, `FR07-BR-I05` | TC-FR07-DT-041 |
 | BVA ordered boundaries | N/A. No approved FR-07 ordered minimum and maximum boundary exists. |
 
 ## Design Notes
