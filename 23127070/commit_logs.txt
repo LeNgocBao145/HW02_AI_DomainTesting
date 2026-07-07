@@ -3,37 +3,37 @@ HW02 Git Commit Log
 
 Generated on: 2026-07-08
 Repository branch: 23127070
-Command used: git log --graph --all --stat -- 23127070
-Scope filter: only commits that touched 23127070/ are included.
-
-Required Commit Coverage
-------------------------
-[x] FR-02 - identify input and output variables
-[x] FR-02 - identify equivalence classes
-[x] FR-02 - select representative domain test cases
-[x] FR-02 - add boundary value analysis
-[x] FR-02 - record execution results and AI gap analysis
-
-[x] FR-07 - identify input and output variables
-[x] FR-07 - identify equivalence classes
-[x] FR-07 - select representative domain test cases
-[x] FR-07 - add boundary value analysis
-[x] FR-07 - record execution results and AI gap analysis
-
-[x] FR-14 - identify input and output variables
-[x] FR-14 - identify equivalence classes
-[x] FR-14 - select representative domain test cases
-[x] FR-14 - add boundary value analysis
-[x] FR-14 - record execution results and AI gap analysis
-
-[x] FR-21 Mobile - identify input and output variables
-[x] FR-21 Mobile - identify equivalence classes
-[x] FR-21 Mobile - select representative domain test cases
-[x] FR-21 Mobile - add boundary value analysis
-[x] FR-21 Mobile - record execution results and AI gap analysis
+Command used: git log --graph --all --stat --author="KoinGame" -- 23127070
+Scope filter: only commits authored by KoinGame that touched 23127070/ are included.
 
 Actual Commit Log
 -----------------
+
+* commit 0f85d23023313abcb5ec1bc4f550016aa14ddd68
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Wed Jul 8 00:38:56 2026 +0700
+| 
+|     docs: remove obsolete bug spreadsheet references
+| 
+|  23127070/appendix/AI_audit_report.md              |   6 +++---
+|  23127070/bug_report.xlsx                          | Bin 13935 -> 0 bytes
+|  23127070/skills/bug/SKILL.md                      |  12 ++++++------
+|  23127070/skills/documentation/readme/SKILL.md     |   5 ++---
+|  23127070/skills/markdown/checklist/SKILL.md       |   2 +-
+|  23127070/skills/project/conventions/SKILL.md      |   3 +--
+|  23127070/skills/project/folder-structure/SKILL.md |   1 -
+|  23127070/skills/project/naming/SKILL.md           |   1 -
+|  8 files changed, 13 insertions(+), 17 deletions(-)
+| 
+* commit c4030fe05d1423126ed433f023e57b2268fefa39
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Wed Jul 8 00:10:21 2026 +0700
+| 
+|     docs: update commit log for 23127070
+| 
+|  23127070/commit_logs.txt | 568 +++++++++++++++++++++++++++++++++++++++++++--
+|  1 file changed, 544 insertions(+), 24 deletions(-)
+| 
 * commit a815c12b9f2975e3f0ef919d1120c4a76aa48bf8
 | Author: KoinGame <obezet12@gmail.com>
 | Date:   Wed Jul 8 00:10:04 2026 +0700
@@ -529,28 +529,19 @@ Actual Commit Log
 |  20 files changed, 5147 insertions(+)
 | 
 * commit 926bd6d8bfa0616934fcdf87b25d94ea89c79206
-| Author: KoinGame <obezet12@gmail.com>
-| Date:   Mon Jul 6 21:08:06 2026 +0700
-| 
-|     chores: define project skeleton structure
-| 
-|  23127070/{text.txt => README.md}                      |   0
-|  23127070/appendix/AI_audit_report.md                  |   0
-|  23127070/appendix/AI_critique.md                      |   0
-|  23127070/bug_report.md                                |   0
-|  23127070/bug_report.xlsx                              |   0
-|  23127070/commit_logs.txt                              |   0
-|  23127070/prompt_logs.md                               |   0
-|  23127070/report.md                                    |   0
-|  23127070/skills/templates/Test Cases Template.xls     | Bin 0 -> 20480 bytes
-|  .../skills/templates/Test report_Template_En.xlsx     | Bin 0 -> 13503 bytes
-|  10 files changed, 0 insertions(+), 0 deletions(-)
-| 
-* commit b3323ceb3d84cfa5ae735e21f4a2c208fe3b26ee
-  Author: LeNgocBao145 <23127155@student.hcmus.edu.vn>
-  Date:   Fri Jun 19 20:41:58 2026 +0700
+  Author: KoinGame <obezet12@gmail.com>
+  Date:   Mon Jul 6 21:08:06 2026 +0700
   
-      feat: add folder workspace for teamates
+      chores: define project skeleton structure
   
-   23127070/text.txt | 0
-   1 file changed, 0 insertions(+), 0 deletions(-)
+   23127070/{text.txt => README.md}                      |   0
+   23127070/appendix/AI_audit_report.md                  |   0
+   23127070/appendix/AI_critique.md                      |   0
+   23127070/bug_report.md                                |   0
+   23127070/bug_report.xlsx                              |   0
+   23127070/commit_logs.txt                              |   0
+   23127070/prompt_logs.md                               |   0
+   23127070/report.md                                    |   0
+   23127070/skills/templates/Test Cases Template.xls     | Bin 0 -> 20480 bytes
+   .../skills/templates/Test report_Template_En.xlsx     | Bin 0 -> 13503 bytes
+   10 files changed, 0 insertions(+), 0 deletions(-)
