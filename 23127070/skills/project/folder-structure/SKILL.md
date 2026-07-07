@@ -140,7 +140,6 @@ Reasonable default structure:
 |-- report.md
 |-- report.pdf
 |-- bug_report.md
-|-- bug_report.xlsx
 |-- commit_logs.txt
 |-- prompt_logs.md
 |-- appendix/

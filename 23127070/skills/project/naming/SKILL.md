@@ -152,7 +152,6 @@ Recommended:
 - `README.md`
 - `report.md`
 - `bug_report.md`
-- `bug_report.xlsx`
 - `commit_logs.txt`
 - `prompt_logs.md`
 - `report.pdf`

@@ -99,7 +99,7 @@ Produce a concise `README.md` containing:
 
 2. Inspect project artifacts.
    - Check `report.md`.
-   - Check `bug_report.md` and `bug_report.xlsx`.
+   - Check `bug_report.md` and GitHub Issue references.
    - Check `appendix/AI_audit_report.md`.
    - Check `appendix/AI_critique.md`.
    - Check `commit_logs.txt`.
@@ -155,7 +155,7 @@ Produce a concise `README.md` containing:
 - Do not claim a PDF exists unless the file exists.
 - Do not claim demo videos exist unless links are provided.
 - Keep selected features visible near the top.
-- Keep counts consistent with `report.md` and `bug_report.xlsx`.
+- Keep counts consistent with `report.md` and `bug_report.md`.
 - Keep bug counts consistent with GitHub Issues and screenshots.
 - Mention missing required artifacts explicitly.
 - Avoid generic software installation sections unless required by the SUT deliverable.
@@ -261,7 +261,6 @@ Use only sections that have real content.
 |---|---|
 | Main report | [report.md](report.md) |
 | Bug report | [bug_report.md](bug_report.md) |
-| Bug spreadsheet | [bug_report.xlsx](bug_report.xlsx) |
 | AI audit report | [appendix/AI_audit_report.md](appendix/AI_audit_report.md) |
 | AI critique | [appendix/AI_critique.md](appendix/AI_critique.md) |
 | Git commit log | [commit_logs.txt](commit_logs.txt) |

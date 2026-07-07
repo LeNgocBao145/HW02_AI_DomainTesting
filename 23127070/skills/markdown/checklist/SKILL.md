@@ -171,7 +171,7 @@ Recommended wording:
 
 - [ ] Complete `report.md`.
 - [ ] Document bug evidence status.
-- [ ] Fill `bug_report.xlsx`.
+- [ ] Verify `bug_report.md` and GitHub Issue links.
 - [ ] Review all relative links.
 - [ ] Confirm no placeholder text remains.
 ```

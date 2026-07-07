@@ -13,7 +13,7 @@ Every discovered bug must be documented in the Markdown bug report and reported 
 Load this skill when the task involves:
 
 - Writing `bug_report.md`.
-- Updating `bug_report.xlsx`.
+- Keeping `bug_report.md` and GitHub Issue references synchronized.
 - Converting failed test cases into bugs.
 - Linking bug screenshots.
 - Preparing GitHub Issue evidence.
@@ -108,7 +108,7 @@ Produce bug records containing:
 
 2. Assign a stable ID.
    - Use `BUG-001`, `BUG-002`, and so on.
-   - Keep the same ID in Markdown, spreadsheet, screenshots, and GitHub Issues.
+   - Keep the same ID in Markdown, screenshots, and GitHub Issues.
 
 3. Trace the bug to testing work.
    - Record feature ID.
@@ -132,8 +132,8 @@ Produce bug records containing:
    - Attach evidence only when the user explicitly keeps it.
    - Link the issue from the bug report when available.
 
-7. Update spreadsheet if used.
-   - Keep `bug_report.xlsx` consistent with `bug_report.md`.
+7. Update any optional tabular bug artifact if used.
+   - Keep it consistent with `bug_report.md`.
    - Use the same bug IDs, severity, priority, and status.
 
 8. Update summaries.
@@ -192,7 +192,7 @@ Recommended Markdown fields:
 - Reporting a bug without a failed test case or requirement link.
 - Omitting GitHub Issue evidence.
 - Forgetting to attach screenshots to GitHub Issues.
-- Using different IDs in Markdown and spreadsheet files.
+- Using different IDs across Markdown, evidence, and GitHub Issues.
 - Combining multiple defects in one bug.
 - Omitting exact input data.
 - Omitting expected result.
@@ -220,7 +220,7 @@ Recommended Markdown fields:
 - [ ] Bug screenshot is linked.
 - [ ] GitHub Issue is created or explicitly pending.
 - [ ] GitHub Issue screenshot is linked when available.
-- [ ] Markdown and spreadsheet records match.
+- [ ] Markdown and GitHub Issue records match.
 
 ---
 

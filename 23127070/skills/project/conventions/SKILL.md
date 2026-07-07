@@ -195,7 +195,7 @@ Use:
 
 - `report.md` for the main report.
 - `bug_report.md` for Markdown bug details.
-- `bug_report.xlsx` for spreadsheet bug tracking.
+- GitHub Issue links for external bug tracking.
 - Evidence status such as `N/A - screenshot not retained`.
 
 Avoid:
@@ -231,7 +231,6 @@ README.md
 report.md
 report.pdf
 bug_report.md
-bug_report.xlsx
 commit_logs.txt
 appendix/AI_audit_report.md
 appendix/AI_audit_report.pdf
