@@ -1,230 +1,127 @@
-# FR22 - Form Requirements - Test Cases
+# FR22 - Mobile Form Requirements - Test Cases
 
 ## 1. Test Environment
 
 | Item | Value |
 | --- | --- |
 | Feature | FR22 - Form Requirements |
-| Backend URL | `http://localhost:3000` |
-| Frontend Web URL | `http://localhost:5173` |
-| Web Admin URL | `http://localhost:5174` |
-| Mobile | Expo / LAN URL from setup |
-| API under test | `POST /api/register`, `POST /api/login`, `POST /api/forgot-password`, `POST /api/reset-password`, `PUT /api/users/me`, admin create APIs |
+| Scope | Mobile app only |
+| Mobile app | `eshop-sut/frontend-mobile` |
+| Backend URL | `http://localhost:3000` or LAN backend IP in `API_URL` |
+| Source under test | `frontend-mobile/App.js` |
 | Test account | `test@eshop.com` / `Test1234!` |
-| Admin account | `admin@eshop.com` / `Admin123!` |
-| Browser/device | TBD |
+| Device/emulator | TBD |
 | Test date | TBD |
 
 ## 2. Execution Strategy
 
-FR22 is mainly a frontend/form requirement, but backend tests are included to detect bypass bugs.
+FR22 is tested only on the React Native mobile app.
 
-- **Frontend/UI tests (`FR22-FE-*`)**: inspect visible labels, required markers, email/password input behavior, error placement, and step indicators.
-- **Backend/API tests (`FR22-BE-*`)**: send invalid or missing data directly to APIs to confirm the server does not rely only on UI form controls.
-- **Mobile tests (`FR22-MOB-*`)**: check React Native equivalents for email/password fields and step indicators.
+- **Mobile UI tests (`FR22-MOB-*`)**: inspect labels, required markers, email keyboard behavior, password masking, error placement, and Step Indicator.
+- **Source/static checks**: inspect `frontend-mobile/App.js` for React Native props such as `keyboardType`, `autoCapitalize`, and `secureTextEntry`.
+- **Backend/API calls**: not a required FR22 test group in this mobile-only scope. They can be mentioned only when they explain a mobile UI result.
 
-## 3. Frontend Web Test Cases
-
-| TC ID | Purpose | Preconditions | Test data | Steps | Expected result | Actual result | Status | Evidence | Bug ID |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FR22-FE-001 | Login email field uses email type | Frontend Web running | Login page | 1. Open `/login`. 2. Inspect email input. | Email field uses `type="email"` and browser blocks invalid email format. | TBD | Not run | TBD | TBD |
-| FR22-FE-002 | Login password field is masked | Frontend Web running | Login page | 1. Open `/login`. 2. Type password. 3. Inspect input type/visual masking. | Password field uses `type="password"` and input is not visible as plaintext. | TBD | Not run | TBD | TBD |
-| FR22-FE-003 | Login required fields show `*` | Frontend Web running | Login page | 1. Open `/login`. 2. Check Email and Password labels. | Required fields show `*` beside labels. | TBD | Not run | TBD | TBD |
-| FR22-FE-004 | Login error appears above submit button | Frontend Web running | Wrong credentials | 1. Enter invalid credentials. 2. Submit. | Error message appears above the submit button. | TBD | Not run | TBD | TBD |
-| FR22-FE-005 | Register name/email/password required markers | Frontend Web running | Register page | 1. Open `/register`. 2. Check required labels. | Name, Email, Password labels show `*`. | TBD | Not run | TBD | TBD |
-| FR22-FE-006 | Register email field uses email type | Frontend Web running | `abc` | 1. Open `/register`. 2. Type invalid email. 3. Submit. | Email field uses `type="email"` and invalid format is blocked before API call. | TBD | Not run | TBD | TBD |
-| FR22-FE-007 | Register password field is masked | Frontend Web running | `Password123!` | 1. Open `/register`. 2. Type password. | Password field uses `type="password"`. | TBD | Not run | TBD | TBD |
-| FR22-FE-008 | Register error appears above submit button | Frontend Web running | Weak password or duplicate email | 1. Submit invalid register form. | Error appears above submit button. | TBD | Not run | TBD | TBD |
-| FR22-FE-009 | Register confirm password field exists if required by FR01 | Frontend Web running | Password mismatch | 1. Open `/register`. 2. Look for confirm password field. | Registration form has confirm password field and rejects mismatch. | TBD | Not run | TBD | TBD |
-| FR22-FE-010 | Forgot password step 1 has Step Indicator | Frontend Web running | Forgot password page | 1. Open `/forgot-password`. | UI shows clear indicator such as `Buoc 1 / 2`. | TBD | Not run | TBD | TBD |
-| FR22-FE-011 | Forgot password email field uses email type | Frontend Web running | `abc` | 1. Open `/forgot-password`. 2. Type invalid email. 3. Submit step 1. | Email field uses `type="email"` and invalid email is blocked. | TBD | Not run | TBD | TBD |
-| FR22-FE-012 | Forgot password step 1 required marker | Frontend Web running | Forgot password page | 1. Check email label. | Required email label shows `*`. | TBD | Not run | TBD | TBD |
-| FR22-FE-013 | Forgot password step 2 has Step Indicator | Valid email exists; OTP requested | `test@eshop.com` | 1. Request OTP. 2. Observe step 2. | UI shows clear indicator such as `Buoc 2 / 2`. | TBD | Not run | TBD | TBD |
-| FR22-FE-014 | Forgot password step 2 password is masked | Forgot password step 2 visible | New password | 1. Type new password. | New password field uses `type="password"`. | TBD | Not run | TBD | TBD |
-| FR22-FE-015 | Forgot password step 2 required markers | Forgot password step 2 visible | OTP and new password labels | 1. Check OTP and password labels. | Required OTP/password labels show `*`. | TBD | Not run | TBD | TBD |
-| FR22-FE-016 | Forgot password error appears above submit button | Forgot password step 2 visible | Wrong OTP | 1. Submit wrong OTP. | Error appears above submit button, not alert-only or below submit. | TBD | Not run | TBD | TBD |
-| FR22-FE-017 | Profile required name marker | User logged in | Profile page | 1. Open `/profile`. 2. Check `Ho Ten` label. | Required name field shows `*`. | TBD | Not run | TBD | TBD |
-| FR22-FE-018 | Profile disabled email input behavior | User logged in | Profile page | 1. Inspect disabled email field. | Email field is not editable; if treated as email field, uses email input semantics or is clearly read-only display. | TBD | Not run | TBD | TBD |
-| FR22-FE-019 | Profile validation error placement | User logged in | Invalid phone | 1. Enter invalid phone. 2. Submit profile. | Validation error appears above submit button, not only as alert. | TBD | Not run | TBD | TBD |
-| FR22-FE-020 | Checkout coupon error placement | User logged in with cart | Expired/nonexistent coupon | 1. Open checkout. 2. Enter invalid coupon. 3. Apply. | Coupon error appears above the relevant submit/apply button. | TBD | Not run | TBD | TBD |
-| FR22-FE-021 | Product quantity required/min boundary marker | Product detail page open | Quantity field | 1. Open product detail. 2. Inspect quantity label/input. | Quantity input clearly indicates required/minimum behavior; invalid empty/0 values are blocked or corrected. | TBD | Not run | TBD | TBD |
-
-## 4. Web Admin Test Cases
+## 3. Mobile Test Cases
 
 | TC ID | Purpose | Preconditions | Test data | Steps | Expected result | Actual result | Status | Evidence | Bug ID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FR22-FE-022 | Admin login email field uses email type | Web Admin running | Admin login page | 1. Open `http://localhost:5174`. 2. Inspect Email input. | Email field uses `type="email"`. | TBD | Not run | TBD | TBD |
-| FR22-FE-023 | Admin login password is masked | Web Admin running | Admin login page | 1. Type password. | Password field uses `type="password"`. | TBD | Not run | TBD | TBD |
-| FR22-FE-024 | Admin login required markers | Web Admin running | Admin login page | 1. Check Email and Password labels/placeholders. | Required fields show labels with `*`, not placeholder-only. | TBD | Not run | TBD | TBD |
-| FR22-FE-025 | Admin login error placement | Web Admin running | Wrong credentials | 1. Submit wrong admin login. | Error appears above submit button. | TBD | Not run | TBD | TBD |
-| FR22-FE-026 | Admin category required marker | Admin logged in | Category tab | 1. Open Categories. 2. Check category name input. | Required category name has visible label and `*`. | TBD | Not run | TBD | TBD |
-| FR22-FE-027 | Admin product form required markers | Admin logged in | Product tab | 1. Open Products. 2. Check name, price, category fields. | Required fields show `*` beside labels. | TBD | Not run | TBD | TBD |
-| FR22-FE-028 | Admin product error placement | Admin logged in | Empty/invalid product form | 1. Submit invalid product. | Error appears above submit button. | TBD | Not run | TBD | TBD |
-| FR22-FE-029 | Admin coupon form required markers | Admin logged in | Coupon tab | 1. Open Coupons. 2. Check code, type, discount, expiry, min order, max uses. | Required fields show labels with `*`. | TBD | Not run | TBD | TBD |
-| FR22-FE-030 | Admin coupon error placement | Admin logged in | Duplicate code `SAVE10` | 1. Submit duplicate coupon. | Error appears above submit button, not alert-only. | TBD | Not run | TBD | TBD |
-| FR22-FE-031 | Admin import form error placement | Admin logged in | Invalid CSV/import data | 1. Open Products import. 2. Submit invalid import. | Error report is visible above/near import action and before retry. | TBD | Not run | TBD | TBD |
+| FR22-MOB-001 | Login email uses email keyboard behavior | Mobile app running | Login screen | 1. Open mobile app. 2. Go to Login. 3. Focus email/username field. 4. Inspect source or keyboard behavior. | Email field uses email-optimized input, e.g. `keyboardType="email-address"` and `autoCapitalize="none"`. | Passed. Login email behavior is acceptable in the tested UI/source context. | Passed | Manual UI/source observation | N/A |
+| FR22-MOB-002 | Login password is masked | Mobile app running | `Test1234!` | 1. Go to Login. 2. Type password. | Password is hidden using `secureTextEntry`; plaintext is not visible. | Passed. Password value is masked. | Passed | Manual UI observation | N/A |
+| FR22-MOB-003 | Login required fields show `*` | Mobile app running | Login screen | 1. Go to Login. 2. Check email and password labels. | Required labels show `*` beside the label. | Failed. Login required labels do not show `*`. | Failed | Manual UI observation | BUG-FR22-002 |
+| FR22-MOB-004 | Login error appears above submit button | Mobile app running | Wrong email/password | 1. Enter invalid credentials. 2. Tap Sign In. | Error message appears above the Sign In button and remains visible. | Passed. Login error placement is acceptable in the tested UI. | Passed | Manual UI observation | N/A |
+| FR22-MOB-005 | Register required fields show `*` | Mobile app running | Register screen | 1. Go to Register. 2. Check name, email, and password labels. | Name, email, and password labels show `*`. | Failed. Register required labels do not show `*`. | Failed | Manual UI observation | BUG-FR22-002 |
+| FR22-MOB-006 | Register email uses email keyboard behavior | Mobile app running | Register email field | 1. Go to Register. 2. Focus email field. 3. Inspect source/keyboard. | Email field uses `keyboardType="email-address"` and `autoCapitalize="none"`. | Failed by source inspection. Register email has `autoCapitalize="none"` but does not define `keyboardType="email-address"`. | Failed | Source inspection: `frontend-mobile/App.js` | BUG-FR22-001 |
+| FR22-MOB-007 | Register password is masked | Mobile app running | `Aa12345!` | 1. Go to Register. 2. Type password. | Password field uses `secureTextEntry`. | Passed. Register password is masked. | Passed | Manual UI observation | N/A |
+| FR22-MOB-008 | Register error appears above submit button | Mobile app running | Weak password `Aa1!` | 1. Enter valid name/email. 2. Enter weak password. 3. Tap Register. | Error appears above the Register button. | Passed. Weak password error appears above the Register button. | Passed | Manual UI observation | N/A |
+| FR22-MOB-009 | Forgot Password step 1 has Step Indicator | Mobile app running | Forgot Password screen | 1. Go to Login. 2. Tap Forgot Password. 3. Observe screen. | Screen shows clear indicator such as `Buoc 1 / 2`. | Failed. Forgot Password step 1 does not show `Step 1 / 2` or equivalent indicator. | Failed | Manual UI observation | BUG-FR22-004 |
+| FR22-MOB-010 | Forgot Password email uses email keyboard behavior | Mobile app running | Forgot email field | 1. Open Forgot Password step 1. 2. Focus email field. | Email field uses email-optimized keyboard and no auto-capitalization. | Failed by source inspection. Forgot Password email has `autoCapitalize="none"` but does not define `keyboardType="email-address"`. | Failed | Source inspection: `frontend-mobile/App.js` | BUG-FR22-001 |
+| FR22-MOB-011 | Forgot Password step 1 required marker | Mobile app running | Forgot email field | 1. Open Forgot Password step 1. 2. Check email label. | Required email label shows `*`. | Failed. Forgot Password email label does not show `*`. | Failed | Manual UI observation | BUG-FR22-002 |
+| FR22-MOB-012 | Forgot Password step 2 has Step Indicator | Backend running; test email exists | `test@eshop.com` | 1. Enter existing email. 2. Tap get OTP. 3. Observe reset screen. | Screen shows clear indicator such as `Buoc 2 / 2`. | Failed. Forgot Password step 2 does not show `Step 2 / 2` or equivalent indicator. | Failed | Manual UI observation | BUG-FR22-004 |
+| FR22-MOB-013 | Forgot Password step 2 required markers | Forgot step 2 visible | OTP/new password fields | 1. Observe OTP and new password labels. | Required OTP and new password labels show `*`. | Failed. OTP/new password required labels do not show `*`. | Failed | Manual UI observation | BUG-FR22-002 |
+| FR22-MOB-014 | Forgot Password new password is masked | Forgot step 2 visible | `Aa12345!` | 1. Type new password. | New password uses `secureTextEntry`. | Passed. New password is masked. | Passed | Manual UI observation | N/A |
+| FR22-MOB-015 | Forgot Password error appears above submit button | Forgot step 2 visible | Wrong OTP or weak password | 1. Submit invalid OTP/weak password. | Error is shown inline above reset submit button, not only in `Alert.alert`. | Failed. Error is shown through an alert instead of inline above the submit button. | Failed | Manual UI observation | BUG-FR22-003 |
+| FR22-MOB-016 | Profile required fields show `*` | User logged in | Profile screen | 1. Login. 2. Open Profile. 3. Check name, phone, and shipping address labels if required. | Required profile labels show `*`; optional fields are not falsely marked. | Failed. Profile required labels do not show `*`. | Failed | Manual UI observation | BUG-FR22-002 |
+| FR22-MOB-017 | Profile phone uses phone keyboard | User logged in | Phone field | 1. Open Profile. 2. Focus phone field. | Phone field uses phone-optimized keyboard, e.g. `keyboardType="phone-pad"`. | Passed by source inspection. Profile phone field uses `keyboardType="phone-pad"`. | Passed | Source inspection: `frontend-mobile/App.js` | N/A |
+| FR22-MOB-018 | Profile error appears above submit button | User logged in | Invalid phone `abc` or empty required name | 1. Enter invalid profile data. 2. Tap Update. | Error appears above Update button and remains visible. | Failed. UI/backend allowed profile update even with invalid data, so no inline error appeared above Update. | Failed | Manual UI observation | BUG-FR22-006 |
+| FR22-MOB-019 | Product quantity numeric input behavior | Product exists | Quantity field | 1. Open any product detail. 2. Focus quantity field. | Quantity uses numeric keyboard and minimum valid value is clear. | Failed. Quantity field allows decimal input, while quantity should behave as a whole-number field with clear constraints. | Failed | Manual UI observation | BUG-FR22-005 |
+| FR22-MOB-020 | Product quantity boundary at 0/1 | Product detail open | `0`, `1`, `2` | 1. Enter quantity `0`. 2. Add to cart. 3. Repeat with `1` and `2`. | `0` is rejected or corrected; `1` and `2` are accepted with clear behavior. | Failed. UI allows entering `0`; when adding to cart, quantity is silently corrected/incremented by 1. Values `1` and `2` are added/incremented in cart. | Failed | Manual UI observation | BUG-FR22-005 |
+| FR22-MOB-021 | Checkout coupon input required behavior | User logged in; cart has item | Empty coupon | 1. Open Checkout. 2. Leave coupon empty. | Apply button is disabled or empty coupon is rejected with clear inline behavior. | Passed. Empty coupon cannot be applied. | Passed | Manual UI observation | N/A |
+| FR22-MOB-022 | Checkout coupon error placement | User logged in; cart has item | Invalid coupon `NOTEXIST` | 1. Enter invalid coupon. 2. Tap Apply. | Coupon error appears above or immediately before the Apply button, not below it. | Passed. Invalid coupon error placement is acceptable in the tested UI. | Passed | Manual UI observation | N/A |
 
-## 5. Mobile Test Cases
-
-| TC ID | Purpose | Preconditions | Test data | Steps | Expected result | Actual result | Status | Evidence | Bug ID |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FR22-MOB-001 | Mobile login email uses email keyboard behavior | Mobile app running | Login screen | 1. Open login. 2. Focus email field. | Email field uses email-optimized input behavior, e.g. email keyboard and no autocapitalize. | TBD | Not run | TBD | TBD |
-| FR22-MOB-002 | Mobile login password is masked | Mobile app running | Login screen | 1. Type password. | Password uses `secureTextEntry` and is not visible. | TBD | Not run | TBD | TBD |
-| FR22-MOB-003 | Mobile login required markers | Mobile app running | Login screen | 1. Check Email and Password labels. | Required labels show `*`. | TBD | Not run | TBD | TBD |
-| FR22-MOB-004 | Mobile register required markers | Mobile app running | Register screen | 1. Check name, email, password labels. | Required labels show `*`. | TBD | Not run | TBD | TBD |
-| FR22-MOB-005 | Mobile register email input behavior | Mobile app running | Register screen | 1. Focus email field. | Email field uses email-optimized keyboard/input behavior. | TBD | Not run | TBD | TBD |
-| FR22-MOB-006 | Mobile forgot password Step Indicator | Mobile app running | Forgot password screen | 1. Open forgot password. 2. Request OTP. | Step 1 and Step 2 show clear step indicator. | TBD | Not run | TBD | TBD |
-| FR22-MOB-007 | Mobile reset password is masked | Mobile forgot step 2 visible | New password | 1. Type new password. | Password uses `secureTextEntry`. | TBD | Not run | TBD | TBD |
-| FR22-MOB-008 | Mobile error placement | Mobile login/register/forgot | Invalid input | 1. Submit invalid form. | Error appears before the relevant submit action and remains visible. | TBD | Not run | TBD | TBD |
-
-## 6. Backend/API Test Cases
-
-| TC ID | Purpose | Preconditions | Request | Steps | Expected result | Actual result | Status | Evidence | Bug ID |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FR22-BE-001 | Backend rejects invalid register email | Backend running | `POST /api/register` with `email="abc"` and otherwise valid body | 1. Send request. | Backend rejects invalid email format. | TBD | Not run | TBD | TBD |
-| FR22-BE-002 | Backend rejects missing register name | Backend running | `POST /api/register` missing `name` | 1. Send request. | Backend rejects missing required name. | TBD | Not run | TBD | TBD |
-| FR22-BE-003 | Backend rejects weak register password below length | Backend running | `password="Aa1!"` | 1. Send request with valid name/email. | Backend rejects weak password. | TBD | Not run | TBD | TBD |
-| FR22-BE-004 | Backend accepts strong register password at valid boundary | Backend running; unique email | `password="Aa12345!"` | 1. Send valid register request. | Backend accepts strong password with >=8 chars and required classes. | TBD | Not run | TBD | TBD |
-| FR22-BE-005 | Backend rejects login invalid email format | Backend running | `POST /api/login` with `email="abc"` | 1. Send request. | Backend rejects invalid email format with clear error. | TBD | Not run | TBD | TBD |
-| FR22-BE-006 | Backend rejects forgot password invalid email format | Backend running | `POST /api/forgot-password` with `email="abc"` | 1. Send request. | Backend rejects invalid email format. | TBD | Not run | TBD | TBD |
-| FR22-BE-007 | Backend generated OTP length follows requirement | Backend running; user exists | `POST /api/forgot-password` with `test@eshop.com` | 1. Send request. 2. Inspect `resetToken`. | Reset token is 6 digits per FR03/FR22 multi-step flow context. | TBD | Not run | TBD | TBD |
-| FR22-BE-008 | Backend rejects weak reset password | Valid reset token available | `POST /api/reset-password` with weak `newPassword` | 1. Request OTP. 2. Reset using weak password. | Backend rejects weak password. | TBD | Not run | TBD | TBD |
-| FR22-BE-009 | Backend rejects profile missing required name | User token available | `PUT /api/users/me` with empty/missing `name` | 1. Send request. 2. GET profile. | Backend rejects missing required form field and preserves old data. | TBD | Not run | TBD | TBD |
-| FR22-BE-010 | Backend rejects admin category empty required field | Admin token available | `POST /api/categories` with `name=""` | 1. Send request. 2. GET categories. | Backend rejects empty required category name. | TBD | Not run | TBD | TBD |
-| FR22-BE-011 | Backend rejects admin product missing required fields | Admin token available | `POST /api/products` missing name/price/category | 1. Send request. 2. GET products. | Backend rejects missing required fields. | TBD | Not run | TBD | TBD |
-| FR22-BE-012 | Backend rejects admin coupon missing required fields | Admin token available | `POST /api/admin/coupons` missing code/type/discount/expiry | 1. Send request. 2. GET coupons. | Backend rejects missing required fields. | TBD | Not run | TBD | TBD |
-
-## 7. Boundary Coverage
+## 4. Boundary Coverage
 
 | Boundary ID | Covered by | Values |
 | --- | --- | --- |
-| Required text empty/min | FR22-FE-003, FR22-FE-005, FR22-BE-002, FR22-BE-009, FR22-BE-010 | empty, one char, normal text |
-| Email format | FR22-FE-001, FR22-FE-006, FR22-FE-011, FR22-FE-022, FR22-BE-001, FR22-BE-005, FR22-BE-006 | invalid `abc`, minimal valid `a@b.c`, normal valid |
-| Password visibility | FR22-FE-002, FR22-FE-007, FR22-FE-014, FR22-FE-023, FR22-MOB-002, FR22-MOB-007 | plaintext vs masked |
-| Password strength length | FR22-BE-003, FR22-BE-004, FR22-BE-008 | below 8, at 8 weak, at 8 strong |
-| Step count | FR22-FE-010, FR22-FE-013, FR22-MOB-006 | 1-step, 2-step |
-| Error position | FR22-FE-004, FR22-FE-008, FR22-FE-016, FR22-FE-020, FR22-FE-025, FR22-FE-030, FR22-MOB-008 | above submit, below submit, alert only |
-| OTP length | FR22-BE-007 | 4, 5, 6 digits |
+| Required text empty/min | FR22-MOB-003, FR22-MOB-005, FR22-MOB-011, FR22-MOB-013, FR22-MOB-016 | empty, one visible char, normal text |
+| Email format/input behavior | FR22-MOB-001, FR22-MOB-006, FR22-MOB-010 | invalid `abc`, minimal valid `a@b.c`, normal valid |
+| Password visibility | FR22-MOB-002, FR22-MOB-007, FR22-MOB-014 | plaintext vs masked |
+| Password strength | FR22-MOB-008, FR22-MOB-015 | weak below boundary, strong valid value |
+| Step count | FR22-MOB-009, FR22-MOB-012 | 1-step form, 2-step form |
+| Error position | FR22-MOB-004, FR22-MOB-008, FR22-MOB-015, FR22-MOB-018, FR22-MOB-022 | above submit, below submit, alert-only |
+| Quantity boundary | FR22-MOB-019, FR22-MOB-020 | `0`, `1`, `2` |
 
-## 8. API Request Samples
+## 5. Manual Test Notes
 
-### 8.1. Invalid register email
+Use these notes while executing on Expo:
 
-```http
-POST /api/register HTTP/1.1
-Host: localhost:3000
-Content-Type: application/json
+- React Native does not use HTML `type="email"` or `type="password"`.
+- For email fields, check `keyboardType="email-address"` and `autoCapitalize="none"`.
+- For password fields, check whether text is hidden while typing.
+- For placement, screenshot the full form after triggering an error so the submit button position is visible.
+- If the app uses `Alert.alert` only, mark the placement rule as failed because the error is not rendered above the submit button in the form.
+- If a field has no visible label and only a placeholder, required `*` is considered missing.
 
-{
-  "name": "FR22 User",
-  "email": "abc",
-  "password": "Aa12345!"
-}
-```
+## 6. Automation Plan
 
-Expected: backend rejects invalid email.
-
-### 8.2. Weak register password
-
-```http
-POST /api/register HTTP/1.1
-Host: localhost:3000
-Content-Type: application/json
-
-{
-  "name": "FR22 User",
-  "email": "fr22-user@example.com",
-  "password": "Aa1!"
-}
-```
-
-Expected: backend rejects weak password.
-
-### 8.3. Forgot password OTP length
-
-```http
-POST /api/forgot-password HTTP/1.1
-Host: localhost:3000
-Content-Type: application/json
-
-{
-  "email": "test@eshop.com"
-}
-```
-
-Expected: response includes a 6-digit OTP/reset token.
-
-### 8.4. Profile missing required name
-
-```http
-PUT /api/users/me HTTP/1.1
-Host: localhost:3000
-Authorization: Bearer <user-token>
-Content-Type: application/json
-
-{
-  "name": "",
-  "phone": "0912345678",
-  "shipping_address": "123 Le Loi, Q1"
-}
-```
-
-Expected: backend rejects missing required field and preserves existing profile data.
-
-## 9. Automation Plan
-
-Recommended automation artifacts:
+Recommended automation artifact:
 
 | File | Purpose |
 | --- | --- |
-| `FR22/fr22-ui-static-check.mjs` | Static DOM/source check for input types, required markers, password masking, and step indicator text in Web/Admin/Mobile source files. |
-| `FR22/fr22-be-automation.mjs` | API bypass tests for invalid email, weak password, missing required fields, OTP length, and server-side validation. |
-| `FR22/fr22-automation-report.md` | Markdown report with pass/fail counts and suggested bug mapping. |
+| `FR22/fr22-automation.mjs` | Static/source check for mobile-only FR22 rules in `frontend-mobile/App.js`; optionally writes `fr22-automation-report.md`. |
+| `FR22/fr22-automation-report.md` | Markdown report with pass/fail results for mobile form properties. |
 
 Automation sequence:
 
-1. Static scan known form source files for `type="email"`, `type="password"`, `secureTextEntry`, `keyboardType`, required markers, and step indicator text.
-2. Login/register API tests with generated unique emails.
-3. Forgot-password OTP length test using existing `test@eshop.com`.
-4. Profile/admin required-field bypass tests.
-5. Write Markdown report.
+1. Read `eshop-sut/frontend-mobile/App.js`.
+2. Check Login/Register/Forgot email inputs for `keyboardType="email-address"` and `autoCapitalize="none"`.
+3. Check password inputs for `secureTextEntry`.
+4. Check labels near required fields for `*`.
+5. Check Forgot Password source for Step Indicator text such as `Buoc 1 / 2` and `Buoc 2 / 2`.
+6. Check whether errors are rendered inline before submit buttons or only via `Alert.alert`.
+7. Write results to `FR22/fr22-automation-report.md`.
 
-Use manual screenshots for visual placement checks because exact "above submit" layout is more reliable with browser evidence.
-
-## 10. Bug Report Template
+## 7. Bug Report Template
 
 ```md
 ### BUG-FR22-XXX - <title>
 
 | Field | Detail |
 | --- | --- |
-| Feature | FR22 - Form Requirements |
-| Related test case | FR22-... |
+| Feature | FR22 - Mobile Form Requirements |
+| Related test case | FR22-MOB-... |
 | Severity | Critical / High / Medium / Low |
-| Preconditions | <state before test> |
-| Test data | <input/request> |
-| Expected result | <from spec> |
+| Preconditions | <mobile app state before test> |
+| Test data | <input> |
+| Expected result | <from FR22 mobile rule> |
 | Actual result | <observed behavior> |
-| Evidence | <screenshot/request/response/report> |
+| Evidence | <mobile screenshot/source/report> |
 | Notes | <root cause or risk> |
 ```
 
-## 11. Potential Bug Mapping
+## 8. Potential Bug Mapping
 
 These are not confirmed until execution.
 
 | Potential Bug ID | Related cases | Possible issue | Severity |
 | --- | --- | --- | --- |
-| BUG-FR22-001 | FR22-FE-001, FR22-FE-006, FR22-FE-011, FR22-FE-022 | Email fields use text/generic input instead of email-specific input. | Medium |
-| BUG-FR22-002 | FR22-FE-002 | Login password field is visible/plaintext. | High |
-| BUG-FR22-003 | FR22-FE-003, FR22-FE-005, FR22-FE-012, FR22-FE-017, FR22-FE-024, FR22-FE-029, FR22-MOB-003, FR22-MOB-004 | Required fields do not show `*` beside labels. | Medium |
-| BUG-FR22-004 | FR22-FE-004, FR22-FE-016, FR22-FE-020, FR22-FE-025, FR22-FE-030 | Error messages appear below submit or only as alerts. | Medium |
-| BUG-FR22-005 | FR22-FE-010, FR22-FE-013, FR22-MOB-006 | Forgot password has multiple steps but no clear Step Indicator. | Medium |
-| BUG-FR22-006 | FR22-FE-009 | Register/reset form lacks confirm password field required by related auth requirement. | High |
-| BUG-FR22-007 | FR22-BE-001 to FR22-BE-008 | Backend accepts invalid email/weak password or generates wrong OTP length. | High |
-| BUG-FR22-008 | FR22-BE-009 to FR22-BE-012 | Backend accepts missing required form fields when UI is bypassed. | High |
+| BUG-FR22-001 | FR22-MOB-001, FR22-MOB-006, FR22-MOB-010 | Mobile email fields use generic keyboard instead of email-optimized input. | Medium |
+| BUG-FR22-002 | FR22-MOB-003, FR22-MOB-005, FR22-MOB-011, FR22-MOB-013, FR22-MOB-016 | Required mobile fields do not show `*` beside labels. | Medium |
+| BUG-FR22-003 | FR22-MOB-004, FR22-MOB-015, FR22-MOB-018, FR22-MOB-022 | Errors appear below submit button or only in alerts. | Medium |
+| BUG-FR22-004 | FR22-MOB-009, FR22-MOB-012 | Forgot Password has 2 steps but no clear Step Indicator. | Medium |
+| BUG-FR22-005 | FR22-MOB-019, FR22-MOB-020 | Quantity allows decimal input and silently corrects/increments `0` without clear UI feedback. | Medium |
+| BUG-FR22-006 | FR22-MOB-018 | Profile form accepts invalid data instead of showing inline validation error above submit. | High |
 
-## 12. AI Gap Analysis
+## 9. AI Gap Analysis
 
 Fill after execution.
 
@@ -234,9 +131,7 @@ Fill after execution.
 
 Likely AI gaps to watch:
 
-- AI may only inspect one form, while FR22 applies across Web, Admin, and Mobile.
-- AI may confuse browser-native validation with backend validation.
-- AI may miss visual placement of errors because source code alone does not prove layout.
-- AI may miss mobile equivalents because React Native does not use HTML `type`.
-- AI may treat missing `*` markers as minor, but FR22 states all required fields must show them.
-
+- AI may accidentally include Web/Admin because FR22 is written as a general form requirement.
+- AI may look for HTML `type` instead of React Native equivalents.
+- AI may miss visual error placement because source order is not always enough.
+- AI may treat `Alert.alert` as acceptable, while FR22 requires error placement above submit button.
