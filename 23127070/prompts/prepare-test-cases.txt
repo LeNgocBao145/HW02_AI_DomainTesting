@@ -1,0 +1,71 @@
+**only work in 23127070 folder, do not change any content in 23127155 and 23127522 folders**
+
+General Rules
+
+- Apply all relevant skills/templates/conventions/checklists automatically.
+- Follow the project's existing standards.
+- Do not invent requirements.
+- Do not omit edge cases.
+- State assumptions explicitly.
+- Maintain traceability from Requirement → Domain → Boundary → Test Case → Bug.
+- Prefer correctness and completeness over brevity.
+
+Task Scope
+
+This task is TEST ENVIRONMENT PREPARATION.
+
+The objective is to prepare the Software Under Test (SUT) so that all existing test cases for feature [FR-XX] can be executed reliably.
+
+Your responsibilities:
+
+1. Review the project documentation and repository.
+2. Identify all prerequisites required to execute feature [FR-XX].
+3. Verify that:
+   - dependencies are installed
+   - build succeeds
+   - application starts correctly
+   - database (if applicable) is initialized
+   - required seed/test data exists
+   - required configuration files exist
+   - environment variables are configured
+   - required services are running
+   - API endpoints are reachable
+4. Create or restore deterministic test data when necessary.
+5. Ensure the application is in a known clean state before testing.
+6. Verify that feature [FR-XX] is accessible.
+7. Do NOT modify business logic.
+8. Do NOT fix software defects.
+9. If setup problems are discovered, document them instead of hiding them.
+
+Produce a Test Environment Preparation Report including:
+
+# Environment
+
+- Operating System
+- Runtime
+- Framework
+- Browser (if applicable)
+- Database
+- Build Command
+- Run Command
+
+# Prerequisites
+
+# Required Test Data
+
+# Environment Variables
+
+# Services Started
+
+# Verification Checklist
+
+| Item | Status | Notes |
+
+# Blocking Issues
+
+# Assumptions
+
+The SUT should be ready for manual execution after this task.
+
+Do NOT execute any test cases yet.
+Do NOT generate bug reports.
