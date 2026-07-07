@@ -9,6 +9,70 @@ Scope filter: only commits authored by KoinGame that touched 23127070/ are inclu
 Actual Commit Log
 -----------------
 
+* commit 7317060ed3aa7a7b8bff636fa39f0c8053f0d559
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Wed Jul 8 00:45:35 2026 +0700
+| 
+|     docs(bugs): add GitHub issue screenshots
+| 
+|  23127070/README.md                                 |   3 +++
+|  23127070/bug_report.md                             |  10 ++++++++++
+|  23127070/github_issue_screenshots/bug-fr02-001.png | Bin 0 -> 178633 bytes
+|  23127070/github_issue_screenshots/bug-fr07-001.png | Bin 0 -> 170778 bytes
+|  23127070/github_issue_screenshots/bug-fr07-002.png | Bin 0 -> 162508 bytes
+|  23127070/github_issue_screenshots/bug-fr07-003.png | Bin 0 -> 177459 bytes
+|  23127070/github_issue_screenshots/bug-fr07-004.png | Bin 0 -> 174209 bytes
+|  23127070/github_issue_screenshots/bug-fr07-005.png | Bin 0 -> 175746 bytes
+|  23127070/github_issue_screenshots/bug-fr07-006.png | Bin 0 -> 176878 bytes
+|  23127070/github_issue_screenshots/bug-fr07-007.png | Bin 0 -> 175532 bytes
+|  23127070/github_issue_screenshots/bug-fr07-008.png | Bin 0 -> 170218 bytes
+|  23127070/github_issue_screenshots/bug-fr07-009.png | Bin 0 -> 173303 bytes
+|  23127070/github_issue_screenshots/bug-fr07-010.png | Bin 0 -> 170059 bytes
+|  23127070/github_issue_screenshots/bug-fr07-011.png | Bin 0 -> 169404 bytes
+|  23127070/github_issue_screenshots/bug-fr07-012.png | Bin 0 -> 173152 bytes
+|  23127070/github_issue_screenshots/bug-fr07-013.png | Bin 0 -> 169801 bytes
+|  23127070/github_issue_screenshots/bug-fr07-014.png | Bin 0 -> 165840 bytes
+|  23127070/github_issue_screenshots/bug-fr07-015.png | Bin 0 -> 165886 bytes
+|  23127070/github_issue_screenshots/bug-fr07-016.png | Bin 0 -> 166350 bytes
+|  23127070/github_issue_screenshots/bug-fr07-017.png | Bin 0 -> 168576 bytes
+|  23127070/github_issue_screenshots/bug-fr07-018.png | Bin 0 -> 168081 bytes
+|  23127070/github_issue_screenshots/bug-fr07-019.png | Bin 0 -> 167913 bytes
+|  23127070/github_issue_screenshots/bug-fr07-020.png | Bin 0 -> 168918 bytes
+|  23127070/github_issue_screenshots/bug-fr07-021.png | Bin 0 -> 167755 bytes
+|  23127070/github_issue_screenshots/bug-fr07-022.png | Bin 0 -> 172237 bytes
+|  23127070/github_issue_screenshots/bug-fr14-001.png | Bin 0 -> 172997 bytes
+|  23127070/github_issue_screenshots/bug-fr14-002.png | Bin 0 -> 176367 bytes
+|  23127070/github_issue_screenshots/bug-fr14-003.png | Bin 0 -> 174896 bytes
+|  23127070/github_issue_screenshots/bug-fr14-004.png | Bin 0 -> 175424 bytes
+|  23127070/github_issue_screenshots/bug-fr14-005.png | Bin 0 -> 171668 bytes
+|  23127070/github_issue_screenshots/bug-fr14-006.png | Bin 0 -> 175659 bytes
+|  23127070/github_issue_screenshots/bug-fr14-007.png | Bin 0 -> 177662 bytes
+|  23127070/github_issue_screenshots/bug-fr14-008.png | Bin 0 -> 175507 bytes
+|  23127070/github_issue_screenshots/bug-fr14-009.png | Bin 0 -> 172841 bytes
+|  23127070/github_issue_screenshots/bug-fr14-010.png | Bin 0 -> 174125 bytes
+|  23127070/github_issue_screenshots/bug-fr14-011.png | Bin 0 -> 173731 bytes
+|  23127070/github_issue_screenshots/bug-fr14-012.png | Bin 0 -> 175296 bytes
+|  23127070/github_issue_screenshots/bug-fr14-013.png | Bin 0 -> 173559 bytes
+|  23127070/github_issue_screenshots/bug-fr14-014.png | Bin 0 -> 175075 bytes
+|  23127070/github_issue_screenshots/bug-fr14-015.png | Bin 0 -> 172179 bytes
+|  23127070/github_issue_screenshots/bug-fr14-016.png | Bin 0 -> 175818 bytes
+|  23127070/github_issue_screenshots/bug-fr14-017.png | Bin 0 -> 175148 bytes
+|  23127070/github_issue_screenshots/bug-fr14-018.png | Bin 0 -> 170824 bytes
+|  23127070/github_issue_screenshots/bug-fr14-019.png | Bin 0 -> 170843 bytes
+|  23127070/github_issue_screenshots/bug-fr14-020.png | Bin 0 -> 171872 bytes
+|  23127070/github_issue_screenshots/bug-fr14-021.png | Bin 0 -> 169874 bytes
+|  23127070/github_issue_screenshots/bug-fr14-022.png | Bin 0 -> 168646 bytes
+|  47 files changed, 13 insertions(+)
+| 
+* commit e2c926ac37a77d7f622d46635898d4c517333e16
+| Author: KoinGame <obezet12@gmail.com>
+| Date:   Wed Jul 8 00:39:13 2026 +0700
+| 
+|     docs: filter commit log to student author
+| 
+|  23127070/commit_logs.txt | 93 +++++++++++++++++++++-------------------------
+|  1 file changed, 42 insertions(+), 51 deletions(-)
+| 
 * commit 0f85d23023313abcb5ec1bc4f550016aa14ddd68
 | Author: KoinGame <obezet12@gmail.com>
 | Date:   Wed Jul 8 00:38:56 2026 +0700
