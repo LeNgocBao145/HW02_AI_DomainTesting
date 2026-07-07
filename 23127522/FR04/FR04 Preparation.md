@@ -1,158 +1,160 @@
 # FR04 - Personal Profile Management - Preparation
 
-## 1. Mục tiêu
+## 1. Goal
 
-Tài liệu này chuẩn bị cho kiểm thử **FR04 - Personal Profile Management** theo mục 6 của HW02:
+This document prepares Domain Testing and Boundary Value Analysis for **FR04 - Personal Profile Management**.
 
-- Áp dụng Domain Testing để xác định miền dữ liệu và thiết kế test case.
-- Áp dụng Boundary Value Analysis để xác định các giá trị biên quan trọng.
-- Chuẩn bị cơ sở để thực thi test, ghi nhận bug, và viết AI gap analysis.
+Objectives:
 
-## 2. Thông tin chạy hệ thống
+- Identify input domains and partitions for profile update.
+- Select boundary values for phone, name, address, authentication, and protected fields.
+- Prepare a basis for manual execution, backend automation, bug reporting, and AI gap analysis.
 
-Theo `eshop-sut/setup_guide.md`, để test FR04 cần chạy:
+## 2. Test Setup
+
+According to `eshop-sut/setup_guide.md`, FR04 testing requires:
 
 - Backend API: `eshop-sut/backend`
-  - Cài dependency nếu cần: `npm install`
-  - Seed/reset database nếu cần: `node database.js`
-  - Chạy server: `node server.js`
-  - URL mặc định: `http://localhost:3000`
+  - Install dependencies if needed: `npm install`
+  - Seed/reset database if needed: `node database.js`
+  - Start server: `node server.js`
+  - Default URL: `http://localhost:3000`
 - Frontend Web: `eshop-sut/frontend-web`
-  - Cài dependency nếu cần: `npm install`
-  - Chạy app: `npm run dev`
-  - URL thường gặp: `http://localhost:5173`
+  - Install dependencies if needed: `npm install`
+  - Start app: `npm run dev`
+  - Common URL: `http://localhost:5173`
 
-Mục 4 trong `setup_guide.md` là Web Admin, phù hợp hơn với FR17. FR04 là chức năng hồ sơ người dùng trên Frontend Web, nên không bắt buộc chạy Web Admin khi test FR04.
+Web Admin is not required for FR04 because FR04 is a normal-user profile feature.
 
-## 3. Phạm vi kiểm thử
+## 3. Scope
 
-FR04 cho phép user đã đăng nhập cập nhật hồ sơ cá nhân:
+FR04 allows an authenticated user to update their own personal profile:
 
-- `name`: họ tên.
-- `phone`: số điện thoại.
-- `shipping_address`: địa chỉ giao hàng mặc định.
+- `name`: full name.
+- `phone`: phone number.
+- `shipping_address`: default shipping address.
 
-Các trường không được phép thay đổi qua FR04:
+Fields that must not be changed through FR04:
 
 - `email`.
 - `role`.
-- Hồ sơ của user khác.
+- Another user's profile.
 
-Ngoài phạm vi FR04:
+Out of scope:
 
-- Lịch sử đơn hàng.
-- Hủy đơn hàng.
-- Các chức năng admin.
+- Order history.
+- Order cancellation.
+- Admin features.
 
-## 4. Nguồn tham khảo
+## 4. Sources
 
-- `eshop-sut/README.md`, mục FR-04.
-- `eshop-sut/api_specification.md`, mục `GET /api/users/me` và `PUT /api/users/me`.
+- `eshop-sut/README.md`, FR04 section.
+- `eshop-sut/api_specification.md`, `GET /api/users/me` and `PUT /api/users/me`.
 - `eshop-sut/frontend-web/src/pages/Profile.jsx`.
 - `eshop-sut/backend/server.js`.
-- `2026.HW02.Domain Testing_vi.md`, mục 6.
+- HW02 requirement section 6.
 
 ## 5. Business Rules
 
 | ID | Rule | Expected behavior |
 | --- | --- | --- |
-| BR1 | Authentication required | Chỉ user có token hợp lệ mới được xem/cập nhật hồ sơ. |
-| BR2 | Self-profile only | User chỉ cập nhật hồ sơ của chính mình; server lấy user id từ JWT token. |
-| BR3 | Editable fields | Chỉ `name`, `phone`, `shipping_address` được phép cập nhật. |
-| BR4 | Email protection | `email` không được đổi từ UI hoặc API update profile. |
-| BR5 | Role protection | `role` không được đổi từ UI hoặc API update profile. |
-| BR6 | Phone format | Phone hợp lệ bắt đầu bằng `0`, chỉ gồm chữ số, dài 10-11 chữ số. |
-| BR7 | Name validity | `name` không được rỗng hoặc chỉ chứa khoảng trắng. |
-| BR8 | Address validity | `shipping_address` không được rỗng hoặc chỉ chứa khoảng trắng nếu được xem là bắt buộc. |
+| BR1 | Authentication required | Only a user with a valid token can view or update profile data. |
+| BR2 | Self-profile only | A user can update only their own profile; server identity must come from the JWT token. |
+| BR3 | Editable fields | Only `name`, `phone`, and `shipping_address` may be updated. |
+| BR4 | Email protection | `email` must not be changed through UI or profile update API. |
+| BR5 | Role protection | `role` must not be changed through UI or profile update API. |
+| BR6 | Phone format | A valid phone starts with `0`, contains digits only, and has 10-11 digits. |
+| BR7 | Name validity | `name` must not be empty or whitespace-only. |
+| BR8 | Address validity | `shipping_address` must not be empty or whitespace-only if treated as required. |
 
 ## 6. Domain Variables
 
 | ID | Variable | Valid domain | Invalid domain |
 | --- | --- | --- | --- |
-| DV1 | Authentication state | Token hợp lệ | Không token, token sai, token hết hạn |
-| DV2 | User identity | User id lấy từ token | Client tự gửi `user_id` khác |
-| DV3 | `name` | Chuỗi khác rỗng, không chỉ khoảng trắng | Rỗng, chỉ khoảng trắng, `null`, sai kiểu |
-| DV4 | `phone` | Chuỗi 10-11 chữ số, bắt đầu bằng `0` | 9 số, 12 số, không bắt đầu bằng `0`, có chữ/ký tự đặc biệt/khoảng trắng, rỗng, `null` |
-| DV5 | `shipping_address` | Chuỗi khác rỗng, không chỉ khoảng trắng | Rỗng, chỉ khoảng trắng, `null`, sai kiểu |
-| DV6 | Protected fields | Không chứa `email` hoặc `role` | Có `email`, `role`, hoặc cả hai |
-| DV7 | Request source | Gửi qua UI hợp lệ | Gửi trực tiếp API để bypass UI validation |
+| DV1 | Authentication state | Valid token | Missing token, invalid token, expired token |
+| DV2 | User identity | User id from token | Client-supplied `user_id` for another user |
+| DV3 | `name` | Non-empty string, not whitespace-only | Empty, whitespace-only, `null`, wrong type |
+| DV4 | `phone` | 10-11 digit string starting with `0` | 9 digits, 12 digits, not starting with `0`, letters, special characters, spaces, empty, `null` |
+| DV5 | `shipping_address` | Non-empty string, not whitespace-only | Empty, whitespace-only, `null`, wrong type |
+| DV6 | Protected fields | No `email` or `role` in request body | Contains `email`, `role`, or both |
+| DV7 | Request source | Valid UI request | Direct API request used to bypass UI validation |
 
 ## 7. Domain Partitions
 
 ### Authentication
 
-- A1: Có token hợp lệ.
-- A2: Không có token.
-- A3: Token sai.
-- A4: Token hết hạn.
+- A1: Valid token.
+- A2: Missing token.
+- A3: Invalid token.
+- A4: Expired token.
 
 ### Name
 
-- N1: Tên thường không dấu.
-- N2: Tên có dấu tiếng Việt.
-- N3: Tên một ký tự.
-- N4: Tên rỗng.
-- N5: Tên chỉ chứa khoảng trắng.
-- N6: `null` hoặc sai kiểu dữ liệu.
+- N1: Normal ASCII name.
+- N2: Vietnamese name with accents.
+- N3: One-character name.
+- N4: Empty name.
+- N5: Whitespace-only name.
+- N6: `null` or wrong data type.
 
 ### Phone
 
-- P1: Hợp lệ, bắt đầu bằng `0`, dài 10 chữ số.
-- P2: Hợp lệ, bắt đầu bằng `0`, dài 11 chữ số.
-- P3: Không hợp lệ, dài 9 chữ số.
-- P4: Không hợp lệ, dài 12 chữ số.
-- P5: Không hợp lệ, dài 10-11 chữ số nhưng không bắt đầu bằng `0`.
-- P6: Không hợp lệ, chứa chữ cái.
-- P7: Không hợp lệ, chứa ký tự đặc biệt hoặc khoảng trắng.
-- P8: Rỗng hoặc `null`.
+- P1: Valid, starts with `0`, 10 digits.
+- P2: Valid, starts with `0`, 11 digits.
+- P3: Invalid, 9 digits.
+- P4: Invalid, 12 digits.
+- P5: Invalid, 10-11 digits but not starting with `0`.
+- P6: Invalid, contains letters.
+- P7: Invalid, contains separators, special characters, or spaces.
+- P8: Empty or `null`.
 
 ### Shipping Address
 
-- S1: Địa chỉ hợp lệ có chữ và số.
-- S2: Địa chỉ hợp lệ có dấu phẩy, dấu gạch chéo hoặc dấu gạch nối.
-- S3: Địa chỉ một ký tự.
-- S4: Địa chỉ rỗng.
-- S5: Địa chỉ chỉ chứa khoảng trắng.
-- S6: `null` hoặc sai kiểu dữ liệu.
+- S1: Valid address with letters and numbers.
+- S2: Valid address with comma, slash, or dash.
+- S3: One-character address.
+- S4: Empty address.
+- S5: Whitespace-only address.
+- S6: `null` or wrong data type.
 
 ### Protected Fields
 
-- F1: Request chỉ chứa trường được phép.
-- F2: Request có thêm `email`.
-- F3: Request có thêm `role`.
-- F4: Request có thêm cả `email` và `role`.
-- F5: Request có thêm `user_id` của user khác.
+- F1: Request contains only allowed fields.
+- F2: Request includes `email`.
+- F3: Request includes `role`.
+- F4: Request includes both `email` and `role`.
+- F5: Request includes another user's `user_id`.
 
 ## 8. Boundary Value Candidates
 
 | ID | Variable | Below boundary | At boundary | Above boundary | Expected |
 | --- | --- | --- | --- | --- | --- |
-| B1 | Phone lower length | 9 chữ số | 10 chữ số | 11 chữ số | Invalid, Valid, Valid |
-| B2 | Phone upper length | 10 chữ số | 11 chữ số | 12 chữ số | Valid, Valid, Invalid |
-| B3 | Phone first digit | Bắt đầu bằng `1` | Bắt đầu bằng `0` | Không áp dụng | Invalid, Valid |
-| B4 | Name empty/min | Rỗng | 1 ký tự | Nhiều ký tự | Invalid, cần xác nhận, Valid |
-| B5 | Address empty/min | Rỗng | 1 ký tự | Địa chỉ đầy đủ | Invalid/cần xác nhận, cần xác nhận, Valid |
-| B6 | Authentication | Không token | Token hợp lệ | Token sai/hết hạn | Invalid, Valid, Invalid |
-| B7 | Protected fields | Không field cấm | Có `email` hoặc `role` | Có cả hai | Valid, phải bị chặn hoặc bỏ qua, phải bị chặn hoặc bỏ qua |
+| B1 | Phone lower length | 9 digits | 10 digits | 11 digits | Invalid, valid, valid |
+| B2 | Phone upper length | 10 digits | 11 digits | 12 digits | Valid, valid, invalid |
+| B3 | Phone first digit | Starts with `1` | Starts with `0` | N/A | Invalid, valid |
+| B4 | Name empty/min | Empty | 1 character | Normal name | Invalid, needs confirmation, valid |
+| B5 | Address empty/min | Empty | 1 character | Full address | Invalid/needs confirmation, needs confirmation, valid |
+| B6 | Authentication | No token | Valid token | Invalid/expired token | Invalid, valid, invalid |
+| B7 | Protected fields | No protected field | Contains `email` or `role` | Contains both | Valid, must be blocked or ignored, must be blocked or ignored |
 
-## 9. Rủi ro cần ưu tiên kiểm chứng
+## 9. Key Risks
 
 | Risk ID | Observation | Planned verification |
 | --- | --- | --- |
-| R1 | UI regex trong `Profile.jsx` có thể yêu cầu phone bắt đầu bằng `1-9`, trái với spec bắt đầu bằng `0`. | Test phone `0912345678` qua UI. |
-| R2 | Placeholder UI gợi ý `0912345678` nhưng validation có thể từ chối. | Test update profile với placeholder-format phone. |
-| R3 | Backend `PUT /api/users/me` có xử lý trường `role` nếu body gửi lên có `role`. | Gửi API có `role=admin`, kiểm tra role sau update. |
-| R4 | Backend có thể thiếu server-side validation cho `phone`, `name`, `shipping_address`. | Gửi invalid input trực tiếp qua API. |
-| R5 | API update trả message chung, cần gọi lại `GET /api/users/me` để xác minh dữ liệu. | Sau mỗi test valid/invalid, gọi GET hoặc refresh UI. |
+| R1 | UI regex in `Profile.jsx` may require phone to start with `1-9`, which conflicts with the spec requiring `0`. | Test phone `0912345678` through UI. |
+| R2 | UI placeholder suggests `0912345678`, but validation may reject it. | Test update with the placeholder-format phone. |
+| R3 | Backend `PUT /api/users/me` may process `role` if it is sent in the request body. | Send API request with `role=admin` and verify role after update. |
+| R4 | Backend may lack server-side validation for `phone`, `name`, and `shipping_address`. | Send invalid inputs directly through API. |
+| R5 | API update returns a generic message; `GET /api/users/me` is needed to verify persisted data. | After each valid/invalid update, call GET or refresh UI. |
 
 ## 10. Execution Checklist
 
-- [ ] Chạy backend.
-- [ ] Chạy frontend web.
-- [ ] Đăng nhập bằng user thường.
-- [ ] Ghi lại dữ liệu profile ban đầu.
-- [ ] Execute các test case trong `FR04 Test Cases.md`.
-- [ ] Điền `Actual Result`, `Status`, `Evidence`, `Bug ID`.
-- [ ] Chụp screenshot hoặc lưu request/response cho case failed.
-- [ ] Tạo GitHub Issue cho bug đã xác nhận.
-- [ ] Cập nhật AI gap analysis.
+- [ ] Start backend.
+- [ ] Start frontend web.
+- [ ] Log in as a normal user.
+- [ ] Record the initial profile data.
+- [ ] Execute test cases in `FR04 Test Cases.md`.
+- [ ] Fill in `Actual Result`, `Status`, `Evidence`, and `Bug ID`.
+- [ ] Capture screenshot or save request/response for failed cases.
+- [ ] Create GitHub Issues for confirmed bugs.
+- [ ] Update AI gap analysis.
